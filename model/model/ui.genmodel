@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/hu.blackbelt.judo.meta.ui.model/src-gen" modelPluginID="hu.blackbelt.judo.meta.ui.model"
+    modelName="Ui" editPluginClass="hu.blackbelt.judo.meta.ui.provider.UiEditPlugin"
+    editorPluginClass="hu.blackbelt.judo.meta.ui.presentation.UiEditorPlugin" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    testsDirectory="" testSuiteClass="hu.blackbelt.judo.meta.ui.tests.UiAllTests"
+    importerID="org.eclipse.emf.importer.ecore" featureDelegation="Dynamic" complianceLevel="8.0"
+    copyrightFields="false" operationReflection="true" importOrganizing="true" oSGiCompatible="true">
+  <foreignModel>ui.ecore</foreignModel>
+  <genPackages prefix="Ui" basePackage="hu.blackbelt.judo.meta" resource="XMI" disposableProviderFactory="true"
+      dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
+      ecorePackage="ui.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//CrossAxisAlignment">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//CrossAxisAlignment/BASELINE"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//CrossAxisAlignment/CENTER"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//CrossAxisAlignment/END"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//CrossAxisAlignment/START"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//CrossAxisAlignment/STRETCH"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//MainAxisAlignment">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//MainAxisAlignment/CENTER"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//MainAxisAlignment/END"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//MainAxisAlignment/SPACEAROUND"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//MainAxisAlignment/SPACEBETWEEN"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//MainAxisAlignment/SPACEEVENLY"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//MainAxisAlignment/START"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Axis">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Axis/HORIZONTAL"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Axis/VERTICAL"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//MainAxisSize">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//MainAxisSize/MIN"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//MainAxisSize/MAX"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Fit">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Fit/LOOSE"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Fit/TIGHT"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Fit/NONE"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Alignment">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/TOP_LEFT"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/TOP_CENTER"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/TOP_RIGHT"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/CENTER_LEFT"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/CENTER"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/CENTER_RIGHT"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/BOTTOM_LEFT"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/BOTTOM_CENTER"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/BOTTOM_RIGHT"/>
+    </genEnums>
+    <genClasses ecoreClass="ui.ecore#//NamedElement">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Row">
+      <genOperations ecoreOperation="ui.ecore#//Row/getDirection"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Container">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Container/children"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Column">
+      <genOperations ecoreOperation="ui.ecore#//Column/getDirection"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Flex">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/direction"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/mainAxisAlignment"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/crossAxisAlignment"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/mainAxisSize"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Spacer">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Spacer/row"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Flexible">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flexible/flexFit"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flexible/flex"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//List"/>
+    <genClasses ecoreClass="ui.ecore#//Size">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Size/width"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Size/height"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//VisualElement">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/size"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/sizeconstraint"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/align"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/padding"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/margin"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/fit"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/col"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Icon"/>
+    <genClasses ecoreClass="ui.ecore#//TabController">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TabController/tab"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TabController/col"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Tab">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Tab/icon"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Tab/element"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="ui.ecore#//SizeConstraint">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//SizeConstraint/minWidth"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//SizeConstraint/minHeight"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//SizeConstraint/maxWidth"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//SizeConstraint/maxHeight"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Align">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Align/alignment"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Padding">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Padding/left"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Padding/top"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Padding/right"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Padding/bottom"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Margin">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Margin/left"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Margin/top"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Margin/right"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Margin/bottom"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Table"/>
+    <genClasses ecoreClass="ui.ecore#//Input">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Input/label"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Text"/>
+    <genClasses ecoreClass="ui.ecore#//Divider"/>
+    <genClasses ecoreClass="ui.ecore#//Radio">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Radio/options"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Option">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Option/selected"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//TextInput">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextInput/mask"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextInput/regexp"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextInput/maxLength"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TextInput/leadingIcon"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TextInput/trailingIcon"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//TextArea">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/maxLength"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/row"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TextArea/leadingIcon"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TextArea/trailingIcon"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//NumericInput">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NumericInput/trailingIcon"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NumericInput/leadingIcon"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Checkbox">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Checkbox/checked"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Switch">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Switch/switched"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

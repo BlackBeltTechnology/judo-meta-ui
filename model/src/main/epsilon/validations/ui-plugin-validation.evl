@@ -1,0 +1,5 @@
+import "ui.evl";
+
+pre {
+  var uiUtils = new Native("hu.blackbelt.judo.meta.ui.runtime.UiUtils")(UI.resource.resourceSet, false);
+}
