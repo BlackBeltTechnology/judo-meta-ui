@@ -44,9 +44,23 @@
                                     <token>(repository-reference\ location\=\")(.*?)(epsilon-runtime-eclipse\/)(.*?)(\")</token>
                                     <value>repository-reference location="$2$3${epsilon-runtime-eclipse-version}"</value>
                                 </replacement>
+
+                                <!-- ASM -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-asm\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-asm-version}"</value>
+                                </replacement>
+
+                                <!-- ESM -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-esm\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-esm-version}"</value>
+                                </replacement>
+
                             </replacements>
                             <regex>true</regex>
                         </configuration>
+
                     </plugin>
                 </plugins>
             </build>
