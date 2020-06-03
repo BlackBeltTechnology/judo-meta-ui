@@ -200,4 +200,29 @@
   <eClassifiers xsi:type="ecore:EClass" name="Switch" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="switched" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="MediaDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cols" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
+        defaultValueLiteral="12"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="pagedefinitions" upperBound="-1"
+        eType="#//PageDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="navigationController" eType="#//NavigationController"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="dashboard" eType="#//PageDefinition"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="PageDefinition" eSuperTypes="#//Container"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Application">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="mediaDefinitions" upperBound="-1"
+        eType="#//MediaDefinition" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="NavigationController" eSuperTypes="#//NamedElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="navigationitems" upperBound="-1"
+        eType="#//NavigationItem" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="NavigationItem" eSuperTypes="#//NamedElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="navigationItems" upperBound="-1"
+        eType="#//NavigationItem" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+  </eClassifiers>
 </ecore:EPackage>
