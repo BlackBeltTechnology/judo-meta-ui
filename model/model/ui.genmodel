@@ -49,6 +49,18 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/BOTTOM_CENTER"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Alignment/BOTTOM_RIGHT"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//DurationUnit">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/NANOSECOND"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/MICROSECOND"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/MILLISECOND"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/SECOND"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/MINUTE"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/HOUR"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/DAY"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/WEEK"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/MONTH"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/YEAR"/>
+    </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
     </genClasses>
@@ -134,43 +146,47 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextInput/mask"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextInput/regexp"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextInput/maxLength"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TextInput/leadingIcon"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TextInput/trailingIcon"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//TextArea">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/maxLength"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/row"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TextArea/leadingIcon"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TextArea/trailingIcon"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//NumericInput">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NumericInput/trailingIcon"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NumericInput/leadingIcon"/>
-    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//NumericInput"/>
     <genClasses ecoreClass="ui.ecore#//Checkbox">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Checkbox/checked"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Switch">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Switch/switched"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//MediaDefinition">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//MediaDefinition/type"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//MediaDefinition/cols"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//MediaDefinition/pagedefinitions"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//MediaDefinition/navigationController"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//MediaDefinition/dashboard"/>
-    </genClasses>
     <genClasses ecoreClass="ui.ecore#//PageDefinition"/>
     <genClasses ecoreClass="ui.ecore#//Application">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/mediaDefinitions"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/navigationController"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dashboard"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/pages"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/type"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/cols"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationController">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationController/navigationitems"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationController/items"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationItem">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/icon"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/navigationItems"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/items"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NavigationItem/label"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/target"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//PasswordInput">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PasswordInput/maxLength"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//DateInput"/>
+    <genClasses ecoreClass="ui.ecore#//DateTimeInput">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//DateTimeInput/baseUnit"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//InputWithLeadingIcon">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//InputWithLeadingIcon/leadingIcon"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="ui.ecore#//InputWithTrailingIcon">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//InputWithTrailingIcon/trailingIcon"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>

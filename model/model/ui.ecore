@@ -169,30 +169,17 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="selected" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="TextInput" eSuperTypes="#//Input">
+  <eClassifiers xsi:type="ecore:EClass" name="TextInput" eSuperTypes="#//Input #//InputWithLeadingIcon #//InputWithTrailingIcon">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="mask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="regexp" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxLength" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="leadingIcon" eType="#//Icon"
-        containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="trailingIcon" eType="#//Icon"
-        containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="TextArea" eSuperTypes="#//Input">
+  <eClassifiers xsi:type="ecore:EClass" name="TextArea" eSuperTypes="#//Input #//InputWithLeadingIcon #//InputWithTrailingIcon">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxLength" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="row" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
         defaultValueLiteral="1"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="leadingIcon" eType="#//Icon"
-        containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="trailingIcon" eType="#//Icon"
-        containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="NumericInput" eSuperTypes="#//Input">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="trailingIcon" upperBound="-1"
-        eType="#//Icon" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="leadingIcon" upperBound="-1"
-        eType="#//Icon" containment="true"/>
-  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="NumericInput" eSuperTypes="#//Input #//InputWithLeadingIcon #//InputWithTrailingIcon"/>
   <eClassifiers xsi:type="ecore:EClass" name="Checkbox" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="checked" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
@@ -200,29 +187,55 @@
   <eClassifiers xsi:type="ecore:EClass" name="Switch" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="switched" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="MediaDefinition">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cols" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
-        defaultValueLiteral="12"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="pagedefinitions" upperBound="-1"
-        eType="#//PageDefinition" containment="true"/>
+  <eClassifiers xsi:type="ecore:EClass" name="PageDefinition" eSuperTypes="#//Container"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Application" eSuperTypes="#//NamedElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="navigationController" eType="#//NavigationController"
         containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="dashboard" eType="#//PageDefinition"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="PageDefinition" eSuperTypes="#//Container"/>
-  <eClassifiers xsi:type="ecore:EClass" name="Application">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="mediaDefinitions" upperBound="-1"
-        eType="#//MediaDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="pages" upperBound="-1"
+        eType="#//PageDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"
+        defaultValueLiteral="default"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cols" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
+        defaultValueLiteral="12"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationController" eSuperTypes="#//NamedElement">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="navigationitems" upperBound="-1"
+    <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
         eType="#//NavigationItem" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationItem" eSuperTypes="#//NamedElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="navigationItems" upperBound="-1"
+    <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
         eType="#//NavigationItem" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//PageDefinition"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="PasswordInput" eSuperTypes="#//Input #//InputWithLeadingIcon #//InputWithTrailingIcon">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxLength" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DateInput" eSuperTypes="#//Input #//InputWithLeadingIcon #//InputWithTrailingIcon"/>
+  <eClassifiers xsi:type="ecore:EClass" name="DateTimeInput" eSuperTypes="#//Input #//InputWithLeadingIcon #//InputWithTrailingIcon">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="baseUnit" eType="#//DurationUnit"
+        defaultValueLiteral="SECOND"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="DurationUnit">
+    <eLiterals name="NANOSECOND"/>
+    <eLiterals name="MICROSECOND" value="1"/>
+    <eLiterals name="MILLISECOND" value="2"/>
+    <eLiterals name="SECOND" value="3"/>
+    <eLiterals name="MINUTE" value="4"/>
+    <eLiterals name="HOUR" value="5"/>
+    <eLiterals name="DAY" value="6"/>
+    <eLiterals name="WEEK" value="7"/>
+    <eLiterals name="MONTH" value="8"/>
+    <eLiterals name="YEAR" value="9"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="InputWithLeadingIcon" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="leadingIcon" upperBound="-1"
+        eType="#//Icon" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="InputWithTrailingIcon" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="trailingIcon" upperBound="-1"
+        eType="#//Icon" containment="true"/>
   </eClassifiers>
 </ecore:EPackage>
