@@ -74,9 +74,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/crossAxisAlignment"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/mainAxisSize"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//Spacer">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Spacer/row"/>
-    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Spacer"/>
     <genClasses ecoreClass="ui.ecore#//Flexible">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flexible/flexFit"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flexible/flex"/>
@@ -94,11 +92,13 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/margin"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/fit"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/col"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/row"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Icon"/>
     <genClasses ecoreClass="ui.ecore#//TabController">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TabController/tab"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TabController/col"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TabController/row"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Tab">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Tab/icon"/>
@@ -147,7 +147,7 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//TextArea">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/maxLength"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/row"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/lines"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NumericInput"/>
     <genClasses ecoreClass="ui.ecore#//Checkbox">

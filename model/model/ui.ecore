@@ -48,10 +48,7 @@
     <eLiterals name="MIN"/>
     <eLiterals name="MAX" value="1"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Spacer" eSuperTypes="#//VisualElement">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="row" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
-        defaultValueLiteral="1"/>
-  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Spacer" eSuperTypes="#//VisualElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="Flexible">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="flexFit" lowerBound="1"
         eType="#//Fit" defaultValueLiteral="NONE">
@@ -98,6 +95,8 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="fit" eType="#//Fit" defaultValueLiteral="NONE"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="col" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
         defaultValueLiteral="4"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="row" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
+        defaultValueLiteral="1"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Icon" eSuperTypes="#//NamedElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="TabController" eSuperTypes="#//NamedElement">
@@ -105,6 +104,8 @@
         containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="col" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
         defaultValueLiteral="4"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="row" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
+        defaultValueLiteral="1"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Tab" eSuperTypes="#//NamedElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
@@ -175,7 +176,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="TextArea" eSuperTypes="#//Input #//InputWithLeadingIcon #//InputWithTrailingIcon">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxLength" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="row" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="lines" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
         defaultValueLiteral="1"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NumericInput" eSuperTypes="#//Input #//InputWithLeadingIcon #//InputWithTrailingIcon"/>
