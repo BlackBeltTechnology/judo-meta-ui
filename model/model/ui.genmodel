@@ -63,7 +63,7 @@
     </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/binding"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NamedElement/binding"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Container">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Container/children"/>
@@ -191,5 +191,16 @@
     <genClasses image="false" ecoreClass="ui.ecore#//Button">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/icon"/>
     </genClasses>
+    <genClasses image="false" ecoreClass="ui.ecore#//ElementName">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ElementName/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ElementName/namespace"/>
+      <genOperations ecoreOperation="ui.ecore#//ElementName/toString" body="return getNamespace() + &quot;::&quot; + getName();"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//TypeName">
+      <genOperations ecoreOperation="ui.ecore#//TypeName/get" body="return modelAdapter.get(this).orElse(null);">
+        <genParameters ecoreParameter="ui.ecore#//TypeName/get/modelAdapter"/>
+      </genOperations>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//ModelAdapter"/>
   </genPackages>
 </genmodel:GenModel>

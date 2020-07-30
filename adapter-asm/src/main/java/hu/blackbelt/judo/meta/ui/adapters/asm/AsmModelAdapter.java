@@ -1,6 +1,7 @@
 package hu.blackbelt.judo.meta.ui.adapters.asm;
 
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
+import hu.blackbelt.judo.meta.ui.ElementName;
 import hu.blackbelt.judo.meta.ui.NamedElement;
 import hu.blackbelt.judo.meta.ui.adapters.UiModelAdapter;
 
@@ -41,16 +42,17 @@ public class AsmModelAdapter implements UiModelAdapter<EClassifier, EDataType, E
 
     @Override
     public Optional<? extends EClassifier> get(final NamedElement namedElement) {
-        final Optional<EPackage> namespace = getAsmElement(EPackage.class)
-                .filter(p -> Objects.equals(AsmUtils.getPackageFQName(p), namedElement.getBinding().replace(NAMESPACE_SEPARATOR, ".")))
+        ElementName elementName = namedElement.getBinding();
+    	final Optional<EPackage> namespace = getAsmElement(EPackage.class)
+                .filter(p -> Objects.equals(AsmUtils.getPackageFQName(p), elementName.getNamespace().replace(NAMESPACE_SEPARATOR, ".")))
                 .findAny();
 
         if (namespace.isPresent()) {
             return namespace.get().getEClassifiers().stream()
-                    .filter(e -> Objects.equals(e.getName(), namedElement.getName()))
+                    .filter(e -> Objects.equals(e.getName(), elementName.getName()))
                     .findAny();
         } else {
-            log.warn("Namespace not found: {}", namedElement.getBinding());
+            log.warn("Namespace not found: {}", elementName.getNamespace());
             return Optional.empty();
         }
     }

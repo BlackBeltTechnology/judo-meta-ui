@@ -10,7 +10,11 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.type.*;
+import hu.blackbelt.judo.meta.ui.ElementName;
+import hu.blackbelt.judo.meta.ui.TypeName;
 import hu.blackbelt.judo.meta.ui.adapters.UiModelAdapter;
+import hu.blackbelt.judo.meta.ui.util.builder.TypeNameBuilder;
+import hu.blackbelt.judo.meta.ui.util.builder.UiBuilders;
 
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.ECollections;
@@ -47,22 +51,18 @@ public class EsmUiModelAdapter implements UiModelAdapter<NamespaceElement, Primi
         this.uiResourceSet = uiResourceSet;
     }
 
-    public String getNamespaceFQName(Namespace namespace) {
-        if (namespace instanceof NamespaceElement) {
-            return EsmUtils.getNamespaceElementFQName((NamespaceElement) namespace);
-        } else if (namespace instanceof Model) {
-            return ((Model) namespace).getName();
-        } else {
-            return String.join(NAMESPACE_SEPARATOR, namespace.getElements().stream().map(NamedElement::getName).collect(toList()));
-        }
+    public Optional<TypeName> buildTypeName(final NamespaceElement namespaceElement) {
+        return getEsmElement(Namespace.class)
+                .filter(ns -> ns.getElements().contains(namespaceElement))
+                .map(ns -> UiBuilders.newTypeNameBuilder().withNamespace(getNamespaceFQName(ns)).withName(namespaceElement.getName()).build())
+                .findAny();
     }
-
     @Override
-    public Optional<? extends NamespaceElement> get(final hu.blackbelt.judo.meta.ui.NamedElement elementName) {
-        final Optional<Namespace> namespace = getEsmElement(Namespace.class)
+    public Optional<? extends NamespaceElement> get(hu.blackbelt.judo.meta.ui.NamedElement namedElement) {
+        ElementName elementName = namedElement.getBinding();
+    	final Optional<Namespace> namespace = getEsmElement(Namespace.class)
                 .filter(p -> Objects.equals(getNamespaceFQName(p), 
-                		elementName.getBinding() != null 
-                		? elementName.getBinding().replace(".", NAMESPACE_SEPARATOR) : ""))
+                		elementName.getNamespace() != null ? elementName.getNamespace().replace(".", NAMESPACE_SEPARATOR) : ""))
                 .findAny();
 
         if (namespace.isPresent()) {
@@ -70,8 +70,18 @@ public class EsmUiModelAdapter implements UiModelAdapter<NamespaceElement, Primi
                     .filter(e -> Objects.equals(e.getName(), elementName.getName()))
                     .findAny();
         } else {
-            log.warn("Namespace not found: {}", elementName.getBinding());
+            log.warn("Namespace not found: {}", elementName.getNamespace());
             return Optional.empty();
+        }
+    }
+
+    public String getNamespaceFQName(Namespace namespace) {
+        if (namespace instanceof NamespaceElement) {
+            return EsmUtils.getNamespaceElementFQName((NamespaceElement) namespace);
+        } else if (namespace instanceof Model) {
+            return ((Model) namespace).getName();
+        } else {
+            return String.join(NAMESPACE_SEPARATOR, namespace.getElements().stream().map(NamedElement::getName).collect(toList()));
         }
     }
 
