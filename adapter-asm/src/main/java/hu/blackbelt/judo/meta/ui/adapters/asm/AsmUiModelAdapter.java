@@ -26,16 +26,16 @@ import static java.util.stream.Collectors.toList;
 /**
  * Model adapter for ASM models.
  */
-public class AsmModelAdapter implements UiModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier> {
+public class AsmUiModelAdapter implements UiModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier> {
 
     protected static final String NAMESPACE_SEPARATOR = "::";
-    private static final Logger log = org.slf4j.LoggerFactory.getLogger(AsmModelAdapter.class);
+    private static final Logger log = org.slf4j.LoggerFactory.getLogger(AsmUiModelAdapter.class);
 
     private final ResourceSet asmResourceSet;
     private final ResourceSet uiResourceSet;
     private final AsmUtils asmUtils;
 
-    public AsmModelAdapter(final ResourceSet asmResourceSet, final ResourceSet uiResourceSet) {
+    public AsmUiModelAdapter(final ResourceSet asmResourceSet, final ResourceSet uiResourceSet) {
         this.asmResourceSet = asmResourceSet;
         this.uiResourceSet = uiResourceSet;
 

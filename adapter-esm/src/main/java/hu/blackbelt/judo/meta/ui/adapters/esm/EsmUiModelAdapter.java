@@ -58,6 +58,8 @@ public class EsmUiModelAdapter implements UiModelAdapter<NamespaceElement, Primi
                 .map(ns -> UiBuilders.newTypeNameBuilder().withNamespace(getNamespaceFQName(ns)).withName(namespaceElement.getName()).build())
                 .findAny();
     }
+
+    
     @Override
     public Optional<? extends NamespaceElement> get(ElementName elementName) {
     	final Optional<Namespace> namespace = getEsmElement(Namespace.class)
