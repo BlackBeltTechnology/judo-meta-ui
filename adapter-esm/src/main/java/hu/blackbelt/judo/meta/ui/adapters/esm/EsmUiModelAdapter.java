@@ -51,6 +51,7 @@ public class EsmUiModelAdapter implements UiModelAdapter<NamespaceElement, Primi
         this.uiResourceSet = uiResourceSet;
     }
 
+    @Override
     public Optional<TypeName> buildTypeName(final NamespaceElement namespaceElement) {
         return getEsmElement(Namespace.class)
                 .filter(ns -> ns.getElements().contains(namespaceElement))
@@ -58,8 +59,7 @@ public class EsmUiModelAdapter implements UiModelAdapter<NamespaceElement, Primi
                 .findAny();
     }
     @Override
-    public Optional<? extends NamespaceElement> get(hu.blackbelt.judo.meta.ui.NamedElement namedElement) {
-        ElementName elementName = namedElement.getBinding();
+    public Optional<? extends NamespaceElement> get(ElementName elementName) {
     	final Optional<Namespace> namespace = getEsmElement(Namespace.class)
                 .filter(p -> Objects.equals(getNamespaceFQName(p), 
                 		elementName.getNamespace() != null ? elementName.getNamespace().replace(".", NAMESPACE_SEPARATOR) : ""))
@@ -323,10 +323,10 @@ public class EsmUiModelAdapter implements UiModelAdapter<NamespaceElement, Primi
     }
     
 	@Override
-	public Optional<hu.blackbelt.judo.meta.esm.structure.Class> getEntityTypeOfTransferObjectRelationTarget(hu.blackbelt.judo.meta.ui.NamedElement transferObjectTypeName,
+	public Optional<hu.blackbelt.judo.meta.esm.structure.Class> getEntityTypeOfTransferObjectRelationTarget(hu.blackbelt.judo.meta.ui.NamedElement transferObjectName,
 			String transferObjectRelationName) {
 		
-		Optional<? extends NamespaceElement> transferObjectType = get(transferObjectTypeName);
+		Optional<? extends NamespaceElement> transferObjectType = get(transferObjectName.getBinding());
 		
 		if (!transferObjectType.isPresent()) {
 			return Optional.empty();
@@ -351,7 +351,7 @@ public class EsmUiModelAdapter implements UiModelAdapter<NamespaceElement, Primi
 
 	@Override
 	public boolean isCollectionReference(hu.blackbelt.judo.meta.ui.NamedElement elementName, String referenceName) {
-		Optional<? extends NamespaceElement> element = this.get(elementName);
+		Optional<? extends NamespaceElement> element = this.get(elementName.getBinding());
 		
 		if (element.isPresent()) {
 			if (element.get() instanceof hu.blackbelt.judo.meta.esm.structure.Class) {

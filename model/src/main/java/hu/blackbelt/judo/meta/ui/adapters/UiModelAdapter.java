@@ -1,6 +1,8 @@
 package hu.blackbelt.judo.meta.ui.adapters;
 
+import hu.blackbelt.judo.meta.ui.ElementName;
 import hu.blackbelt.judo.meta.ui.NamedElement;
+import hu.blackbelt.judo.meta.ui.TypeName;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -22,13 +24,23 @@ import org.eclipse.emf.ecore.EObject;
  */
 public interface UiModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S> {
 
+
+    /**
+     * Get type name (defined by ui metamodel) of a given namespace element (in underlying data model). Type name
+     * won't be added to any resource.
+     *
+     * @param namespaceElement namespace element
+     * @return type name
+     */
+    Optional<TypeName> buildTypeName(NE namespaceElement);
+
     /**
      * Get a namespace element by element name.
      *
      * @param elementName element name
      * @return namespace element
      */
-    Optional<? extends NE> get(NamedElement elementName);
+    Optional<? extends NE> get(ElementName elementName);
 
     /**
      * Check of a given namespace element represents an object (in binding).

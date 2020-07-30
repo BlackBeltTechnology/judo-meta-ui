@@ -3,7 +3,9 @@ package hu.blackbelt.judo.meta.ui.adapters.asm;
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
 import hu.blackbelt.judo.meta.ui.ElementName;
 import hu.blackbelt.judo.meta.ui.NamedElement;
+import hu.blackbelt.judo.meta.ui.TypeName;
 import hu.blackbelt.judo.meta.ui.adapters.UiModelAdapter;
+import hu.blackbelt.judo.meta.ui.util.builder.UiBuilders;
 
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.ECollections;
@@ -41,8 +43,15 @@ public class AsmModelAdapter implements UiModelAdapter<EClassifier, EDataType, E
     }
 
     @Override
-    public Optional<? extends EClassifier> get(final NamedElement namedElement) {
-        ElementName elementName = namedElement.getBinding();
+    public Optional<TypeName> buildTypeName(final EClassifier namespaceElement) {
+        return getAsmElement(EPackage.class)
+                .filter(ns -> ns.getEClassifiers().contains(namespaceElement))
+                .map(ns -> UiBuilders.newTypeNameBuilder().withNamespace(AsmUtils.getPackageFQName(ns).replace(".", NAMESPACE_SEPARATOR)).withName(namespaceElement.getName()).build())
+                .findAny();
+    }
+
+    @Override
+    public Optional<? extends EClassifier> get(final ElementName elementName) {
     	final Optional<EPackage> namespace = getAsmElement(EPackage.class)
                 .filter(p -> Objects.equals(AsmUtils.getPackageFQName(p), elementName.getNamespace().replace(NAMESPACE_SEPARATOR, ".")))
                 .findAny();
@@ -233,7 +242,7 @@ public class AsmModelAdapter implements UiModelAdapter<EClassifier, EDataType, E
 	public Optional<EClass> getEntityTypeOfTransferObjectRelationTarget(NamedElement transferObjectTypeName,
 			String transferObjectRelationName) {
 
-		Optional<? extends EClassifier> transferObjectType = this.get(transferObjectTypeName);
+		Optional<? extends EClassifier> transferObjectType = this.get(transferObjectTypeName.getBinding());
 
 		if (!transferObjectType.isPresent()) {
 			
@@ -270,7 +279,7 @@ public class AsmModelAdapter implements UiModelAdapter<EClassifier, EDataType, E
 	@Override
 	public boolean isCollectionReference(NamedElement namedElement, String referenceName) {
 		
-		Optional<? extends EClassifier> element = this.get(namedElement);
+		Optional<? extends EClassifier> element = this.get(namedElement.getBinding());
 
 		if (element.isPresent() && element.get() instanceof EClass) {
 			
