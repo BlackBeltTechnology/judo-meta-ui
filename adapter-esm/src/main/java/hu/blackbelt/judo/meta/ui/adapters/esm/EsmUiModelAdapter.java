@@ -38,7 +38,7 @@ import static java.util.stream.Collectors.toList;
 /**
  * UI Model adapter for ESM models.
  */
-public class EsmUiModelAdapter implements UiModelAdapter<NamespaceElement, Primitive, PrimitiveTypedElement, EnumerationType, hu.blackbelt.judo.meta.esm.structure.Class, TransferObjectType, ReferenceTypedElement, Sequence> {
+public class EsmUiModelAdapter implements UiModelAdapter<NamespaceElement, NamedElement, Primitive, PrimitiveTypedElement, EnumerationType, hu.blackbelt.judo.meta.esm.structure.Class, TransferObjectType, ReferenceTypedElement, Sequence> {
 
     private static final String NAMESPACE_SEPARATOR = "::";
     private static final Logger log = org.slf4j.LoggerFactory.getLogger(EsmUiModelAdapter.class);
@@ -49,6 +49,36 @@ public class EsmUiModelAdapter implements UiModelAdapter<NamespaceElement, Primi
     public EsmUiModelAdapter(final ResourceSet esmResourceSet, final ResourceSet uiResourceSet) {
         this.esmResourceSet = esmResourceSet;
         this.uiResourceSet = uiResourceSet;
+    }
+
+
+    @Override
+    public Optional<TypeName> buildTypeNameFromNamedElement(final NamedElement namedElement) {
+    	EObject current = namedElement;
+    	NamespaceElement found = null;
+    	String name = "";
+    	while (current != null && found == null && current.eContainer() != null) {
+    		if (current instanceof NamespaceElement) {
+    			found = (NamespaceElement) current;
+    		} else { 
+    			if (!(current instanceof NamedElement)) {
+    	            log.warn("Not a named element: {}", current.toString());
+    			}
+    			name =  ((NamedElement) current).getName() + (name.equals("") ? "" : ".") + name;
+    			current = current.eContainer();
+    		}
+    	}
+    	if (found == null) {
+    		return Optional.empty();
+    	}
+    	final NamespaceElement namespaceElement = found;
+    	final String namedTypeName = name;
+    	    	
+    	//return Optional.of(UiBuilders.newTypeNameBuilder().withNamespace(getNamespaceFQName(namespaceElement)).withName(namedTypeName));
+    	return getEsmElement(Namespace.class)
+                .filter(ns -> ns.getElements().contains(namespaceElement))
+                .map(ns -> UiBuilders.newTypeNameBuilder().withNamespace(getNamespaceFQName(ns)).withName(namespaceElement.getName() + (namedTypeName.equals("") ? "" : ".") + namedTypeName ).build())
+                .findAny();
     }
 
     @Override

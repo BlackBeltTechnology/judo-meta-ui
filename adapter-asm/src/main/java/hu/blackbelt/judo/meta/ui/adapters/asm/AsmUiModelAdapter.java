@@ -21,12 +21,14 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
+import javax.xml.stream.events.Namespace;
+
 import static java.util.stream.Collectors.toList;
 
 /**
  * Model adapter for ASM models.
  */
-public class AsmUiModelAdapter implements UiModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier> {
+public class AsmUiModelAdapter implements UiModelAdapter<EClassifier, EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier> {
 
     protected static final String NAMESPACE_SEPARATOR = "::";
     private static final Logger log = org.slf4j.LoggerFactory.getLogger(AsmUiModelAdapter.class);
@@ -40,6 +42,15 @@ public class AsmUiModelAdapter implements UiModelAdapter<EClassifier, EDataType,
         this.uiResourceSet = uiResourceSet;
 
         asmUtils = new AsmUtils(asmResourceSet);
+    }
+
+    @Override
+    public Optional<TypeName> buildTypeNameFromNamedElement(final EClassifier namedElement) {
+    	final EClassifier namespaceElement = namedElement;
+    	return getAsmElement(EPackage.class)
+                .filter(ns -> ns.getEClassifiers().contains(namespaceElement))
+                .map(ns -> UiBuilders.newTypeNameBuilder().withNamespace(AsmUtils.getPackageFQName(ns).replace(".", NAMESPACE_SEPARATOR)).withName(namespaceElement.getName()).build())
+                .findAny();
     }
 
     @Override

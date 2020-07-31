@@ -13,6 +13,7 @@ import org.eclipse.emf.ecore.EObject;
 /**
  * UI model adapter. This interface is used to resolve UI element meta informations on specific metamodels.
  *
+ * @param <NSE>  name space element element
  * @param <NE>  named element element
  * @param <P>   primitive
  * @param <PTE> primitive typed element (ie. attribute)
@@ -22,8 +23,17 @@ import org.eclipse.emf.ecore.EObject;
  * @param <RTE> reference typed element (ie. reference)
  * @param <S> sequence
  */
-public interface UiModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S> {
+public interface UiModelAdapter<NSE, NE, P extends NSE, PTE, E extends P, C extends NSE, AP extends NSE, RTE, S> {
 
+
+    /**
+     * Get type name (defined by ui metamodel) of a given named element (in underlying data model). Type name
+     * won't be added to any resource.
+     *
+     * @param namedelement namespace element
+     * @return type name
+     */
+    Optional<TypeName> buildTypeNameFromNamedElement(NE namedElement);
 
     /**
      * Get type name (defined by ui metamodel) of a given namespace element (in underlying data model). Type name
@@ -32,7 +42,7 @@ public interface UiModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE
      * @param namespaceElement namespace element
      * @return type name
      */
-    Optional<TypeName> buildTypeName(NE namespaceElement);
+    Optional<TypeName> buildTypeName(NSE namespaceElement);
 
     /**
      * Get a namespace element by element name.
@@ -40,7 +50,7 @@ public interface UiModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE
      * @param elementName element name
      * @return namespace element
      */
-    Optional<? extends NE> get(ElementName elementName);
+    Optional<? extends NSE> get(ElementName elementName);
 
     /**
      * Check of a given namespace element represents an object (in binding).
@@ -48,7 +58,7 @@ public interface UiModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE
      * @param namespaceElement namespace element
      * @return <code>true</code> if namespace element is an object (ie. entity type), <code>false</code> otherwise
      */
-    boolean isObjectType(NE namespaceElement);
+    boolean isObjectType(NSE namespaceElement);
 
     /**
      * Get reference of a given (object) type by name.
@@ -206,7 +216,7 @@ public interface UiModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE
 
     EList<E> getAllEnums();
 
-    EList<NE> getAllStaticSequences();
+    EList<NSE> getAllStaticSequences();
 
     EList<AP> getAllTransferObjectTypes();
 
@@ -219,7 +229,7 @@ public interface UiModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE
      */
     Optional<? extends S> getSequence(C clazz, String sequenceName);
 
-    boolean isSequence(NE namespaceElement);
+    boolean isSequence(NSE namespaceElement);
 
     boolean isDerivedAttribute(PTE attribute);
 
