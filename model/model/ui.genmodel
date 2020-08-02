@@ -63,7 +63,7 @@
     </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NamedElement/binding"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NamedElement/dataElement"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getSeparator" body="return &quot;::&quot;;"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getFQName" body="if (this.eContainer() != null)&#xA;&#x9;return ((NamedElement)this.eContainer()).getFQName() + this.getSeparator() + this.getName();&#xA;else&#xA;&#x9;return this.getName();"/>
     </genClasses>
@@ -164,6 +164,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/pages"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/type"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/cols"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dataElements"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationController">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationController/items"/>
@@ -193,16 +194,27 @@
     <genClasses image="false" ecoreClass="ui.ecore#//Button">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/icon"/>
     </genClasses>
-    <genClasses image="false" ecoreClass="ui.ecore#//ElementName">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ElementName/name"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ElementName/namespace"/>
-      <genOperations ecoreOperation="ui.ecore#//ElementName/toString" body="return getNamespace() + &quot;::&quot; + getName();"/>
-    </genClasses>
-    <genClasses ecoreClass="ui.ecore#//TypeName">
-      <genOperations ecoreOperation="ui.ecore#//TypeName/get" body="return modelAdapter.get(this).orElse(null);">
-        <genParameters ecoreParameter="ui.ecore#//TypeName/get/modelAdapter"/>
-      </genOperations>
-    </genClasses>
-    <genClasses ecoreClass="ui.ecore#//ModelAdapter"/>
+    <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
+        disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
+        childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
+      <genClasses image="false" ecoreClass="ui.ecore#//data/DataElement"/>
+      <genClasses ecoreClass="ui.ecore#//data/ClassType">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/operations"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/relations"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/attributes"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//data/RelationType">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/target"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//data/AttributeType"/>
+      <genClasses ecoreClass="ui.ecore#//data/EnumerationType"/>
+      <genClasses ecoreClass="ui.ecore#//data/ApplicationType"/>
+      <genClasses ecoreClass="ui.ecore#//data/OperationType">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/OperationType/input"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/OperationType/output"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//data/OperationParameterTypeName"/>
+    </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>
