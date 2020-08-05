@@ -209,6 +209,7 @@
       <genClasses ecoreClass="ui.ecore#//data/RelationType">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/target"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isCollection"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType"/>
       <genClasses ecoreClass="ui.ecore#//data/EnumerationType"/>
