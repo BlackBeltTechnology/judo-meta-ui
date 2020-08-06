@@ -257,8 +257,6 @@
           eType="#//data/RelationType" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="attributes" upperBound="-1"
           eType="#//data/AttributeType" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="superTypes" upperBound="-1"
-          eType="#//data/ClassType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isMapped" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="true"/>
@@ -279,6 +277,9 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="output" eType="#//data/OperationParameterType"
           containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="OperationParameterType" eSuperTypes="#//data/ClassType"/>
+    <eClassifiers xsi:type="ecore:EClass" name="OperationParameterType" eSuperTypes="#//data/DataElement">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
+          eType="#//data/ClassType"/>
+    </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
