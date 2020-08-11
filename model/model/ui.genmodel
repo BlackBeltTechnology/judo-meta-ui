@@ -211,7 +211,10 @@
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType"/>
       <genClasses ecoreClass="ui.ecore#//data/EnumerationType"/>
-      <genClasses ecoreClass="ui.ecore#//data/ApplicationType"/>
+      <genClasses ecoreClass="ui.ecore#//data/ApplicationType">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//data/ApplicationType/target"/>
+      </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/OperationType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/OperationType/input"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/OperationType/output"/>

@@ -270,7 +270,10 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="AttributeType" eSuperTypes="#//data/DataElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="EnumerationType" eSuperTypes="#//data/DataElement"/>
-    <eClassifiers xsi:type="ecore:EClass" name="ApplicationType" eSuperTypes="#//data/ClassType"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ApplicationType" eSuperTypes="#//data/DataElement">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
+          eType="#//data/ClassType"/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationType" eSuperTypes="#//data/DataElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//data/OperationParameterType"
           containment="true"/>
