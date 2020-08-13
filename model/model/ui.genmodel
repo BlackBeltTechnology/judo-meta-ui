@@ -203,6 +203,11 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/relations"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/attributes"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isMapped"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/accessPoint"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/accessPointRelations"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isAccessPoint" body="return this.equals(this.getAccessPoint());"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/RelationType">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
