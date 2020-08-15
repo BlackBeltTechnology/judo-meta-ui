@@ -66,6 +66,7 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NamedElement/dataElement"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getSeparator" body="return &quot;::&quot;;"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getFQName" body="if (this.eContainer() != null)&#xA;&#x9;return ((NamedElement)this.eContainer()).getFQName() + this.getSeparator() + this.getName();&#xA;else&#xA;&#x9;return this.getName();"/>
+      <genOperations ecoreOperation="ui.ecore#//NamedElement/getOwner" body="return (NamedElement) this.eContainer();"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Container">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Container/children"/>
@@ -197,6 +198,17 @@
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/RelationKind">
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationKind/ASSOCIATION"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationKind/COMPOSITION"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationKind/AGGREGATION"/>
+      </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/MemberType">
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/STORED"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/DERIVED"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/MAPPED"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/TRANSIENT"/>
+      </genEnums>
       <genClasses image="false" ecoreClass="ui.ecore#//data/DataElement"/>
       <genClasses ecoreClass="ui.ecore#//data/ClassType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/operations"/>
@@ -213,8 +225,17 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/target"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isCollection"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isCreateable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isUpdateable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isDeleteable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/relationKind"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/memberType"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isReadOnly"/>
       </genClasses>
-      <genClasses ecoreClass="ui.ecore#//data/AttributeType"/>
+      <genClasses ecoreClass="ui.ecore#//data/AttributeType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/isReadOnly"/>
+      </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/EnumerationType"/>
       <genClasses ecoreClass="ui.ecore#//data/ApplicationType">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
