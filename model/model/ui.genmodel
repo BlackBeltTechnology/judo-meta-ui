@@ -166,6 +166,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/type"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/cols"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dataElements"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dataTypes"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationController">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationController/items"/>
@@ -235,6 +236,8 @@
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/isReadOnly"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//data/AttributeType/dataType"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/EnumerationType"/>
       <genClasses ecoreClass="ui.ecore#//data/ApplicationType">
@@ -249,6 +252,21 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/OperationParameterType/target"/>
       </genClasses>
+      <genClasses ecoreClass="ui.ecore#//data/TimestampType"/>
+      <genClasses image="false" ecoreClass="ui.ecore#//data/DataType">
+        <genOperations ecoreOperation="ui.ecore#//data/DataType/getClassDisplayLabel"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//data/NumericType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/NumericType/precision"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/NumericType/scale"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//data/BooleanType"/>
+      <genClasses ecoreClass="ui.ecore#//data/StringType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/StringType/maxLength"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/StringType/regExp"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//data/PasswordType"/>
+      <genClasses ecoreClass="ui.ecore#//data/DateType"/>
     </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>
