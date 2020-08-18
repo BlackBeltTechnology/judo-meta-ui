@@ -239,7 +239,9 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/AttributeType/dataType"/>
       </genClasses>
-      <genClasses ecoreClass="ui.ecore#//data/EnumerationType"/>
+      <genClasses ecoreClass="ui.ecore#//data/EnumerationType">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/EnumerationType/members"/>
+      </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/ApplicationType">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/ApplicationType/target"/>
@@ -267,6 +269,9 @@
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/PasswordType"/>
       <genClasses ecoreClass="ui.ecore#//data/DateType"/>
+      <genClasses ecoreClass="ui.ecore#//data/EnumerationMember">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/EnumerationMember/ordinal"/>
+      </genClasses>
     </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>
