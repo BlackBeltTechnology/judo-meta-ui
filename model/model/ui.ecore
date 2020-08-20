@@ -300,7 +300,10 @@
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="dataType" eType="#//data/DataType"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="EnumerationType" eSuperTypes="#//data/DataElement"/>
+    <eClassifiers xsi:type="ecore:EClass" name="EnumerationType" eSuperTypes="#//data/DataType">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="members" lowerBound="1"
+          upperBound="-1" eType="#//data/EnumerationMember" containment="true"/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ApplicationType" eSuperTypes="#//data/DataElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
           eType="#//data/ClassType"/>
@@ -327,7 +330,7 @@
       <eLiterals name="TRANSIENT" value="3"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TimestampType" eSuperTypes="#//data/DataType"/>
-    <eClassifiers xsi:type="ecore:EClass" name="DataType" abstract="true">
+    <eClassifiers xsi:type="ecore:EClass" name="DataType" abstract="true" eSuperTypes="#//NamedElement">
       <eOperations name="getClassDisplayLabel" lowerBound="1"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="NumericType" eSuperTypes="#//data/DataType">
@@ -344,5 +347,9 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="PasswordType" eSuperTypes="#//data/DataType"/>
     <eClassifiers xsi:type="ecore:EClass" name="DateType" eSuperTypes="#//data/DataType"/>
+    <eClassifiers xsi:type="ecore:EClass" name="EnumerationMember" eSuperTypes="#//NamedElement">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="ordinal" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
+    </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
