@@ -232,6 +232,8 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/relationKind"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/memberType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isReadOnly"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isSetable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isUnsetable"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
