@@ -159,6 +159,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="detail" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="columns" upperBound="-1"
         eType="#//VisualElement" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="onSelectItemAction" eType="#//Action"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//VisualElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="Text" eSuperTypes="#//VisualElement"/>
@@ -250,13 +251,11 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Button" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="action" lowerBound="1"
-        eType="#//Action"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="action" eType="#//Action"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Action" abstract="true"/>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationToPageAction" eSuperTypes="#//Action">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
-        eType="#//PageDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//PageDefinition"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="BackAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="SaveAction" eSuperTypes="#//Action"/>
