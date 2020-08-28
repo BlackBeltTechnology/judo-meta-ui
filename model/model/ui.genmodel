@@ -195,7 +195,14 @@
     </genClasses>
     <genClasses image="false" ecoreClass="ui.ecore#//Button">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/icon"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Button/action"/>
     </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Action"/>
+    <genClasses ecoreClass="ui.ecore#//NavigationToPageAction">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationToPageAction/target"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//BackAction"/>
+    <genClasses ecoreClass="ui.ecore#//SaveAction"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
@@ -232,10 +239,6 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/relationKind"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/memberType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isReadOnly"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isSetable"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isUnsetable"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isAddable"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isRemovable"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
