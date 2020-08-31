@@ -100,9 +100,8 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Icon"/>
     <genClasses ecoreClass="ui.ecore#//TabController">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TabController/tab"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TabController/col"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TabController/row"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TabController/tabs"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TabController/controllerRow"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Tab">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Tab/icon"/>

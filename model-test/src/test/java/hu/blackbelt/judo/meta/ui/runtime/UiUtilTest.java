@@ -1,0 +1,377 @@
+package hu.blackbelt.judo.meta.ui.runtime;
+
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newButtonBuilder;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newDividerBuilder;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newFlexBuilder;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newFormattedBuilder;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newPageDefinitionBuilder;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newSpacerBuilder;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newTextBuilder;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.useFlex;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.usePageDefinition;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Collections;
+import java.util.Optional;
+
+import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
+import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.ui.Axis;
+import hu.blackbelt.judo.meta.ui.Button;
+import hu.blackbelt.judo.meta.ui.Container;
+import hu.blackbelt.judo.meta.ui.Divider;
+import hu.blackbelt.judo.meta.ui.Flex;
+import hu.blackbelt.judo.meta.ui.Formatted;
+import hu.blackbelt.judo.meta.ui.PageDefinition;
+import hu.blackbelt.judo.meta.ui.Spacer;
+import hu.blackbelt.judo.meta.ui.Text;
+
+
+public class UiUtilTest {
+
+	private static final Logger logger = LoggerFactory.getLogger(UiUtilTest.class);
+    private final String createdSourceModelName = "urn:Ui.model";
+    private UiModel uiModel;
+
+	private void validateModel() throws Exception {
+		try {
+			logger.info(uiModel.getDiagnosticsAsString());
+			Assertions.assertTrue(uiModel.isValid());
+			UiEpsilonValidator.validateUi(new Slf4jLog(), uiModel, UiEpsilonValidator.calculateUiValidationScriptURI(),
+					Collections.emptyList(), Collections.emptyList());
+		} catch (EvlScriptExecutionException ex) {
+			logger.error("EVL failed", ex);
+			logger.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
+			logger.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
+		}
+	}
+    
+    @BeforeEach
+    void setUp() {
+    	uiModel = UiModel.buildUiModel().uri(URI.createURI(createdSourceModelName)).name("test").build();
+    }
+
+    @Test
+    void testOrganizeElementsThreeLevels() throws Exception {
+    	
+    	//2*12 horizontal in 1*8 page
+    	PageDefinition page = newPageDefinitionBuilder().withName("page").withCol(8).withRow(1).build();
+    	Flex pageFlex = newFlexBuilder().withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+    	
+    	usePageDefinition(page).withChildren(pageFlex).build();
+    	
+    	//3*6, 2*2, 4*8 vertical and horizontal children of pageFlex
+    	Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
+    	Flex pageFlexCh2 = newFlexBuilder().withName("pageFlexCh2").withCol(2).withRow(2).withDirection(Axis.VERTICAL).build();
+    	Flex pageFlexCh3 = newFlexBuilder().withName("pageFlexCh3").withCol(8).withRow(4).withDirection(Axis.HORIZONTAL).build();
+    	
+    	useFlex(pageFlex).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
+    	
+    	uiModel.addContent(page);
+    	validateModel();
+    	
+    	//organize invalid parent (first run)
+    	UiUtils.organizeElements(page);
+    	
+    	assertEquals(7, page.getRow());
+    	assertEquals(8, page.getCol());
+    	
+    	int sumOfCols = page.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	int sumOfRows = page.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	
+    	assertTrue(sumOfCols <= page.getCol());
+    	assertTrue(sumOfRows <= page.getRow());
+    	
+    	assertEquals(7, pageFlex.getRow());
+    	assertEquals(8, pageFlex.getCol());
+    	
+    	sumOfCols = pageFlex.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	int maxRow = pageFlex.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageFlex.getRow());
+    	assertTrue(sumOfCols <= pageFlex.getCol());
+    	assertTrue(maxRow <= pageFlex.getRow());
+    	
+    	assertEquals(1, pageFlex.getChildren().size());
+    	
+    	Optional<Flex> innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlex.getName() + "Inner")).findAny();
+    	assertTrue(innerFlex.isPresent());
+    	assertEquals(2, innerFlex.get().getChildren().size());
+    	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
+    	
+    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	int maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex.get().getRow());
+    	
+    	assertTrue(maxCol <= innerFlex.get().getCol());
+    	assertTrue(sumOfRows <= innerFlex.get().getRow());
+    	
+    	assertEquals(innerFlex.get().getName() + "Group1", innerFlex.get().getChildren().get(0).getName());
+    	assertEquals(innerFlex.get().getName() + "Group2", innerFlex.get().getChildren().get(1).getName());
+    	
+    	Flex group1 = (Flex) innerFlex.get().getChildren().get(0);
+    	Flex group2 = (Flex) innerFlex.get().getChildren().get(1);
+    	
+    	assertEquals(2, group1.getChildren().size());
+    	assertEquals(1, group2.getChildren().size());
+    	
+    	assertEquals(pageFlexCh1, group1.getChildren().get(0));
+    	assertEquals(pageFlexCh2, group1.getChildren().get(1));
+    	assertEquals(pageFlexCh3, group2.getChildren().get(0));
+
+    	//organize organized parent (second run)
+    	UiUtils.organizeElements(page);
+    	
+    	assertEquals(7, page.getRow());
+    	assertEquals(8, page.getCol());
+    	
+    	sumOfCols = page.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	sumOfRows = page.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	
+    	assertTrue(sumOfCols <= page.getCol());
+    	assertTrue(sumOfRows <= page.getRow());
+    	
+    	assertEquals(7, pageFlex.getRow());
+    	assertEquals(8, pageFlex.getCol());
+    	
+    	sumOfCols = pageFlex.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	maxRow = pageFlex.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageFlex.getRow());
+    	assertTrue(sumOfCols <= pageFlex.getCol());
+    	assertTrue(maxRow <= pageFlex.getRow());
+    	
+    	assertEquals(1, pageFlex.getChildren().size());
+    	
+    	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlex.getName() + "Inner")).findAny();
+    	assertTrue(innerFlex.isPresent());
+    	
+    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex.get().getRow());
+    	
+    	assertTrue(maxCol <= innerFlex.get().getCol());
+    	assertTrue(sumOfRows <= innerFlex.get().getRow());
+    	
+    	assertTrue(sumOfCols <= innerFlex.get().getCol());
+    	assertTrue(sumOfRows <= innerFlex.get().getRow());
+    	
+    	assertEquals(innerFlex.get().getName() + "Group1", innerFlex.get().getChildren().get(0).getName());
+    	assertEquals(innerFlex.get().getName() + "Group2", innerFlex.get().getChildren().get(1).getName());
+    	
+    	group1 = (Flex) innerFlex.get().getChildren().get(0);
+    	group2 = (Flex) innerFlex.get().getChildren().get(1);
+    	
+    	assertEquals(2, group1.getChildren().size());
+    	assertEquals(1, group2.getChildren().size());
+    	
+    	assertEquals(pageFlexCh1, group1.getChildren().get(0));
+    	assertEquals(pageFlexCh2, group1.getChildren().get(1));
+    	assertEquals(pageFlexCh3, group2.getChildren().get(0));
+    }
+    
+    @Test
+    void testOrganizeElementsFourLevels() throws Exception {
+    	
+    	//2*12 horizontal in 1*8 page
+    	PageDefinition page = newPageDefinitionBuilder().withName("page").withCol(8).withRow(1).build();
+    	Flex pageFlex = newFlexBuilder().withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+    	
+    	usePageDefinition(page).withChildren(pageFlex).build();
+    	
+    	//3*6, 2*2, 4*8 vertical and horizontal children of pageFlex
+    	Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
+    	Flex pageFlexCh2 = newFlexBuilder().withName("pageFlexCh2").withCol(2).withRow(2).withDirection(Axis.VERTICAL).build();
+    	Flex pageFlexCh3 = newFlexBuilder().withName("pageFlexCh3").withCol(8).withRow(4).withDirection(Axis.HORIZONTAL).build();
+    	
+    	useFlex(pageFlex).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
+    	
+    	//child 1
+    	Text text1 = newTextBuilder().withName("text1").withRow(5).withCol(8).build();
+    	Divider divider1 = newDividerBuilder().withName("divider1").withRow(1).withCol(12).build();
+    	Text text2 = newTextBuilder().withName("text2").withRow(5).withCol(8).build();
+    	
+    	useFlex(pageFlexCh1).withChildren(text1,divider1,text2).build();
+    	
+    	//child 2
+    	Text text3 = newTextBuilder().withName("text3").withRow(5).withCol(8).build();
+    	Button button1 = newButtonBuilder().withName("ok").withRow(2).withCol(6).build();
+    	Button button2 = newButtonBuilder().withName("cancel").withRow(2).withCol(6).build();
+    	
+    	useFlex(pageFlexCh2).withChildren(text3,button1,button2).build();
+    	
+    	//child 3
+    	Formatted formatted1 = newFormattedBuilder().withName("formatted1").withFormat("format").withRow(5).withCol(10).build();
+    	Spacer spacer = newSpacerBuilder().withName("spacer").withRow(5).withCol(1).build();
+    	Formatted formatted2 = newFormattedBuilder().withName("formatted2").withFormat("format").withRow(5).withCol(10).build();
+    	
+    	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
+    	
+    	uiModel.addContent(page);
+    	validateModel();
+    	
+    	//organize invalid parent (first run)
+    	UiUtils.organizeElements(page);
+    	
+    	assertEquals(26, page.getRow());
+    	assertEquals(8, page.getCol());
+    	
+    	int sumOfCols = page.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	int sumOfRows = page.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	
+    	assertTrue(sumOfCols <= page.getCol());
+    	assertTrue(sumOfRows <= page.getRow());
+    	
+    	assertEquals(26, pageFlex.getRow());
+    	assertEquals(8, pageFlex.getCol());
+    	
+    	sumOfCols = pageFlex.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	int maxRow = pageFlex.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageFlex.getRow());
+    	assertTrue(sumOfCols <= pageFlex.getCol());
+    	assertTrue(maxRow <= pageFlex.getRow());
+    	
+    	assertEquals(1, pageFlex.getChildren().size());
+    	
+    	Optional<Flex> innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlex.getName() + "Inner")).findAny();
+    	assertTrue(innerFlex.isPresent());
+    	assertEquals(2, innerFlex.get().getChildren().size());
+    	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
+    	
+    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	int maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex.get().getRow());
+    	
+    	assertTrue(maxCol <= innerFlex.get().getCol());
+    	assertTrue(sumOfRows <= innerFlex.get().getRow());
+    	
+    	assertEquals(innerFlex.get().getName() + "Group1", innerFlex.get().getChildren().get(0).getName());
+    	assertEquals(innerFlex.get().getName() + "Group2", innerFlex.get().getChildren().get(1).getName());
+    	
+    	Flex group1 = (Flex) innerFlex.get().getChildren().get(0);
+    	Flex group2 = (Flex) innerFlex.get().getChildren().get(1);
+    	
+    	assertEquals(2, group1.getChildren().size());
+    	assertEquals(1, group2.getChildren().size());
+    	
+    	Optional<Flex> innerFlex2 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh1.getName() + "Inner")).findAny();
+    	assertTrue(innerFlex2.isPresent());
+    	assertEquals(3, innerFlex2.get().getChildren().size());
+    	assertEquals(innerFlex2.get().getDirection(), Axis.VERTICAL);
+    	
+    	sumOfRows = innerFlex2.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	maxCol = innerFlex2.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex2.get().getRow());
+    	
+    	assertTrue(maxCol <= innerFlex2.get().getCol());
+    	assertTrue(sumOfRows <= innerFlex2.get().getRow());
+    	
+    	innerFlex2.get().getChildren().stream().forEach(group -> {
+    		int sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+        	int maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(group.getRow());
+        	assertTrue(sumOfChildrenCol <= group.getCol());
+        	assertTrue(maxChildRow <= group.getRow());
+    	});
+    	
+    	sumOfRows = pageFlexCh2.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	assertTrue(sumOfRows <= pageFlexCh2.getRow());
+    	
+    	Optional<Flex> innerFlex3 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh3.getName() + "Inner")).findAny();
+    	assertTrue(innerFlex3.isPresent());
+    	assertEquals(3, innerFlex3.get().getChildren().size());
+    	assertEquals(innerFlex3.get().getDirection(), Axis.VERTICAL);
+    	
+    	sumOfRows = innerFlex3.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	maxCol = innerFlex3.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex2.get().getRow());
+    	
+    	assertTrue(maxCol <= innerFlex3.get().getCol());
+    	assertTrue(sumOfRows <= innerFlex3.get().getRow());
+    	
+    	innerFlex3.get().getChildren().stream().forEach(group -> {
+    		int sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+        	int maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(group.getRow());
+        	assertTrue(sumOfChildrenCol <= group.getCol());
+        	assertTrue(maxChildRow <= group.getRow());
+    	});
+    	
+    	//organize organized parent (second run)
+    	UiUtils.organizeElements(page);
+    	
+    	assertEquals(26, page.getRow());
+    	assertEquals(8, page.getCol());
+    	
+    	sumOfCols = page.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	sumOfRows = page.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	
+    	assertTrue(sumOfCols <= page.getCol());
+    	assertTrue(sumOfRows <= page.getRow());
+    	
+    	assertEquals(26, pageFlex.getRow());
+    	assertEquals(8, pageFlex.getCol());
+    	
+    	sumOfCols = pageFlex.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	maxRow = pageFlex.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageFlex.getRow());
+    	assertTrue(sumOfCols <= pageFlex.getCol());
+    	assertTrue(maxRow <= pageFlex.getRow());
+    	
+    	assertEquals(1, pageFlex.getChildren().size());
+    	
+    	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlex.getName() + "Inner")).findAny();
+    	assertTrue(innerFlex.isPresent());
+    	assertEquals(2, innerFlex.get().getChildren().size());
+    	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
+    	
+    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex.get().getRow());
+    	
+    	assertTrue(maxCol <= innerFlex.get().getCol());
+    	assertTrue(sumOfRows <= innerFlex.get().getRow());
+    	
+    	assertEquals(innerFlex.get().getName() + "Group1", innerFlex.get().getChildren().get(0).getName());
+    	assertEquals(innerFlex.get().getName() + "Group2", innerFlex.get().getChildren().get(1).getName());
+    	
+    	group1 = (Flex) innerFlex.get().getChildren().get(0);
+    	group2 = (Flex) innerFlex.get().getChildren().get(1);
+    	
+    	assertEquals(2, group1.getChildren().size());
+    	assertEquals(1, group2.getChildren().size());
+    	
+    	innerFlex2 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh1.getName() + "Inner")).findAny();
+    	assertTrue(innerFlex2.isPresent());
+    	assertEquals(3, innerFlex2.get().getChildren().size());
+    	assertEquals(innerFlex2.get().getDirection(), Axis.VERTICAL);
+    	
+    	sumOfRows = innerFlex2.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	maxCol = innerFlex2.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex2.get().getRow());
+    	
+    	assertTrue(maxCol <= innerFlex2.get().getCol());
+    	assertTrue(sumOfRows <= innerFlex2.get().getRow());
+    	
+    	innerFlex2.get().getChildren().stream().forEach(group -> {
+    		int sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+        	int maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(group.getRow());
+        	assertTrue(sumOfChildrenCol <= group.getCol());
+        	assertTrue(maxChildRow <= group.getRow());
+    	});
+    	
+    	sumOfRows = pageFlexCh2.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	assertTrue(sumOfRows <= pageFlexCh2.getRow());
+    	
+    	innerFlex3 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh3.getName() + "Inner")).findAny();
+    	assertTrue(innerFlex3.isPresent());
+    	assertEquals(3, innerFlex3.get().getChildren().size());
+    	assertEquals(innerFlex3.get().getDirection(), Axis.VERTICAL);
+    	
+    	sumOfRows = innerFlex3.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	maxCol = innerFlex3.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex2.get().getRow());
+    	
+    	assertTrue(maxCol <= innerFlex3.get().getCol());
+    	assertTrue(sumOfRows <= innerFlex3.get().getRow());
+    	
+    	innerFlex3.get().getChildren().stream().forEach(group -> {
+    		int sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+        	int maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(group.getRow());
+        	assertTrue(sumOfChildrenCol <= group.getCol());
+        	assertTrue(maxChildRow <= group.getRow());
+    	});
+    }
+}
