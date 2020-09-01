@@ -6,9 +6,12 @@ import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newFlexBuilder;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newFormattedBuilder;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newPageDefinitionBuilder;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newSpacerBuilder;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newTabBuilder;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newTabControllerBuilder;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newTextBuilder;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.useFlex;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.usePageDefinition;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.useTabController;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -32,6 +35,8 @@ import hu.blackbelt.judo.meta.ui.Flex;
 import hu.blackbelt.judo.meta.ui.Formatted;
 import hu.blackbelt.judo.meta.ui.PageDefinition;
 import hu.blackbelt.judo.meta.ui.Spacer;
+import hu.blackbelt.judo.meta.ui.Tab;
+import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Text;
 
 
@@ -373,5 +378,160 @@ public class UiUtilTest {
         	assertTrue(sumOfChildrenCol <= group.getCol());
         	assertTrue(maxChildRow <= group.getRow());
     	});
+    }
+    
+    @Test
+    void testOrganizeElementsWithTabs() throws Exception {
+    	
+    	//2*12 horizontal in 1*8 page
+    	PageDefinition page = newPageDefinitionBuilder().withName("page").withCol(8).withRow(1).build();
+    	Flex pageFlex = newFlexBuilder().withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+    	
+    	usePageDefinition(page).withChildren(pageFlex).build();
+    	
+    	//3*6, 2*2, 4*8 vertical and horizontal children of pageFlex
+    	Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
+    	Flex pageFlexCh2 = newFlexBuilder().withName("pageFlexCh2").withCol(2).withRow(2).withDirection(Axis.VERTICAL).build();
+    	Flex pageFlexCh3 = newFlexBuilder().withName("pageFlexCh3").withCol(8).withRow(4).withDirection(Axis.HORIZONTAL).build();
+    	
+    	useFlex(pageFlex).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
+    	
+    	//TabController 1 in child 1
+    	TabController tabController1 = newTabControllerBuilder().withName("tabController1").withRow(1).withCol(9).build();
+    	
+    	Flex flexForTab11 = newFlexBuilder().withName("flexForTab11").withCol(6).withRow(3).withDirection(Axis.VERTICAL).build();
+    	Tab tab11 = newTabBuilder().withName("tab11").withElement(flexForTab11).build();
+    	
+    	Flex flexForTab12 = newFlexBuilder().withName("flexForTab12").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
+    	Tab tab12 = newTabBuilder().withName("tab12").withElement(flexForTab12).build();
+    	
+    	Flex flexForTab13 = newFlexBuilder().withName("flexForTab13").withCol(6).withRow(3).withDirection(Axis.VERTICAL).build();
+    	Tab tab13 = newTabBuilder().withName("tab13").withElement(flexForTab13).build();
+    	
+    	useTabController(tabController1).withTabs(tab11,tab12,tab13).build();
+    	
+    	Text text1 = newTextBuilder().withName("text1").withRow(5).withCol(8).build();
+    	Divider divider1 = newDividerBuilder().withName("divider1").withRow(1).withCol(12).build();
+    	
+    	Text text111 = newTextBuilder().withName("text111").withRow(5).withCol(8).build();
+    	Text text112 = newTextBuilder().withName("text112").withRow(50).withCol(8).build();
+    	
+    	Text text121 = newTextBuilder().withName("text121").withRow(8).withCol(2).build();
+    	Text text122 = newTextBuilder().withName("text122").withRow(5).withCol(8).build();
+    	
+    	Text text131 = newTextBuilder().withName("text131").withRow(5).withCol(8).build();
+    	Text text132 = newTextBuilder().withName("text132").withRow(5).withCol(9).build();
+    	
+    	useFlex(pageFlexCh1).withChildren(text1,divider1,tabController1).build();
+    	useFlex(flexForTab11).withChildren(text111,text112).build();
+    	useFlex(flexForTab12).withChildren(text121,text122).build();
+    	useFlex(flexForTab13).withChildren(text131,text132).build();
+    	
+    	//TabController 2 in Tab13
+    	TabController tabController2 = newTabControllerBuilder().withName("tabController2").withRow(1).withCol(9).build();
+    	
+    	Flex flexForTab21 = newFlexBuilder().withName("flexForTab21").withCol(2).withRow(3).withDirection(Axis.VERTICAL).build();
+    	Tab tab21 = newTabBuilder().withName("tab21").withElement(flexForTab21).build();
+    	
+    	Flex flexForTab22 = newFlexBuilder().withName("flexForTab22").withCol(1).withRow(3).withDirection(Axis.VERTICAL).build();
+    	Tab tab22 = newTabBuilder().withName("tab22").withElement(flexForTab22).build();
+    	
+    	Flex flexForTab23 = newFlexBuilder().withName("flexForTab23").withCol(1).withRow(3).withDirection(Axis.VERTICAL).build();
+    	Tab tab23 = newTabBuilder().withName("tab23").withElement(flexForTab23).build();
+    	
+    	Button button211 = newButtonBuilder().withName("button211").withRow(5).withCol(8).build();
+    	Button button212 = newButtonBuilder().withName("button212").withRow(50).withCol(8).build();
+    	
+    	Button button221 = newButtonBuilder().withName("button221").withRow(8).withCol(2).build();
+    	Button button222 = newButtonBuilder().withName("button222").withRow(5).withCol(8).build();
+    	
+    	Button button231 = newButtonBuilder().withName("button231").withRow(5).withCol(8).build();
+    	Button button232 = newButtonBuilder().withName("button232").withRow(5).withCol(9).build();
+    	
+    	useFlex(flexForTab21).withChildren(button211,button212).build();
+    	useFlex(flexForTab22).withChildren(button221,button222).build();
+    	useFlex(flexForTab23).withChildren(button231,button232).build();
+    	
+    	useTabController(tabController2).withTabs(tab21,tab22,tab23).build();
+    	useFlex(flexForTab13).withChildren(tabController2).build();
+    	
+    	//child 2
+    	Text text3 = newTextBuilder().withName("text3").withRow(5).withCol(8).build();
+    	Button button1 = newButtonBuilder().withName("ok").withRow(2).withCol(6).build();
+    	Button button2 = newButtonBuilder().withName("cancel").withRow(2).withCol(6).build();
+    	
+    	useFlex(pageFlexCh2).withChildren(text3,button1,button2).build();
+    	
+    	//child 3
+    	Formatted formatted1 = newFormattedBuilder().withName("formatted1").withFormat("format").withRow(5).withCol(10).build();
+    	Spacer spacer = newSpacerBuilder().withName("spacer").withRow(5).withCol(1).build();
+    	Formatted formatted2 = newFormattedBuilder().withName("formatted2").withFormat("format").withRow(5).withCol(10).build();
+    	
+    	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
+    	
+    	uiModel.addContent(page);
+    	validateModel();
+    	
+    	//organize invalid parent (first run)
+    	UiUtils.organizeElements(page);
+    	
+    	Optional<TabController> tabc1 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
+    	assertTrue(tabc1.isPresent());
+    	
+    	int maxRow1 = tabc1.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToInt(Integer::valueOf).max().orElse(tabc1.get().getRow());
+    	
+    	tabc1.get().getTabs().stream().forEach(t -> {
+    		assertTrue(t.getElement().getCol() == tabc1.get().getCol());
+    		assertTrue(t.getElement().getRow() == maxRow1);
+    	});
+    	
+    	Optional<Container> tabc1Container = UiUtils.getAllContents(page, Container.class).filter(c -> c.getChildren().contains(tabc1.get())).findAny();
+    	assertTrue(tabc1Container.isPresent());
+    	assertTrue(tabc1.get().getRow() <= tabc1Container.get().getRow());
+    	
+    	Optional<TabController> tabc2 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController2.getName())).findAny();
+    	assertTrue(tabc2.isPresent());
+    	
+    	int maxRow2 = tabc2.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToInt(Integer::valueOf).max().orElse(tabc2.get().getRow());
+    	
+    	tabc2.get().getTabs().stream().forEach(t -> {
+    		assertTrue(t.getElement().getCol() == tabc2.get().getCol());
+    		assertTrue(t.getElement().getRow() == maxRow2);
+    	});
+    	
+    	Optional<Container> tabc2Container = UiUtils.getAllContents(page, Container.class).filter(c -> c.getChildren().contains(tabc2.get())).findAny();
+    	assertTrue(tabc2Container.isPresent());
+    	assertTrue(tabc2.get().getRow() <= tabc2Container.get().getRow());
+    	
+    	//organize valid parent (second run)
+    	UiUtils.organizeElements(page);
+    	
+    	Optional<TabController> tabc21 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
+    	assertTrue(tabc21.isPresent());
+    	
+    	int maxRow21 = tabc21.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToInt(Integer::valueOf).max().orElse(tabc21.get().getRow());
+    	
+    	tabc21.get().getTabs().stream().forEach(t -> {
+    		assertTrue(t.getElement().getCol() == tabc21.get().getCol());
+    		assertTrue(t.getElement().getRow() == maxRow21);
+    	});
+    	
+    	tabc1Container = UiUtils.getAllContents(page, Container.class).filter(c -> c.getChildren().contains(tabc21.get())).findAny();
+    	assertTrue(tabc1Container.isPresent());
+    	assertTrue(tabc21.get().getRow() <= tabc1Container.get().getRow());
+    	
+    	Optional<TabController>  tabc22 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController2.getName())).findAny();
+    	assertTrue(tabc22.isPresent());
+    	
+    	int maxRow22 = tabc22.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToInt(Integer::valueOf).max().orElse(tabc22.get().getRow());
+    	
+    	tabc22.get().getTabs().stream().forEach(t -> {
+    		assertTrue(t.getElement().getCol() == tabc22.get().getCol());
+    		assertTrue(t.getElement().getRow() == maxRow22);
+    	});
+    	
+    	tabc2Container = UiUtils.getAllContents(page, Container.class).filter(c -> c.getChildren().contains(tabc22.get())).findAny();
+    	assertTrue(tabc2Container.isPresent());
+    	assertTrue(tabc22.get().getRow() <= tabc2Container.get().getRow());
     }
 }

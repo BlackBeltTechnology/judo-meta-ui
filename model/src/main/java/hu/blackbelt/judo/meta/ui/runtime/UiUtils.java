@@ -3,6 +3,7 @@ package hu.blackbelt.judo.meta.ui.runtime;
 import hu.blackbelt.judo.meta.ui.Axis;
 import hu.blackbelt.judo.meta.ui.Container;
 import hu.blackbelt.judo.meta.ui.Flex;
+import hu.blackbelt.judo.meta.ui.Tab;
 import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 
@@ -80,20 +81,6 @@ public class UiUtils {
     	return element.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(element.getCol());
     }
     
-    public static void alignHeightOfTabs(TabController controller) {
-    	int row = controller.getTabs().stream().map(c -> c.getElement().getRow()).mapToInt(Integer::valueOf).max().orElse(controller.getRow());
-		controller.setRow(row);
-		controller.getTabs().stream().forEach(t -> {
-			t.getElement().setRow(row);
-		});
-    }
-    
-    public static void alignWidthOfTabs(TabController controller) {
-    	controller.getTabs().stream().forEach(t -> {
-			t.getElement().setCol(controller.getCol());
-		});
-    }
-    
     /**
      * Resets the col value of an element if the given value is less than the current col value.
      *
@@ -137,6 +124,7 @@ public class UiUtils {
     /**
      * Recursively regroups child elements of a container Visual Element, if they don't fit horizontally within the container element,
      * at the same time recalculates row value of the containers, if the children don't fit vertically.
+     * Tab Elements of a TabController are first resized horizontally to match the TabController size. Tab elements are than reorganized recursively, then the row values are set to the biggest row value of all elements.
      *
      * @param element a VisualElement object
      */
@@ -201,6 +189,24 @@ public class UiUtils {
     			}
     			extendRowSize(element, height);
     		}
+        } else if (element instanceof TabController) {
+        	((TabController) element).getTabs().stream().forEach(t -> {
+        		t.getElement().setCol(element.getCol());
+        		
+        		organizeElements(t.getElement());
+        		
+        		if (element.getRow() < t.getElement().getRow()) {
+        			element.setRow(t.getElement().getRow());
+        		}
+        	});
+
+        	int rowSize = element.getRow();
+        	
+        	((TabController) element).getTabs().stream().forEach(t -> {
+        		t.getElement().setRow(rowSize);
+        	});
+
+        	element.setRow(rowSize + ((TabController) element).getControllerRow());
         }
     }
     
