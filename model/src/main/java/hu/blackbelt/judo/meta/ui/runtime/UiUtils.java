@@ -135,9 +135,19 @@ public class UiUtils {
     		ListIterator<VisualElement> childIterator = ((Container) element).getChildren().listIterator();
     		
     		if (mustOrganizeHorizontally(element)) {
-    			Flex inner = newFlexBuilder().withName(element.getName() + "Inner").withDirection(Axis.VERTICAL).withCol(element.getCol()).withRow(1).build();
+    			Flex inner = newFlexBuilder()
+    					.withName(element.getName() + "Inner")
+    					.withDirection(Axis.VERTICAL)
+    					.withCol(element.getCol())
+    					.withRow(1)
+    					.build();
     			int groupCounter = 1;
-    			Flex group = newFlexBuilder().withName(inner.getName() + "Group" + (groupCounter++)).withDirection(Axis.HORIZONTAL).withCol(element.getCol()).withRow(1).build();
+    			Flex group = newFlexBuilder()
+    					.withName(inner.getName() + "Group" + (groupCounter++))
+    					.withDirection(Axis.HORIZONTAL)
+    					.withCol(element.getCol())
+    					.withRow(1)
+    					.build();
     			inner.getChildren().add(group);
     			int columnCounter = 0;
         		

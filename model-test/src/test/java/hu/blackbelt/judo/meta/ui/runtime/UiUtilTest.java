@@ -38,7 +38,7 @@ import hu.blackbelt.judo.meta.ui.Spacer;
 import hu.blackbelt.judo.meta.ui.Tab;
 import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Text;
-
+import hu.blackbelt.judo.meta.ui.VisualElement;
 
 public class UiUtilTest {
 
@@ -83,8 +83,10 @@ public class UiUtilTest {
     	uiModel.addContent(page);
     	validateModel();
     	
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
     	//organize invalid parent (first run)
     	UiUtils.organizeElements(page);
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
     	
     	assertEquals(7, page.getRow());
     	assertEquals(8, page.getCol());
@@ -129,8 +131,10 @@ public class UiUtilTest {
     	assertEquals(pageFlexCh2, group1.getChildren().get(1));
     	assertEquals(pageFlexCh3, group2.getChildren().get(0));
 
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
     	//organize organized parent (second run)
     	UiUtils.organizeElements(page);
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
     	
     	assertEquals(7, page.getRow());
     	assertEquals(8, page.getCol());
@@ -217,8 +221,10 @@ public class UiUtilTest {
     	uiModel.addContent(page);
     	validateModel();
     	
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
     	//organize invalid parent (first run)
     	UiUtils.organizeElements(page);
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
     	
     	assertEquals(26, page.getRow());
     	assertEquals(8, page.getCol());
@@ -298,8 +304,10 @@ public class UiUtilTest {
         	assertTrue(maxChildRow <= group.getRow());
     	});
     	
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
     	//organize organized parent (second run)
     	UiUtils.organizeElements(page);
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
     	
     	assertEquals(26, page.getRow());
     	assertEquals(8, page.getCol());
@@ -472,8 +480,10 @@ public class UiUtilTest {
     	uiModel.addContent(page);
     	validateModel();
     	
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
     	//organize invalid parent (first run)
     	UiUtils.organizeElements(page);
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
     	
     	Optional<TabController> tabc1 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
     	assertTrue(tabc1.isPresent());
@@ -503,8 +513,10 @@ public class UiUtilTest {
     	assertTrue(tabc2Container.isPresent());
     	assertTrue(tabc2.get().getRow() <= tabc2Container.get().getRow());
     	
-    	//organize valid parent (second run)
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
+    	//organize organized parent (second run)
     	UiUtils.organizeElements(page);
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
     	
     	Optional<TabController> tabc21 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
     	assertTrue(tabc21.isPresent());
@@ -533,5 +545,56 @@ public class UiUtilTest {
     	tabc2Container = UiUtils.getAllContents(page, Container.class).filter(c -> c.getChildren().contains(tabc22.get())).findAny();
     	assertTrue(tabc2Container.isPresent());
     	assertTrue(tabc22.get().getRow() <= tabc2Container.get().getRow());
+    }
+    
+    private static String printElement(VisualElement element) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(print(element,0,false));
+        return sb.toString();
+    }
+      
+    private static String print(VisualElement element, int level, boolean isTab) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < level; ++i) sb.append("  ");
+        if (isTab) sb.append("TAB: ");
+        sb.append(element.getName());
+        
+        if(UiUtils.isHorizontalFlex(element)) {
+          sb.append("---HORIZONTAL---");
+          int sumCol = UiUtils.getSumOfCols((Container) element);
+          int maxRow = UiUtils.getMaxOfRows((Container) element);
+          sb.append(maxRow + " rows in " + element.getRow());
+          if (maxRow <= element.getRow()) sb.append(" ***FITS*** //////// ");
+          else sb.append(" ===WRONG=== //////// ");
+          sb.append(sumCol + " cols in " + element.getCol());
+          if (sumCol <= element.getCol()) sb.append(" ***FITS*** ");
+          else sb.append(" ===WRONG=== ");
+        }
+        else if(UiUtils.isVerticalFlex(element)) {
+          sb.append("|||VERTICAL||| ");
+          int sumRow = UiUtils.getSumOfRows((Container) element);
+          int maxCol = UiUtils.getMaxOfCols((Container) element);
+
+          sb.append(sumRow + " rows in " + element.getRow());
+          if (sumRow <= element.getRow()) sb.append(" ***FITS*** //////// ");
+          else sb.append(" ===WRONG=== //////// ");
+          
+          sb.append(maxCol + " cols in " + element.getCol());
+          if (maxCol <= element.getCol()) sb.append(" ***FITS*** ");
+          else sb.append(" ===WRONG=== ");
+        } else {
+          sb.append(" (" + element.getRow() + "*" + element.getCol() + ")");
+        }
+        
+        if (element instanceof Container) {
+          sb.append("\n");
+          for (VisualElement c : ((Container) element).getChildren()) sb.append(print(c,level+1,false));
+        } else if (element instanceof TabController) {
+        	sb.append("\n");
+            for (Tab c : ((TabController) element).getTabs()) sb.append(print(c.getElement(),level+1,true));
+        } else {
+          sb.append("\n");
+        }
+        return sb.toString();
     }
 }
