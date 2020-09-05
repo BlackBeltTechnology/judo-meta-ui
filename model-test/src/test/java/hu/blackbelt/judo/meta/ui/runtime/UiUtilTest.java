@@ -1,23 +1,13 @@
 package hu.blackbelt.judo.meta.ui.runtime;
 
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newButtonBuilder;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newDividerBuilder;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newFlexBuilder;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newFormattedBuilder;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newPageDefinitionBuilder;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newSpacerBuilder;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newTabBuilder;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newTabControllerBuilder;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newTextBuilder;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.useFlex;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.usePageDefinition;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.useTabController;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Collections;
 import java.util.Optional;
 
+import hu.blackbelt.judo.meta.ui.*;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,18 +17,6 @@ import org.slf4j.LoggerFactory;
 
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
-import hu.blackbelt.judo.meta.ui.Axis;
-import hu.blackbelt.judo.meta.ui.Button;
-import hu.blackbelt.judo.meta.ui.Container;
-import hu.blackbelt.judo.meta.ui.Divider;
-import hu.blackbelt.judo.meta.ui.Flex;
-import hu.blackbelt.judo.meta.ui.Formatted;
-import hu.blackbelt.judo.meta.ui.PageDefinition;
-import hu.blackbelt.judo.meta.ui.Spacer;
-import hu.blackbelt.judo.meta.ui.Tab;
-import hu.blackbelt.judo.meta.ui.TabController;
-import hu.blackbelt.judo.meta.ui.Text;
-import hu.blackbelt.judo.meta.ui.VisualElement;
 
 public class UiUtilTest {
 
@@ -66,48 +44,53 @@ public class UiUtilTest {
 
     @Test
     void testOrganizeElementsThreeLevels() throws Exception {
-    	
+
     	//2*12 horizontal in 1*8 page
-    	PageDefinition page = newPageDefinitionBuilder().withName("page").withCol(8).withRow(1).build();
-    	Flex pageFlex = newFlexBuilder().withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
-    	
-    	usePageDefinition(page).withChildren(pageFlex).build();
+		LayoutType layoutType = newLayoutTypeBuilder().withType("test").withCols(8).build();
+
+		PageDefinition page = newPageDefinitionBuilder().withName("page").build();
+
+		PageContainer pageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+
+    	usePageDefinition(page).withContainers(pageContainer).build();
     	
     	//3*6, 2*2, 4*8 vertical and horizontal children of pageFlex
     	Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
     	Flex pageFlexCh2 = newFlexBuilder().withName("pageFlexCh2").withCol(2).withRow(2).withDirection(Axis.VERTICAL).build();
     	Flex pageFlexCh3 = newFlexBuilder().withName("pageFlexCh3").withCol(8).withRow(4).withDirection(Axis.HORIZONTAL).build();
     	
-    	useFlex(pageFlex).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
+    	useFlex(pageContainer).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
     	
     	uiModel.addContent(page);
+		uiModel.addContent(layoutType);
+
     	validateModel();
     	
-    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	UiUtils.organizeElements(page);
-    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
-    	assertEquals(7, page.getRow());
-    	assertEquals(8, page.getCol());
+    	assertEquals(7, pageContainer.getRow());
+    	assertEquals(8, pageContainer.getCol());
     	
-    	int sumOfCols = page.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	int sumOfRows = page.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	int sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	int sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
     	
-    	assertTrue(sumOfCols <= page.getCol());
-    	assertTrue(sumOfRows <= page.getRow());
+    	assertTrue(sumOfCols <= pageContainer.getCol());
+    	assertTrue(sumOfRows <= pageContainer.getRow());
     	
-    	assertEquals(7, pageFlex.getRow());
-    	assertEquals(8, pageFlex.getCol());
+    	assertEquals(7, pageContainer.getRow());
+    	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = pageFlex.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
-    	int maxRow = pageFlex.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageFlex.getRow());
-    	assertTrue(sumOfCols <= pageFlex.getCol());
-    	assertTrue(maxRow <= pageFlex.getRow());
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	int maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageContainer.getRow());
+    	assertTrue(sumOfCols <= pageContainer.getCol());
+    	assertTrue(maxRow <= pageContainer.getRow());
     	
-    	assertEquals(1, pageFlex.getChildren().size());
+    	assertEquals(1, pageContainer.getChildren().size());
     	
-    	Optional<Flex> innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlex.getName() + "Inner")).findAny();
+    	Optional<Flex> innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "Inner")).findAny();
     	assertTrue(innerFlex.isPresent());
     	assertEquals(2, innerFlex.get().getChildren().size());
     	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
@@ -131,31 +114,31 @@ public class UiUtilTest {
     	assertEquals(pageFlexCh2, group1.getChildren().get(1));
     	assertEquals(pageFlexCh3, group2.getChildren().get(0));
 
-    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize organized parent (second run)
-    	UiUtils.organizeElements(page);
-    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
-    	assertEquals(7, page.getRow());
-    	assertEquals(8, page.getCol());
+    	assertEquals(7, pageContainer.getRow());
+    	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = page.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	sumOfRows = page.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
     	
-    	assertTrue(sumOfCols <= page.getCol());
-    	assertTrue(sumOfRows <= page.getRow());
+    	assertTrue(sumOfCols <= pageContainer.getCol());
+    	assertTrue(sumOfRows <= pageContainer.getRow());
     	
-    	assertEquals(7, pageFlex.getRow());
-    	assertEquals(8, pageFlex.getCol());
+    	assertEquals(7, pageContainer.getRow());
+    	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = pageFlex.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	maxRow = pageFlex.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageFlex.getRow());
-    	assertTrue(sumOfCols <= pageFlex.getCol());
-    	assertTrue(maxRow <= pageFlex.getRow());
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageContainer.getRow());
+    	assertTrue(sumOfCols <= pageContainer.getCol());
+    	assertTrue(maxRow <= pageContainer.getRow());
     	
-    	assertEquals(1, pageFlex.getChildren().size());
+    	assertEquals(1, pageContainer.getChildren().size());
     	
-    	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlex.getName() + "Inner")).findAny();
+    	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "Inner")).findAny();
     	assertTrue(innerFlex.isPresent());
     	
     	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
@@ -185,17 +168,19 @@ public class UiUtilTest {
     void testOrganizeElementsFourLevels() throws Exception {
     	
     	//2*12 horizontal in 1*8 page
-    	PageDefinition page = newPageDefinitionBuilder().withName("page").withCol(8).withRow(1).build();
-    	Flex pageFlex = newFlexBuilder().withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+		LayoutType layoutType = newLayoutTypeBuilder().withType("test").withCols(8).build();
+
+    	PageDefinition page = newPageDefinitionBuilder().withName("page").build();
+    	PageContainer pageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
     	
-    	usePageDefinition(page).withChildren(pageFlex).build();
-    	
+		usePageDefinition(page).withContainers(pageContainer).build();
+
     	//3*6, 2*2, 4*8 vertical and horizontal children of pageFlex
     	Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
     	Flex pageFlexCh2 = newFlexBuilder().withName("pageFlexCh2").withCol(2).withRow(2).withDirection(Axis.VERTICAL).build();
     	Flex pageFlexCh3 = newFlexBuilder().withName("pageFlexCh3").withCol(8).withRow(4).withDirection(Axis.HORIZONTAL).build();
     	
-    	useFlex(pageFlex).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
+    	useFlex(pageContainer).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
     	
     	//child 1
     	Text text1 = newTextBuilder().withName("text1").withRow(5).withCol(8).build();
@@ -206,8 +191,8 @@ public class UiUtilTest {
     	
     	//child 2
     	Text text3 = newTextBuilder().withName("text3").withRow(5).withCol(8).build();
-    	Button button1 = newButtonBuilder().withName("ok").withRow(2).withCol(6).build();
-    	Button button2 = newButtonBuilder().withName("cancel").withRow(2).withCol(6).build();
+    	Button button1 = newButtonBuilder().withName("ok").withAction(newSaveActionBuilder().build()).withRow(2).withCol(6).build();
+    	Button button2 = newButtonBuilder().withName("cancel").withAction(newBackActionBuilder().build()).withRow(2).withCol(6).build();
     	
     	useFlex(pageFlexCh2).withChildren(text3,button1,button2).build();
     	
@@ -219,33 +204,34 @@ public class UiUtilTest {
     	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
     	
     	uiModel.addContent(page);
+		uiModel.addContent(layoutType);
     	validateModel();
     	
-    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	UiUtils.organizeElements(page);
-    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
-    	assertEquals(26, page.getRow());
-    	assertEquals(8, page.getCol());
+    	assertEquals(26, pageContainer.getRow());
+    	assertEquals(8, pageContainer.getCol());
     	
-    	int sumOfCols = page.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	int sumOfRows = page.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	int sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	int sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
     	
-    	assertTrue(sumOfCols <= page.getCol());
-    	assertTrue(sumOfRows <= page.getRow());
+    	assertTrue(sumOfCols <= pageContainer.getCol());
+    	assertTrue(sumOfRows <= pageContainer.getRow());
     	
-    	assertEquals(26, pageFlex.getRow());
-    	assertEquals(8, pageFlex.getCol());
+    	assertEquals(26, pageContainer.getRow());
+    	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = pageFlex.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	int maxRow = pageFlex.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageFlex.getRow());
-    	assertTrue(sumOfCols <= pageFlex.getCol());
-    	assertTrue(maxRow <= pageFlex.getRow());
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	int maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageContainer.getRow());
+    	assertTrue(sumOfCols <= pageContainer.getCol());
+    	assertTrue(maxRow <= pageContainer.getRow());
     	
-    	assertEquals(1, pageFlex.getChildren().size());
+    	assertEquals(1, pageContainer.getChildren().size());
     	
-    	Optional<Flex> innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlex.getName() + "Inner")).findAny();
+    	Optional<Flex> innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "Inner")).findAny();
     	assertTrue(innerFlex.isPresent());
     	assertEquals(2, innerFlex.get().getChildren().size());
     	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
@@ -304,31 +290,31 @@ public class UiUtilTest {
         	assertTrue(maxChildRow <= group.getRow());
     	});
     	
-    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize organized parent (second run)
-    	UiUtils.organizeElements(page);
-    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
-    	assertEquals(26, page.getRow());
-    	assertEquals(8, page.getCol());
+    	assertEquals(26, pageContainer.getRow());
+    	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = page.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	sumOfRows = page.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
     	
-    	assertTrue(sumOfCols <= page.getCol());
-    	assertTrue(sumOfRows <= page.getRow());
+    	assertTrue(sumOfCols <= pageContainer.getCol());
+    	assertTrue(sumOfRows <= pageContainer.getRow());
     	
-    	assertEquals(26, pageFlex.getRow());
-    	assertEquals(8, pageFlex.getCol());
+    	assertEquals(26, pageContainer.getRow());
+    	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = pageFlex.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	maxRow = pageFlex.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageFlex.getRow());
-    	assertTrue(sumOfCols <= pageFlex.getCol());
-    	assertTrue(maxRow <= pageFlex.getRow());
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    	maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageContainer.getRow());
+    	assertTrue(sumOfCols <= pageContainer.getCol());
+    	assertTrue(maxRow <= pageContainer.getRow());
     	
-    	assertEquals(1, pageFlex.getChildren().size());
+    	assertEquals(1, pageContainer.getChildren().size());
     	
-    	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlex.getName() + "Inner")).findAny();
+    	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "Inner")).findAny();
     	assertTrue(innerFlex.isPresent());
     	assertEquals(2, innerFlex.get().getChildren().size());
     	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
@@ -392,17 +378,19 @@ public class UiUtilTest {
     void testOrganizeElementsWithTabs() throws Exception {
     	
     	//2*12 horizontal in 1*8 page
-    	PageDefinition page = newPageDefinitionBuilder().withName("page").withCol(8).withRow(1).build();
-    	Flex pageFlex = newFlexBuilder().withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+		LayoutType layoutType = newLayoutTypeBuilder().withType("test").withCols(8).build();
+
+    	PageDefinition page = newPageDefinitionBuilder().withName("page").build();
+    	PageContainer pageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
     	
-    	usePageDefinition(page).withChildren(pageFlex).build();
+    	usePageDefinition(page).withContainers(pageContainer).build();
     	
     	//3*6, 2*2, 4*8 vertical and horizontal children of pageFlex
     	Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
     	Flex pageFlexCh2 = newFlexBuilder().withName("pageFlexCh2").withCol(2).withRow(2).withDirection(Axis.VERTICAL).build();
     	Flex pageFlexCh3 = newFlexBuilder().withName("pageFlexCh3").withCol(8).withRow(4).withDirection(Axis.HORIZONTAL).build();
     	
-    	useFlex(pageFlex).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
+    	useFlex(pageContainer).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
     	
     	//TabController 1 in child 1
     	TabController tabController1 = newTabControllerBuilder().withName("tabController1").withRow(1).withCol(9).build();
@@ -446,15 +434,15 @@ public class UiUtilTest {
     	
     	Flex flexForTab23 = newFlexBuilder().withName("flexForTab23").withCol(1).withRow(3).withDirection(Axis.VERTICAL).build();
     	Tab tab23 = newTabBuilder().withName("tab23").withElement(flexForTab23).build();
+
+    	Button button211 = newButtonBuilder().withName("button211").withAction(newBackActionBuilder().build()).withRow(5).withCol(8).build();
+    	Button button212 = newButtonBuilder().withName("button212").withAction(newBackActionBuilder().build()).withRow(50).withCol(8).build();
     	
-    	Button button211 = newButtonBuilder().withName("button211").withRow(5).withCol(8).build();
-    	Button button212 = newButtonBuilder().withName("button212").withRow(50).withCol(8).build();
+    	Button button221 = newButtonBuilder().withName("button221").withAction(newBackActionBuilder().build()).withRow(8).withCol(2).build();
+    	Button button222 = newButtonBuilder().withName("button222").withAction(newBackActionBuilder().build()).withRow(5).withCol(8).build();
     	
-    	Button button221 = newButtonBuilder().withName("button221").withRow(8).withCol(2).build();
-    	Button button222 = newButtonBuilder().withName("button222").withRow(5).withCol(8).build();
-    	
-    	Button button231 = newButtonBuilder().withName("button231").withRow(5).withCol(8).build();
-    	Button button232 = newButtonBuilder().withName("button232").withRow(5).withCol(9).build();
+    	Button button231 = newButtonBuilder().withName("button231").withAction(newBackActionBuilder().build()).withRow(5).withCol(8).build();
+    	Button button232 = newButtonBuilder().withName("button232").withAction(newBackActionBuilder().build()).withRow(5).withCol(9).build();
     	
     	useFlex(flexForTab21).withChildren(button211,button212).build();
     	useFlex(flexForTab22).withChildren(button221,button222).build();
@@ -465,8 +453,8 @@ public class UiUtilTest {
     	
     	//child 2
     	Text text3 = newTextBuilder().withName("text3").withRow(5).withCol(8).build();
-    	Button button1 = newButtonBuilder().withName("ok").withRow(2).withCol(6).build();
-    	Button button2 = newButtonBuilder().withName("cancel").withRow(2).withCol(6).build();
+    	Button button1 = newButtonBuilder().withName("ok").withAction(newSaveActionBuilder().build()).withRow(2).withCol(6).build();
+    	Button button2 = newButtonBuilder().withName("cancel").withAction(newBackActionBuilder().build()).withRow(2).withCol(6).build();
     	
     	useFlex(pageFlexCh2).withChildren(text3,button1,button2).build();
     	
@@ -478,12 +466,13 @@ public class UiUtilTest {
     	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
     	
     	uiModel.addContent(page);
+		uiModel.addContent(layoutType);
     	validateModel();
     	
-    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	UiUtils.organizeElements(page);
-    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
     	Optional<TabController> tabc1 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
     	assertTrue(tabc1.isPresent());
@@ -513,10 +502,10 @@ public class UiUtilTest {
     	assertTrue(tabc2Container.isPresent());
     	assertTrue(tabc2.get().getRow() <= tabc2Container.get().getRow());
     	
-    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(page));
+    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize organized parent (second run)
-    	UiUtils.organizeElements(page);
-    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(page));
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
     	Optional<TabController> tabc21 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
     	assertTrue(tabc21.isPresent());

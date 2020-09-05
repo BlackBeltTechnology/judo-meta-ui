@@ -127,11 +127,12 @@ public class UiUtils {
      * Tab Elements of a TabController are first resized horizontally to match the TabController size. Tab elements are than reorganized recursively, then the row values are set to the biggest row value of all elements.
      *
      * @param element a VisualElement object
+     * @param the requested column
      */
-    public static void organizeElements(VisualElement element) {
+    public static void organizeElements(VisualElement element, int width) {
     	if ((element instanceof Container)) {
     		
-    		int width = element.getCol();
+    		element.setCol(width);
     		ListIterator<VisualElement> childIterator = ((Container) element).getChildren().listIterator();
     		
     		if (mustOrganizeHorizontally(element)) {
@@ -166,7 +167,7 @@ public class UiUtils {
         	   		group.getChildren().add(child);
         	   		columnCounter += child.getCol();
         	   		
-        	   		organizeElements(child);
+        	   		organizeElements(child, child.getCol());
         	   		
         	   		if (group.getRow() < child.getRow()) {
         	   			inner.setRow(inner.getRow() - group.getRow());
@@ -187,7 +188,7 @@ public class UiUtils {
     				VisualElement child = childIterator.next();
     		    	shrinkColSize(child, width);
     		    	
-    		    	organizeElements(child);
+    		    	organizeElements(child, child.getCol());
     		    	
     		    	if (horizontal) {
     		    		if (height < child.getRow()) {
@@ -203,7 +204,7 @@ public class UiUtils {
         	((TabController) element).getTabs().stream().forEach(t -> {
         		t.getElement().setCol(element.getCol());
         		
-        		organizeElements(t.getElement());
+        		organizeElements(t.getElement(), t.getElement().getCol());
         		
         		if (element.getRow() < t.getElement().getRow()) {
         			element.setRow(t.getElement().getRow());
