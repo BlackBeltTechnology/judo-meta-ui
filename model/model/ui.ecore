@@ -377,7 +377,7 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="sourceRelationType" lowerBound="1"
           eType="#//data/RelationType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="behaviour" lowerBound="1"
-          eType="#//data/RelationBehaviour"/>
+          eType="#//data/RelationBehaviour" defaultValueLiteral="GET"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationBehaviour">
       <eLiterals name="GET"/>
