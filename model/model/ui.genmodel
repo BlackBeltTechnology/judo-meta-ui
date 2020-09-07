@@ -235,17 +235,17 @@
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/MAPPED"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/TRANSIENT"/>
       </genEnums>
-      <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/RelationBehaviour">
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviour/GET"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviour/CREATE"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviour/UPDATE"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviour/DELETE"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviour/SET"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviour/UNSET"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviour/ADD"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviour/REMOVE"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviour/RANGE"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviour/TEMPLATE"/>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/RelationBehaviourType">
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/GET"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/CREATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/UPDATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/DELETE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/SET"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/UNSET"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/ADD"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/REMOVE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/RANGE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/TEMPLATE"/>
       </genEnums>
       <genClasses image="false" ecoreClass="ui.ecore#//data/DataElement"/>
       <genClasses ecoreClass="ui.ecore#//data/ClassType">
@@ -266,6 +266,8 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/relationKind"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/memberType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isReadOnly"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/sourceBehaviours"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/targetBehaviours"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/behaviours"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
@@ -307,10 +309,12 @@
       <genClasses ecoreClass="ui.ecore#//data/EnumerationMember">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/EnumerationMember/ordinal"/>
       </genClasses>
-      <genClasses ecoreClass="ui.ecore#//data/RelationBehaviourBySourceRelation">
+      <genClasses documentation="ClassType clazz = (ClassType) this.targetRelationType.eContainer();&#xA;clazz.getName() + &quot;.&quot; + this.getTargetRelationType().getName() &#x9;+ this.behavioutTypes.stream().collect(java.util.stream.Collectors.joining(&quot;, &quot;));"
+          ecoreClass="ui.ecore#//data/RelationBehaviour">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference ui.ecore#//data/RelationBehaviourBySourceRelation/sourceRelationType"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationBehaviourBySourceRelation/behaviour"/>
+            ecoreFeature="ecore:EReference ui.ecore#//data/RelationBehaviour/targetRelationType"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationBehaviour/behaviourTypes"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/toString"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>

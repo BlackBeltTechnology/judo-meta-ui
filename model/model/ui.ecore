@@ -310,8 +310,12 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isReadOnly" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="sourceBehaviours" upperBound="-1"
+          eType="#//data/RelationBehaviour" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="targetBehaviours" upperBound="-1"
+          eType="#//data/RelationBehaviour" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="behaviours" upperBound="-1"
-          eType="#//data/RelationBehaviourBySourceRelation" containment="true"/>
+          eType="#//data/RelationBehaviour" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="AttributeType" eSuperTypes="#//data/DataElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
@@ -373,13 +377,14 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="ordinal" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="RelationBehaviourBySourceRelation">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="sourceRelationType" lowerBound="1"
+    <eClassifiers xsi:type="ecore:EClass" name="RelationBehaviour">
+      <eOperations name="toString" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="targetRelationType" lowerBound="1"
           eType="#//data/RelationType"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="behaviour" lowerBound="1"
-          eType="#//data/RelationBehaviour" defaultValueLiteral="GET"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="behaviourTypes" upperBound="-1"
+          eType="#//data/RelationBehaviourType" defaultValueLiteral=""/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EEnum" name="RelationBehaviour">
+    <eClassifiers xsi:type="ecore:EEnum" name="RelationBehaviourType">
       <eLiterals name="GET"/>
       <eLiterals name="CREATE" value="1"/>
       <eLiterals name="UPDATE" value="2"/>
