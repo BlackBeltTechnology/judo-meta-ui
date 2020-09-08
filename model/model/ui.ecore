@@ -187,7 +187,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="containers" lowerBound="1"
         upperBound="-1" eType="#//PageContainer" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="pageType" lowerBound="1"
-        eType="#//PageType" defaultValueLiteral=""/>
+        eType="#//PageType" defaultValueLiteral="VIEW"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Application" eSuperTypes="#//NamedElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="navigationController" eType="#//NavigationController"

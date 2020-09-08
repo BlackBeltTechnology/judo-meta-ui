@@ -1892,7 +1892,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="fdbdc448-281f-4a58-a50d-3bf73f0e49e7">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="abe4c7a1-0d89-4081-8a96-9888d6edf046">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -1900,7 +1900,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_MKc0kKWBEeqyPrmXNKuNQA" name="application diagram" repPath="#_MKTqoKWBEeqyPrmXNKuNQA" changeId="89373394-aaaa-4be3-a32f-d03d18779e44">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_MKc0kKWBEeqyPrmXNKuNQA" name="application diagram" repPath="#_MKTqoKWBEeqyPrmXNKuNQA" changeId="b82ec949-c1d2-4ae4-b95e-898e8fcd522c">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -7724,7 +7724,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_mcsrQKV_EeqyPrmXNKuNQA" name="PageDefinition" tooltipText="&#xA;WARNING : The default value literal '' must be a valid literal of the attribute's type" outgoingEdges="_C56U5u9sEeqiIJk6qP4yTQ _WNoZbO9yEeqiIJk6qP4yTQ" incomingEdges="_QqS6yKdHEeqA0ZpGa8hX0g" width="12" height="10">
+    <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_mcsrQKV_EeqyPrmXNKuNQA" name="PageDefinition" tooltipText="" outgoingEdges="_C56U5u9sEeqiIJk6qP4yTQ _WNoZbO9yEeqiIJk6qP4yTQ" incomingEdges="_QqS6yKdHEeqA0ZpGa8hX0g" width="12" height="10">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//PageDefinition"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//PageDefinition"/>
       <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
@@ -7743,7 +7743,7 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EReferenceNode']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_T3MTAPHOEeqZe_g81oMHYA" name="pageType : PageType" tooltipText="&#xA;WARNING : The default value literal '' must be a valid literal of the attribute's type">
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_T3MTAPHOEeqZe_g81oMHYA" name="pageType : PageType = VIEW" tooltipText="">
         <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//PageDefinition/pageType"/>
         <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//PageDefinition/pageType"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_rSI9tfHSEeqZe_g81oMHYA" labelAlignment="LEFT" description="_Fo5YJ6AbEeqUmqALEBtWCw">
@@ -10661,7 +10661,7 @@
         </edges>
       </data>
     </ownedAnnotationEntries>
-    <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_VgKmwaWBEeqyPrmXNKuNQA" name="PageDefinition" tooltipText="&#xA;WARNING : The default value literal '' must be a valid literal of the attribute's type" outgoingEdges="_s7qdwOk9Eeq4Z6bKq87HmA _q4A1YO-AEeq1ktZR_9r-tg" incomingEdges="_VgNDCaWBEeqyPrmXNKuNQA _VgNqHKWBEeqyPrmXNKuNQA _3pCSJKZcEeqA0ZpGa8hX0g _CpjKaOkSEeq4Z6bKq87HmA" width="12" height="10">
+    <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_VgKmwaWBEeqyPrmXNKuNQA" name="PageDefinition" tooltipText="" outgoingEdges="_s7qdwOk9Eeq4Z6bKq87HmA _q4A1YO-AEeq1ktZR_9r-tg" incomingEdges="_VgNDCaWBEeqyPrmXNKuNQA _VgNqHKWBEeqyPrmXNKuNQA _3pCSJKZcEeqA0ZpGa8hX0g _CpjKaOkSEeq4Z6bKq87HmA" width="12" height="10">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//PageDefinition"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//PageDefinition"/>
       <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
@@ -10680,7 +10680,7 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EReferenceNode']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_UsmoWvHfEeqZe_g81oMHYA" name="pageType : PageType" tooltipText="&#xA;WARNING : The default value literal '' must be a valid literal of the attribute's type">
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_UsmoWvHfEeqZe_g81oMHYA" name="pageType : PageType = VIEW" tooltipText="">
         <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//PageDefinition/pageType"/>
         <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//PageDefinition/pageType"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_UsmoW_HfEeqZe_g81oMHYA" labelAlignment="LEFT" description="_VgMb-KWBEeqyPrmXNKuNQA">
