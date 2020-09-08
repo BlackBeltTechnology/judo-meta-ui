@@ -309,12 +309,12 @@
       <genClasses ecoreClass="ui.ecore#//data/EnumerationMember">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/EnumerationMember/ordinal"/>
       </genClasses>
-      <genClasses documentation="ClassType clazz = (ClassType) this.targetRelationType.eContainer();&#xA;clazz.getName() + &quot;.&quot; + this.getTargetRelationType().getName() &#x9;+ this.behavioutTypes.stream().collect(java.util.stream.Collectors.joining(&quot;, &quot;));"
-          ecoreClass="ui.ecore#//data/RelationBehaviour">
+      <genClasses documentation="" ecoreClass="ui.ecore#//data/RelationBehaviour">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/RelationBehaviour/targetRelationType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationBehaviour/behaviourTypes"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/toString"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/toString"
+            body="hu.blackbelt.judo.meta.ui.data.ClassType clazz = (hu.blackbelt.judo.meta.ui.data.ClassType) this.getTargetRelationType().eContainer();&#xA;return clazz.getName() + &quot;.&quot; + this.getTargetRelationType().getName() + &quot; &quot; + this.getBehaviourTypes().stream().map(t -> t.toString()).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>
