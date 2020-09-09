@@ -26,7 +26,7 @@ public class UiUtilTest {
 
 	private void validateModel() throws Exception {
 		try {
-			logger.info(uiModel.getDiagnosticsAsString());
+			logger.info("UI diagnostics: {}",uiModel.getDiagnosticsAsString());
 			Assertions.assertTrue(uiModel.isValid());
 			UiEpsilonValidator.validateUi(new Slf4jLog(), uiModel, UiEpsilonValidator.calculateUiValidationScriptURI(),
 					Collections.emptyList(), Collections.emptyList());
@@ -60,19 +60,31 @@ public class UiUtilTest {
     	Flex pageFlexCh3 = newFlexBuilder().withName("pageFlexCh3").withCol(8).withRow(4).withDirection(Axis.HORIZONTAL).build();
     	
     	useFlex(pageContainer).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
+
+    	Application app = newApplicationBuilder().withName("APP").withLayoutTypes(layoutType).withPages(page).build();
     	
-    	uiModel.addContent(page);
-		uiModel.addContent(layoutType);
+    	uiModel.addContent(app);
 
     	validateModel();
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	
+    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
+    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
+    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+    	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
     	assertEquals(7, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
+    	
+    	assertEquals(3, page.getContainers().size());
+    	
+    	page.getContainers().stream().forEach(c -> {
+    		logger.debug("Generated container {}: {}",c.getLayoutType().getType(),printElement(c));
+    	});
     	
     	int sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
     	int sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
@@ -114,10 +126,17 @@ public class UiUtilTest {
     	assertEquals(pageFlexCh2, group1.getChildren().get(1));
     	assertEquals(pageFlexCh3, group2.getChildren().get(0));
 
-    	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
+    	logger.debug("Test organized model {} before second organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize organized parent (second run)
-    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
-    	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
+    	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	
+    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
+    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
+    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+    	
+    	logger.debug("Test organized model {} after second organizing {}",uiModel.getName(),printElement(pageContainer));
+
+    	assertEquals(3, page.getContainers().size());
     	
     	assertEquals(7, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
@@ -203,17 +222,28 @@ public class UiUtilTest {
     	
     	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
     	
-    	uiModel.addContent(page);
-		uiModel.addContent(layoutType);
+    	Application app = newApplicationBuilder().withName("APP").withLayoutTypes(layoutType).withPages(page).build();
+    	uiModel.addContent(app);
     	validateModel();
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	
+    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
+    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
+    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+    	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
     	assertEquals(26, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
+    	
+    	assertEquals(3, page.getContainers().size());
+    	
+    	page.getContainers().stream().forEach(c -> {
+    		logger.debug("Generated container {}: {}",c.getLayoutType().getType(),printElement(c));
+    	});
     	
     	int sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
     	int sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
@@ -292,7 +322,12 @@ public class UiUtilTest {
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize organized parent (second run)
-    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	
+    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
+    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
+    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+    	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
     	assertEquals(26, pageContainer.getRow());
@@ -465,13 +500,19 @@ public class UiUtilTest {
     	
     	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
     	
-    	uiModel.addContent(page);
-		uiModel.addContent(layoutType);
+    	Application app = newApplicationBuilder().withName("APP").withLayoutTypes(layoutType).withPages(page).build();
+    	uiModel.addContent(app);
+
     	validateModel();
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	
+    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
+    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
+    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+    	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
     	Optional<TabController> tabc1 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
@@ -504,8 +545,19 @@ public class UiUtilTest {
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize organized parent (second run)
-    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	
+    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
+    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
+    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+    	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
+    	
+    	assertEquals(3, page.getContainers().size());
+    	
+    	page.getContainers().stream().forEach(c -> {
+    		logger.debug("Generated container {}: {}",c.getLayoutType().getType(),printElement(c));
+    	});
     	
     	Optional<TabController> tabc21 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
     	assertTrue(tabc21.isPresent());

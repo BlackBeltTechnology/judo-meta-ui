@@ -1,21 +1,29 @@
 package hu.blackbelt.judo.meta.ui.runtime;
 
+import hu.blackbelt.judo.meta.ui.Application;
 import hu.blackbelt.judo.meta.ui.Axis;
 import hu.blackbelt.judo.meta.ui.Container;
 import hu.blackbelt.judo.meta.ui.Flex;
+import hu.blackbelt.judo.meta.ui.LayoutType;
+import hu.blackbelt.judo.meta.ui.PageContainer;
+import hu.blackbelt.judo.meta.ui.PageDefinition;
 import hu.blackbelt.judo.meta.ui.Tab;
 import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 
+import java.util.List;
 import java.util.ListIterator;
+import java.util.Optional;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 
 public class UiUtils {
 
@@ -220,6 +228,64 @@ public class UiUtils {
         	element.setRow(rowSize + ((TabController) element).getControllerRow());
         }
     }
+
+    /**
+     * Organizes the elements of the given application according to the given col value.
+     * Iterates through the page definitions of the application, and organizes its page containers, if they have the given layout type.
+     *
+     * @param application	the application to be organized
+     * @param layoutName	name of the layout type
+     * @param layoutType	type of the layout type
+     * @param layoutCol		col of the layout type
+     */
+	public static void organizeApplication(Application application, String layoutName, String layoutType, int layoutCol) {
+		
+		LayoutType layout = application.getLayoutTypes().stream().filter(l -> l.getCols() == layoutCol).findFirst()
+				.orElse(newLayoutTypeBuilder().withType(layoutType).withCols(layoutCol).withOriginal(false).build());
+    	
+    	if (!application.getLayoutTypes().contains(layout)) {
+    		application.getLayoutTypes().add(layout);
+    	}
+    	
+    	application.getPages().stream().forEach(p -> {
+    		
+    		List<PageContainer> containers = p.getContainers().stream().filter(c -> c.getLayoutType().equals(layout)).collect(Collectors.toList());
+    		Optional<PageContainer> cloneable = p.getContainers().stream().filter(c -> c.getLayoutType().isOriginal()).findAny();
+    		containers.stream().forEach(c -> organizeElements(c, layoutCol));
+    		
+    		if (containers.isEmpty() && cloneable.isPresent()) {
+				PageContainer newPageContainer = clonePageContainerWithLayoutType(cloneable.get(), layout);
+				organizeElements(newPageContainer, layoutCol);
+    		} else {
+    			throw new IllegalStateException("PageDefinition " + p.getFQName() + " must have at least one original page container") ;
+    		}
+    	});
+	}
+
+    /**
+     * Clones the given PageContainer with the requested LayoutType.
+     * The cloned PageContainer is then added to the containers of the PageDefinition.
+     *
+     * @param containerToClone	the page container that needs to be cloned
+     * @param layoutType		the layout type of the copy of the container
+     * @return the cloned PageContainer
+     */
+	public static PageContainer clonePageContainerWithLayoutType(PageContainer containerToClone, LayoutType layoutType) {
+		PageDefinition pageDefinition = (PageDefinition) containerToClone.eContainer();
+		String name = containerToClone.getName().concat("#").concat(layoutType.getType());
+		
+		PageContainer newPageContainer = EcoreUtil.copy(containerToClone);
+		usePageContainer(newPageContainer)
+			.withName(name)
+			.withLayoutType(layoutType)
+			.build();
+		
+		usePageDefinition(pageDefinition)
+			.withContainers(newPageContainer)
+			.build();
+
+		return newPageContainer;
+	}
     
     /**
      * Get all contents with a type from resource set of a given EObject.
