@@ -83,7 +83,7 @@ public class UiUtilTest {
     	assertEquals(3, page.getContainers().size());
     	
     	page.getContainers().stream().forEach(c -> {
-    		logger.debug("Generated container {}: {}",c.getLayoutType().getType(),printElement(c));
+    		logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
     	});
     	
     	int sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
@@ -242,7 +242,7 @@ public class UiUtilTest {
     	assertEquals(3, page.getContainers().size());
     	
     	page.getContainers().stream().forEach(c -> {
-    		logger.debug("Generated container {}: {}",c.getLayoutType().getType(),printElement(c));
+    		logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
     	});
     	
     	int sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
@@ -556,7 +556,7 @@ public class UiUtilTest {
     	assertEquals(3, page.getContainers().size());
     	
     	page.getContainers().stream().forEach(c -> {
-    		logger.debug("Generated container {}: {}",c.getLayoutType().getType(),printElement(c));
+    		logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
     	});
     	
     	Optional<TabController> tabc21 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();

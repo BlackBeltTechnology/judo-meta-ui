@@ -135,7 +135,7 @@ public class UiUtils {
      * Tab Elements of a TabController are first resized horizontally to match the TabController size. Tab elements are than reorganized recursively, then the row values are set to the biggest row value of all elements.
      *
      * @param element a VisualElement object
-     * @param the requested column
+     * @param width the requested column
      */
     public static void organizeElements(VisualElement element, int width) {
     	if ((element instanceof Container)) {
@@ -241,7 +241,7 @@ public class UiUtils {
 	public static void organizeApplication(Application application, String layoutName, String layoutType, int layoutCol) {
 		
 		LayoutType layout = application.getLayoutTypes().stream().filter(l -> l.getCols() == layoutCol).findFirst()
-				.orElse(newLayoutTypeBuilder().withType(layoutType).withCols(layoutCol).withOriginal(false).build());
+				.orElse(newLayoutTypeBuilder().withName(layoutType).withCols(layoutCol).withOriginal(false).build());
     	
     	if (!application.getLayoutTypes().contains(layout)) {
     		application.getLayoutTypes().add(layout);
@@ -251,14 +251,15 @@ public class UiUtils {
     		
     		List<PageContainer> containers = p.getContainers().stream().filter(c -> c.getLayoutType().equals(layout)).collect(Collectors.toList());
     		Optional<PageContainer> cloneable = p.getContainers().stream().filter(c -> c.getLayoutType().isOriginal()).findAny();
-    		containers.stream().forEach(c -> organizeElements(c, layoutCol));
-    		
-    		if (containers.isEmpty() && cloneable.isPresent()) {
-				PageContainer newPageContainer = clonePageContainerWithLayoutType(cloneable.get(), layout);
-				organizeElements(newPageContainer, layoutCol);
-    		} else {
-    			throw new IllegalStateException("PageDefinition " + p.getFQName() + " must have at least one original page container") ;
-    		}
+
+    		if (containers.size() == 0) {
+				if (cloneable.isPresent()) {
+					clonePageContainerWithLayoutType(cloneable.get(), layout);
+				} else {
+					throw new IllegalStateException("PageDefinition " + p.getFQName() + " must have at least one original page container") ;
+				}
+			}
+			containers.stream().forEach(c -> organizeElements(c, layoutCol));
     	});
 	}
 
@@ -272,7 +273,7 @@ public class UiUtils {
      */
 	public static PageContainer clonePageContainerWithLayoutType(PageContainer containerToClone, LayoutType layoutType) {
 		PageDefinition pageDefinition = (PageDefinition) containerToClone.eContainer();
-		String name = containerToClone.getName().concat("#").concat(layoutType.getType());
+		String name = containerToClone.getName().concat("#").concat(layoutType.getName());
 		
 		PageContainer newPageContainer = EcoreUtil.copy(containerToClone);
 		usePageContainer(newPageContainer)
