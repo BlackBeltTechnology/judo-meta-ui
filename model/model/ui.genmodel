@@ -180,6 +180,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/layoutTypes"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getTables" body="org.eclipse.emf.common.util.EList&lt;hu.blackbelt.judo.meta.ui.Table> tables = org.eclipse.emf.common.util.ECollections.newBasicEList();&#xA;this.getPages().forEach(pageDefinition ->&#xA;        tables.addAll(java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(pageDefinition.eAllContents(), java.util.Spliterator.ORDERED), false)&#xA;                .filter(eObject -> hu.blackbelt.judo.meta.ui.Table.class.equals(eObject.eClass().getInstanceClass()))&#xA;                .map(eObject -> (hu.blackbelt.judo.meta.ui.Table) eObject)&#xA;                .collect(java.util.stream.Collectors.toList())));&#xA;return tables;&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getRelationTypes" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(this.getDataElements().stream()&#xA;        .filter(t -> t instanceof hu.blackbelt.judo.meta.ui.data.ClassType)&#xA;        .flatMap(t -> ((hu.blackbelt.judo.meta.ui.data.ClassType) t).getRelations().stream())&#xA;        .collect(java.util.stream.Collectors.toSet()));&#xA;"/>
+      <genOperations ecoreOperation="ui.ecore#//Application/getPageContainers" body=" return org.eclipse.emf.common.util.ECollections.newBasicEList(&#xA;        this.getPages().stream()&#xA;                .flatMap(p -> p.getContainers().stream())&#xA;                .collect(java.util.stream.Collectors.toList()));&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationController">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationController/items"/>
@@ -222,7 +223,6 @@
     <genClasses ecoreClass="ui.ecore#//EditAction"/>
     <genClasses ecoreClass="ui.ecore#//ViewAction"/>
     <genClasses ecoreClass="ui.ecore#//LayoutType">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/type"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/cols"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/minimumResolution"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/maximumResolution"/>

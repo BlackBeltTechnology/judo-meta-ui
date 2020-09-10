@@ -46,7 +46,7 @@ public class UiUtilTest {
     void testOrganizeElementsThreeLevels() throws Exception {
 
     	//2*12 horizontal in 1*8 page
-		LayoutType layoutType = newLayoutTypeBuilder().withType("test").withCols(8).build();
+		LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).build();
 
 		PageDefinition page = newPageDefinitionBuilder().withName("page").withPageType(PageType.VIEW).build();
 
@@ -168,7 +168,7 @@ public class UiUtilTest {
     void testOrganizeElementsFourLevels() throws Exception {
     	
     	//2*12 horizontal in 1*8 page
-		LayoutType layoutType = newLayoutTypeBuilder().withType("test").withCols(8).build();
+		LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).build();
 
     	PageDefinition page = newPageDefinitionBuilder().withName("page").withPageType(PageType.VIEW).build();
     	PageContainer pageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
@@ -378,7 +378,7 @@ public class UiUtilTest {
     void testOrganizeElementsWithTabs() throws Exception {
     	
     	//2*12 horizontal in 1*8 page
-		LayoutType layoutType = newLayoutTypeBuilder().withType("test").withCols(8).build();
+		LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).build();
 
     	PageDefinition page = newPageDefinitionBuilder().withName("page").withPageType(PageType.VIEW).build();
     	PageContainer pageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
