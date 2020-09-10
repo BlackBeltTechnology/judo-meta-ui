@@ -69,18 +69,18 @@ public class UiUtilTest {
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
     	
-    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
-    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
-    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+    	UiUtils.organizeApplication(app, "mobile", 4);
+    	UiUtils.organizeApplication(app, "tablet", 8);
+    	UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
     	assertEquals(7, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
-    	assertEquals(3, page.getContainers().size());
+    	assertEquals(4, page.getContainers().size());
     	
     	page.getContainers().stream().forEach(c -> {
     		logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
@@ -128,15 +128,15 @@ public class UiUtilTest {
 
     	logger.debug("Test organized model {} before second organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize organized parent (second run)
-    	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
-    	
-    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
-    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
-    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+
+		UiUtils.organizeApplication(app, "mobile", 4);
+		UiUtils.organizeApplication(app, "tablet", 8);
+		UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test organized model {} after second organizing {}",uiModel.getName(),printElement(pageContainer));
 
-    	assertEquals(3, page.getContainers().size());
+    	assertEquals(4, page.getContainers().size());
     	
     	assertEquals(7, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
@@ -228,18 +228,18 @@ public class UiUtilTest {
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
-    	
-    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
-    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
-    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+
+		UiUtils.organizeApplication(app, "mobile", 4);
+		UiUtils.organizeApplication(app, "tablet", 8);
+		UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
     	assertEquals(26, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
-    	assertEquals(3, page.getContainers().size());
+    	assertEquals(4, page.getContainers().size());
     	
     	page.getContainers().stream().forEach(c -> {
     		logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
@@ -323,10 +323,10 @@ public class UiUtilTest {
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize organized parent (second run)
     	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
-    	
-    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
-    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
-    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+
+		UiUtils.organizeApplication(app, "mobile", 4);
+		UiUtils.organizeApplication(app, "tablet", 8);
+		UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
@@ -507,11 +507,11 @@ public class UiUtilTest {
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
-    	
-    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
-    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
-    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
+
+		UiUtils.organizeApplication(app, "mobile", 4);
+		UiUtils.organizeApplication(app, "tablet", 8);
+		UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
@@ -546,14 +546,14 @@ public class UiUtilTest {
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize organized parent (second run)
     	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
-    	
-    	UiUtils.organizeApplication(app, "mobile", "mobile", 4);
-    	UiUtils.organizeApplication(app, "tablet", "tablet", 8);
-    	UiUtils.organizeApplication(app, "desktop", "desktop", 12);
+
+		UiUtils.organizeApplication(app, "mobile", 4);
+		UiUtils.organizeApplication(app, "tablet", 8);
+		UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
-    	assertEquals(3, page.getContainers().size());
+    	assertEquals(4, page.getContainers().size());
     	
     	page.getContainers().stream().forEach(c -> {
     		logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));

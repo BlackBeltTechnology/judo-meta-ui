@@ -7,16 +7,13 @@ import hu.blackbelt.judo.meta.ui.Flex;
 import hu.blackbelt.judo.meta.ui.LayoutType;
 import hu.blackbelt.judo.meta.ui.PageContainer;
 import hu.blackbelt.judo.meta.ui.PageDefinition;
-import hu.blackbelt.judo.meta.ui.Tab;
 import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 
-import java.util.List;
 import java.util.ListIterator;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
@@ -235,13 +232,12 @@ public class UiUtils {
      *
      * @param application	the application to be organized
      * @param layoutName	name of the layout type
-     * @param layoutType	type of the layout type
      * @param layoutCol		col of the layout type
      */
-	public static void organizeApplication(Application application, String layoutName, String layoutType, int layoutCol) {
+	public static void organizeApplication(Application application, String layoutName, int layoutCol) {
 		
-		LayoutType layout = application.getLayoutTypes().stream().filter(l -> l.getCols() == layoutCol).findFirst()
-				.orElse(newLayoutTypeBuilder().withName(layoutType).withCols(layoutCol).withOriginal(false).build());
+		LayoutType layout = application.getLayoutTypes().stream().filter(l -> l.getName().equals(layoutName)).findFirst()
+				.orElse(newLayoutTypeBuilder().withName(layoutName).withCols(layoutCol).withOriginal(false).build());
     	
     	if (!application.getLayoutTypes().contains(layout)) {
     		application.getLayoutTypes().add(layout);
@@ -249,17 +245,17 @@ public class UiUtils {
     	
     	application.getPages().stream().forEach(p -> {
     		
-    		List<PageContainer> containers = p.getContainers().stream().filter(c -> c.getLayoutType().equals(layout)).collect(Collectors.toList());
+    		Optional<PageContainer> existingByName = p.getContainers().stream().filter(c -> c.getLayoutType().equals(layout)).findAny();
     		Optional<PageContainer> cloneable = p.getContainers().stream().filter(c -> c.getLayoutType().isOriginal()).findAny();
 
-    		if (containers.size() == 0) {
+    		if (!existingByName.isPresent()) {
 				if (cloneable.isPresent()) {
-					clonePageContainerWithLayoutType(cloneable.get(), layout);
+					PageContainer newContainer =  clonePageContainerWithLayoutType(cloneable.get(), layout);
+					organizeElements(newContainer, layoutCol);
 				} else {
 					throw new IllegalStateException("PageDefinition " + p.getFQName() + " must have at least one original page container") ;
 				}
 			}
-			containers.stream().forEach(c -> organizeElements(c, layoutCol));
     	});
 	}
 
