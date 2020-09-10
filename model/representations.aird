@@ -1892,7 +1892,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="ba72690e-6677-4845-b486-f7004df1b91e">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="770b85cd-d54f-4c52-abe3-b57161873031">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -6227,6 +6227,10 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_hl8msfL6Eeq1ktZR_9r-tg" fontName=".AppleSystemUIFont" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_hl8msvL6Eeq1ktZR_9r-tg"/>
             </children>
+            <children xmi:type="notation:Node" xmi:id="_MjyJIPN2EeqZe_g81oMHYA" type="3010" element="_MjpmQPN2EeqZe_g81oMHYA">
+              <styles xmi:type="notation:FontStyle" xmi:id="_MjyJIfN2EeqZe_g81oMHYA" fontName=".AppleSystemUIFont" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_MjyJIvN2EeqZe_g81oMHYA"/>
+            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_Fo-QoKAbEeqUmqALEBtWCw"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_Fo-QoaAbEeqUmqALEBtWCw"/>
           </children>
@@ -7231,6 +7235,14 @@
         <target xmi:type="ecore:EOperation" href="model/ui.ecore#//VisualElement/getPageDefinition"/>
         <semanticElements xmi:type="ecore:EOperation" href="model/ui.ecore#//VisualElement/getPageDefinition"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_hleFkfL6Eeq1ktZR_9r-tg" labelAlignment="LEFT">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_MjpmQPN2EeqZe_g81oMHYA" name="getPageContainer() : PageContainer" tooltipText="getPageContainer() : PageContainer">
+        <target xmi:type="ecore:EOperation" href="model/ui.ecore#//VisualElement/getPageContainer"/>
+        <semanticElements xmi:type="ecore:EOperation" href="model/ui.ecore#//VisualElement/getPageContainer"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_MjpmQfN2EeqZe_g81oMHYA" labelAlignment="LEFT">
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>

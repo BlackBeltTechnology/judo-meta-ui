@@ -77,6 +77,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="VisualElement" abstract="true" eSuperTypes="#//NamedElement">
     <eOperations name="getPageDefinition" eType="#//PageDefinition"/>
+    <eOperations name="getPageContainer" eType="#//PageContainer"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="size" eType="#//Size" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="sizeconstraint" eType="#//SizeConstraint"
         containment="true"/>
