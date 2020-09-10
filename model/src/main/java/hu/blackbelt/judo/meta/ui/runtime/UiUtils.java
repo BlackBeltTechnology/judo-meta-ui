@@ -273,7 +273,7 @@ public class UiUtils {
      */
 	public static PageContainer clonePageContainerWithLayoutType(PageContainer containerToClone, LayoutType layoutType) {
 		PageDefinition pageDefinition = (PageDefinition) containerToClone.eContainer();
-		String name = containerToClone.getName().concat("#").concat(layoutType.getName());
+		String name = layoutType.getName();
 		
 		PageContainer newPageContainer = EcoreUtil.copy(containerToClone);
 		usePageContainer(newPageContainer)
