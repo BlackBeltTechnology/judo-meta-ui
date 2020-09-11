@@ -586,6 +586,8 @@ public class UiUtilTest {
     	tabc2Container = UiUtils.getAllContents(page, Container.class).filter(c -> c.getChildren().contains(tabc22.get())).findAny();
     	assertTrue(tabc2Container.isPresent());
     	assertTrue(tabc22.get().getRow() <= tabc2Container.get().getRow());
+
+
     }
     
     private static String printElement(VisualElement element) {

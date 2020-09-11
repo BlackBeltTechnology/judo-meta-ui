@@ -268,6 +268,8 @@
   <eClassifiers xsi:type="ecore:EClass" name="EditAction" eSuperTypes="#//NavigationToPageAction"/>
   <eClassifiers xsi:type="ecore:EClass" name="ViewAction" eSuperTypes="#//NavigationToPageAction"/>
   <eClassifiers xsi:type="ecore:EClass" name="LayoutType" eSuperTypes="#//NamedElement">
+    <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
+    <eOperations name="getPageContainers" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="cols" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
         defaultValueLiteral="12"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="minimumResolution" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
@@ -277,6 +279,7 @@
         defaultValueLiteral="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageContainer" eSuperTypes="#//Flex">
+    <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="layoutType" lowerBound="1"
         eType="#//LayoutType"/>
   </eClassifiers>
