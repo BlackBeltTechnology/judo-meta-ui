@@ -182,7 +182,7 @@
       <genOperations ecoreOperation="ui.ecore#//Application/getTables" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(this.getPages().stream()&#xA;        .flatMap(p -> java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(p.eAllContents(), java.util.Spliterator.ORDERED), false))&#xA;        .filter(o -> hu.blackbelt.judo.meta.ui.Table.class.equals(o.eClass().getInstanceClass()))&#xA;        .collect(java.util.stream.Collectors.toSet()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getRelationTypes" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(this.getDataElements().stream()&#xA;        .filter(t -> t instanceof hu.blackbelt.judo.meta.ui.data.ClassType)&#xA;        .flatMap(t -> ((hu.blackbelt.judo.meta.ui.data.ClassType) t).getRelations().stream())&#xA;        .collect(java.util.stream.Collectors.toSet()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getPageContainers" body=" return org.eclipse.emf.common.util.ECollections.newBasicEList(&#xA;        this.getPages().stream()&#xA;                .flatMap(p -> p.getContainers().stream())&#xA;                .collect(java.util.stream.Collectors.toList()));&#xA;"/>
-      <genOperations ecoreOperation="ui.ecore#//Application/getClassTypes" body="        return org.eclipse.emf.common.util.ECollections.newBasicEList(&#xA;                this.getDataElements().stream()&#xA;                        .filter(d -> d instanceof ClassType)&#xA;                        .map(d -> (ClassType) d)&#xA;                        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
+      <genOperations ecoreOperation="ui.ecore#//Application/getClassTypes" body="        return org.eclipse.emf.common.util.ECollections.newBasicEList(&#xA;                this.getDataElements().stream()&#xA;                        .filter(d -> d instanceof hu.blackbelt.judo.meta.ui.data.ClassType)&#xA;                        .map(d -> (hu.blackbelt.judo.meta.ui.data.ClassType) d)&#xA;                        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationController">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationController/items"/>
@@ -277,7 +277,7 @@
             ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/accessPoint"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/accessPointRelations"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isAccessPoint" body="return this.equals(this.getAccessPoint());"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isRoot" body="return this.equals(this.getAccessPoint());"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/RelationType">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
