@@ -403,8 +403,7 @@
       <eLiterals name="TRANSIENT" value="3"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TimestampType" eSuperTypes="#//data/DataType"/>
-    <eClassifiers xsi:type="ecore:EClass" name="DataType" abstract="true" interface="true"
-        eSuperTypes="#//NamedElement">
+    <eClassifiers xsi:type="ecore:EClass" name="DataType" abstract="true" eSuperTypes="#//NamedElement">
       <eOperations name="getClassDisplayLabel" lowerBound="1"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="NumericType" eSuperTypes="#//data/DataType">

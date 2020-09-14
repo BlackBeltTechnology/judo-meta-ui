@@ -1905,11 +1905,11 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_jRRDcdTGEeqL4vnJuIAR0A" name="data diagram" repPath="#_jRPOQNTGEeqL4vnJuIAR0A" changeId="c3ac57c8-5e34-4ba1-9ab5-2137c54c3064">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_jRRDcdTGEeqL4vnJuIAR0A" name="data diagram" repPath="#_jRPOQNTGEeqL4vnJuIAR0A" changeId="0bd9bcdd-85e9-4bde-9725-30c2c3d34d21">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#//data"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_pTSncOAjEeq4Z6bKq87HmA" name="data types diagram" repPath="#_pTGaMOAjEeq4Z6bKq87HmA" changeId="4e18f89e-11b1-4947-bffb-92f0d1d59ffe">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_pTSncOAjEeq4Z6bKq87HmA" name="data types diagram" repPath="#_pTGaMOAjEeq4Z6bKq87HmA" changeId="ef0fd5f3-3233-4157-bf08-53481524b7ec">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#//data"/>
       </ownedRepresentationDescriptors>
@@ -13670,9 +13670,9 @@
       <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
       <arrangeConstraints>KEEP_SIZE</arrangeConstraints>
       <arrangeConstraints>KEEP_RATIO</arrangeConstraints>
-      <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_-OQTVva9Eeq1rJ_Ue5D1Qw" iconPath="/org.eclipse.emf.ecoretools.design/icons/full/obj16/EClass_interface.gif" borderSize="1" borderSizeComputationExpression="1" borderColor="125,125,125" backgroundStyle="Liquid" foregroundColor="228,228,228">
+      <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_VFeMp_bHEeq1rJ_Ue5D1Qw" iconPath="/org.eclipse.emf.ecoretools.design/icons/full/obj16/EClass_abstract.gif" borderSize="1" borderSizeComputationExpression="1" borderColor="125,125,125" backgroundStyle="Liquid" foregroundColor="228,228,228">
         <labelFormat>italic</labelFormat>
-        <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@conditionnalStyles.0/@style"/>
+        <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@conditionnalStyles.1/@style"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']"/>
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_jkLvnuAjEeq4Z6bKq87HmA" name="getClassDisplayLabel()" visible="false" tooltipText="getClassDisplayLabel()">
@@ -13851,72 +13851,72 @@
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_URYegeAkEeq4Z6bKq87HmA" visible="false" sourceNode="_jj_iUOAjEeq4Z6bKq87HmA" targetNode="_jkAwcOAjEeq4Z6bKq87HmA">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/TimestampType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/TimestampType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-Oduxfa9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-Oduxva9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFieJPbHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFieJfbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-Odux_a9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFieJvbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_URYeiOAkEeq4Z6bKq87HmA" visible="false" sourceNode="_jkB-kOAjEeq4Z6bKq87HmA" targetNode="_jkAwcOAjEeq4Z6bKq87HmA">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/NumericType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/NumericType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OeVw_a9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OeVxPa9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFieKvbHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFieK_bHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OeVxfa9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFieLPbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_URYej-AkEeq4Z6bKq87HmA" visible="false" sourceNode="_jkDMsOAjEeq4Z6bKq87HmA" targetNode="_jkAwcOAjEeq4Z6bKq87HmA">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/BooleanType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/BooleanType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OeVyfa9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OeVyva9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFieMPbHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFieMfbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OeVy_a9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFieMvbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_URYeluAkEeq4Z6bKq87HmA" visible="false" sourceNode="_jkFB4OAjEeq4Z6bKq87HmA" targetNode="_jkAwcOAjEeq4Z6bKq87HmA">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/StringType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/StringType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OeVz_a9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OeV0Pa9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFieNvbHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFieN_bHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OeV0fa9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFieOPbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_URYeneAkEeq4Z6bKq87HmA" visible="false" sourceNode="_jkGQAOAjEeq4Z6bKq87HmA" targetNode="_jkAwcOAjEeq4Z6bKq87HmA">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/PasswordType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/PasswordType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-Oe80Pa9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-Oe80fa9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFjFE_bHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFjFFPbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-Oe80va9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFjFFfbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_URZFg-AkEeq4Z6bKq87HmA" visible="false" sourceNode="_jkG3EOAjEeq4Z6bKq87HmA" targetNode="_jkAwcOAjEeq4Z6bKq87HmA">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/DateType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/DateType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-Oe81va9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-Oe81_a9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFjFGfbHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFjFGvbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-Oe82Pa9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFjFG_bHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
@@ -13934,12 +13934,12 @@
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_bnWD-OErEeqNirCSqC90Ig" visible="false" sourceNode="_jtZl1tTGEeqL4vnJuIAR0A" targetNode="_jkAwcOAjEeq4Z6bKq87HmA">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/EnumerationType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/EnumerationType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OdHr_a9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OdHsPa9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFieDPbHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFieDfbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OdHsfa9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFieDvbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
@@ -15202,9 +15202,9 @@
       <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
       <arrangeConstraints>KEEP_SIZE</arrangeConstraints>
       <arrangeConstraints>KEEP_RATIO</arrangeConstraints>
-      <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_-ODfCPa9Eeq1rJ_Ue5D1Qw" iconPath="/org.eclipse.emf.ecoretools.design/icons/full/obj16/EClass_interface.gif" borderSize="1" borderSizeComputationExpression="1" borderColor="125,125,125" backgroundStyle="Liquid" foregroundColor="228,228,228">
+      <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_VFZUFfbHEeq1rJ_Ue5D1Qw" iconPath="/org.eclipse.emf.ecoretools.design/icons/full/obj16/EClass_abstract.gif" borderSize="1" borderSizeComputationExpression="1" borderColor="125,125,125" backgroundStyle="Liquid" foregroundColor="228,228,228">
         <labelFormat>italic</labelFormat>
-        <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@conditionnalStyles.0/@style"/>
+        <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@conditionnalStyles.1/@style"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']"/>
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_qdxycPa9Eeq1rJ_Ue5D1Qw" name="getClassDisplayLabel()" tooltipText="getClassDisplayLabel()">
@@ -15388,72 +15388,72 @@
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_qd4gIPa9Eeq1rJ_Ue5D1Qw" sourceNode="_qdih4Pa9Eeq1rJ_Ue5D1Qw" targetNode="_qdjwAPa9Eeq1rJ_Ue5D1Qw">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/TimestampType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/TimestampType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OLa0Pa9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OLa0fa9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFbwVvbHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFbwV_bHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OLa0va9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFbwWPbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_qd5HMPa9Eeq1rJ_Ue5D1Qw" sourceNode="_qdkXEfa9Eeq1rJ_Ue5D1Qw" targetNode="_qdjwAPa9Eeq1rJ_Ue5D1Qw">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/NumericType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/NumericType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OLa1va9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OLa1_a9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFcXY_bHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFcXZPbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OLa2Pa9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFcXZfbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_qd5HN_a9Eeq1rJ_Ue5D1Qw" sourceNode="_qdllMPa9Eeq1rJ_Ue5D1Qw" targetNode="_qdjwAPa9Eeq1rJ_Ue5D1Qw">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/BooleanType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/BooleanType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OLa3Pa9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OLa3fa9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFcXafbHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFcXavbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OLa3va9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFcXa_bHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_qd5uQ_a9Eeq1rJ_Ue5D1Qw" sourceNode="_qdllM_a9Eeq1rJ_Ue5D1Qw" targetNode="_qdjwAPa9Eeq1rJ_Ue5D1Qw">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/StringType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/StringType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OMB4_a9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OMB5Pa9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFcXb_bHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFcXcPbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OMB5fa9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFcXcfbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_qd5uSva9Eeq1rJ_Ue5D1Qw" sourceNode="_qdmMQva9Eeq1rJ_Ue5D1Qw" targetNode="_qdjwAPa9Eeq1rJ_Ue5D1Qw">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/PasswordType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/PasswordType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OMB6fa9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OMB6va9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFcXdfbHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFcXdvbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OMB6_a9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFcXd_bHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_qd6VVva9Eeq1rJ_Ue5D1Qw" sourceNode="_qdmzUva9Eeq1rJ_Ue5D1Qw" targetNode="_qdjwAPa9Eeq1rJ_Ue5D1Qw">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/DateType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/DateType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OMB7_a9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OMB8Pa9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFcXe_bHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFcXfPbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OMB8fa9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFcXffbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
@@ -15494,12 +15494,12 @@
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_xWQtMPa9Eeq1rJ_Ue5D1Qw" sourceNode="_xWBcoPa9Eeq1rJ_Ue5D1Qw" targetNode="_qdjwAPa9Eeq1rJ_Ue5D1Qw">
       <target xmi:type="ecore:EClass" href="model/ui.ecore#//data/EnumerationType"/>
       <semanticElements xmi:type="ecore:EClass" href="model/ui.ecore#//data/EnumerationType"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_-OMo8_a9Eeq1rJ_Ue5D1Qw" lineStyle="dash" targetArrow="InputClosedArrow" routingStyle="tree">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@conditionnalStyles.0/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_-OMo9Pa9Eeq1rJ_Ue5D1Qw" showIcon="false">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_VFc-cPbHEeq1rJ_Ue5D1Qw" targetArrow="InputClosedArrow" routingStyle="tree">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_VFc-cfbHEeq1rJ_Ue5D1Qw" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_-OMo9fa9Eeq1rJ_Ue5D1Qw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_VFc-cvbHEeq1rJ_Ue5D1Qw" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
