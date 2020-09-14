@@ -86,6 +86,26 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/mainAxisAlignment"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/crossAxisAlignment"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/mainAxisSize"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isDirectionHorizontal" body="return hu.blackbelt.judo.meta.ui.Axis.HORIZONTAL.equals(this.getDirection());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isDirectionVertical" body="return hu.blackbelt.judo.meta.ui.Axis.VERTICAL.equals(this.getDirection());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisSizeMin" body="return hu.blackbelt.judo.meta.ui.MainAxisSize.MIN.equals(this.getMainAxisSize());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisSizeMax" body="return hu.blackbelt.judo.meta.ui.MainAxisSize.MAX.equals(this.getMainAxisSize());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentCenter" body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.CENTER.equals(this.getMainAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentEnd" body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.END.equals(this.getMainAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentSpaceAround"
+          body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.SPACEAROUND.equals(this.getMainAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentSpaceBetween"
+          body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.SPACEBETWEEN.equals(this.getMainAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentSpaceEvenly"
+          body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.SPACEEVENLY.equals(this.getMainAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentStart" body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.START.equals(this.getMainAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isCrossAxisAlignmentBaseline"
+          body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.BASELINE.equals(this.getCrossAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isCrossAxisAlignmentCenter" body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.CENTER.equals(this.getCrossAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isCrossAxisAlignmentEnd" body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.END.equals(this.getCrossAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isCrossAxisAlignmentStart" body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.START.equals(this.getCrossAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isCrossAxisAlignmentStretch"
+          body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.STRETCH.equals(this.getCrossAxisAlignment());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Spacer"/>
     <genClasses ecoreClass="ui.ecore#//List"/>
@@ -171,6 +191,18 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/instanceActions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/containers"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/pageType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/label"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeCreate" body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeUpdate" body="return hu.blackbelt.judo.meta.ui.PageType.UPDATE.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeView" body="return hu.blackbelt.judo.meta.ui.PageType.VIEW.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeTable" body="return hu.blackbelt.judo.meta.ui.PageType.TABLE.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeCustom" body="return hu.blackbelt.judo.meta.ui.PageType.CUSTOM.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeOperationInput"
+          body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_INPUT.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeOperationOutput"
+          body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeDashboard"
+          body="return hu.blackbelt.judo.meta.ui.PageType.DASHBOARD.equals(this.getPageType());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Application">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/navigationController"/>
@@ -212,6 +244,8 @@
     <genClasses image="false" ecoreClass="ui.ecore#//Button">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/icon"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Button/action"/>
+      <genOperations ecoreOperation="ui.ecore#//Button/isSaveButton" body="return this.getAction() != null &amp;&amp; hu.blackbelt.judo.meta.ui.SaveAction.class.equals(this.getAction().eClass().getInstanceClass());"/>
+      <genOperations ecoreOperation="ui.ecore#//Button/isBackButton" body="return this.getAction() != null &amp;&amp; hu.blackbelt.judo.meta.ui.BackAction.class.equals(this.getAction().eClass().getInstanceClass());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Action"/>
     <genClasses ecoreClass="ui.ecore#//NavigationToPageAction">
@@ -289,6 +323,7 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/sourceBehaviours"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/targetBehaviours"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/behaviour"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isEmbedded" body="return (!this.isIsReadOnly()) &amp;&amp; (this.getRelationKind() != hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION);"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
