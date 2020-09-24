@@ -328,7 +328,11 @@
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
-      <eOperations name="isRoot" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isRefreshable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isUpdatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isDeletable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isTemplateable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isUpdateValidatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
           eType="#//data/OperationType" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="relations" upperBound="-1"
@@ -338,13 +342,25 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isMapped" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="accessPoint" lowerBound="1"
-          eType="#//data/ClassType"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="accessPointRelations"
-          upperBound="-1" eType="#//data/RelationType"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isPrincipal" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+          defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isActor" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+          defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="behaviours" upperBound="-1"
+          eType="#//data/ClassBehaviourType" defaultValueLiteral=""/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="RelationType" eSuperTypes="#//data/DataElement">
       <eOperations name="isEmbedded" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isListable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isCreatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isSetable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isUnsetable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isAddable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isRemovable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isRangeable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="isCreateValidatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
           eType="#//data/ClassType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isCollection" lowerBound="1"
@@ -354,15 +370,11 @@
           eType="#//data/RelationKind" defaultValueLiteral="ASSOCIATION"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
           eType="#//data/MemberType" defaultValueLiteral="STORED"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isReadOnly" lowerBound="1"
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isAccess" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
-          defaultValueLiteral="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="sourceBehaviours" upperBound="-1"
-          eType="#//data/RelationBehaviour" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="targetBehaviours" upperBound="-1"
-          eType="#//data/RelationBehaviour" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="behaviour" lowerBound="1"
-          eType="#//data/RelationBehaviour" containment="true"/>
+          defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="behaviours" upperBound="-1"
+          eType="#//data/RelationBehaviourType" defaultValueLiteral=""/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="AttributeType" eSuperTypes="#//data/DataElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
@@ -395,12 +407,14 @@
       <eLiterals name="ASSOCIATION"/>
       <eLiterals name="COMPOSITION" value="1"/>
       <eLiterals name="AGGREGATION" value="2"/>
+      <eLiterals name="STATIC" value="3" literal="STATIC"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="MemberType">
       <eLiterals name="STORED"/>
       <eLiterals name="DERIVED" value="1"/>
       <eLiterals name="MAPPED" value="2"/>
       <eLiterals name="TRANSIENT" value="3"/>
+      <eLiterals name="ACCESS" value="4" literal="ACCESS"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TimestampType" eSuperTypes="#//data/DataType"/>
     <eClassifiers xsi:type="ecore:EClass" name="DataType" abstract="true" eSuperTypes="#//NamedElement">
@@ -424,33 +438,22 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="ordinal" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="RelationBehaviour">
-      <eOperations name="toString" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
-      <eOperations name="isCreatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-      <eOperations name="isUpdateable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-      <eOperations name="isDeletable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-      <eOperations name="isSetable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-      <eOperations name="isUnsetable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-      <eOperations name="isAddable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-      <eOperations name="isRemovable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-      <eOperations name="isRangeable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-      <eOperations name="isGetable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="targetRelationType" lowerBound="1"
-          eType="#//data/RelationType"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="behaviourTypes" upperBound="-1"
-          eType="#//data/RelationBehaviourType" defaultValueLiteral=""/>
-    </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationBehaviourType">
-      <eLiterals name="GET"/>
+      <eLiterals name="LIST"/>
       <eLiterals name="CREATE" value="1"/>
-      <eLiterals name="UPDATE" value="2"/>
+      <eLiterals name="SET" value="2"/>
+      <eLiterals name="UNSET" value="3"/>
+      <eLiterals name="ADD" value="4"/>
+      <eLiterals name="REMOVE" value="5"/>
+      <eLiterals name="RANGE" value="6"/>
+      <eLiterals name="VALIDATE_CREATE" value="7"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="ClassBehaviourType">
+      <eLiterals name="REFRESH"/>
+      <eLiterals name="UPDATE" value="1"/>
+      <eLiterals name="VALIDATE_UPDATE" value="2"/>
       <eLiterals name="DELETE" value="3"/>
-      <eLiterals name="SET" value="4"/>
-      <eLiterals name="UNSET" value="5"/>
-      <eLiterals name="ADD" value="6"/>
-      <eLiterals name="REMOVE" value="7"/>
-      <eLiterals name="RANGE" value="8"/>
-      <eLiterals name="TEMPLATE" value="9"/>
+      <eLiterals name="TEMPLATE" value="4"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>

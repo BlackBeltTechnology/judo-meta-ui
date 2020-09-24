@@ -282,24 +282,31 @@
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationKind/ASSOCIATION"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationKind/COMPOSITION"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationKind/AGGREGATION"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationKind/STATIC"/>
       </genEnums>
       <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/MemberType">
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/STORED"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/DERIVED"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/MAPPED"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/TRANSIENT"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/MemberType/ACCESS"/>
       </genEnums>
       <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/RelationBehaviourType">
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/GET"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/LIST"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/CREATE"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/UPDATE"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/DELETE"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/SET"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/UNSET"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/ADD"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/REMOVE"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/RANGE"/>
-        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/TEMPLATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/VALIDATE_CREATE"/>
+      </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/ClassBehaviourType">
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/ClassBehaviourType/REFRESH"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/ClassBehaviourType/UPDATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/ClassBehaviourType/VALIDATE_UPDATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/ClassBehaviourType/DELETE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/ClassBehaviourType/TEMPLATE"/>
       </genEnums>
       <genClasses image="false" ecoreClass="ui.ecore#//data/DataElement"/>
       <genClasses ecoreClass="ui.ecore#//data/ClassType">
@@ -307,11 +314,15 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/relations"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/attributes"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isMapped"/>
-        <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/accessPoint"/>
-        <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/accessPointRelations"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isRoot" body="return this.equals(this.getAccessPoint());"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isPrincipal"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isActor"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/behaviours"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isRefreshable" body="return this.getBehaviours().contains(ClassBehaviourType.REFRESH);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isUpdatable" body="return this.getBehaviours().contains(ClassBehaviourType.UPDATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isDeletable" body="return this.getBehaviours().contains(ClassBehaviourType.DELETE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isTemplateable" body="return this.getBehaviours().contains(ClassBehaviourType.TEMPLATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isUpdateValidatable"
+            body="return this.getBehaviours().contains(ClassBehaviourType.VALIDATE_UPDATE);"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/RelationType">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -319,11 +330,18 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isCollection"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/relationKind"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/memberType"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isReadOnly"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/sourceBehaviours"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/targetBehaviours"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/RelationType/behaviour"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isEmbedded" body="return (!this.isIsReadOnly()) &amp;&amp; (this.getRelationKind() != hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION);"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isAccess"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/behaviours"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isEmbedded" body="return this.getRelationKind() != hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isListable" body="return this.getBehaviours().contains(RelationBehaviourType.LIST);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isCreatable" body="return this.getBehaviours().contains(RelationBehaviourType.CREATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isSetable" body="return this.getBehaviours().contains(RelationBehaviourType.SET);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isUnsetable" body="return this.getBehaviours().contains(RelationBehaviourType.UNSET);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isAddable" body="return this.getBehaviours().contains(RelationBehaviourType.ADD);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isRemovable" body="return this.getBehaviours().contains(RelationBehaviourType.REMOVE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isRangeable" body="return this.getBehaviours().contains(RelationBehaviourType.RANGE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isCreateValidatable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.VALIDATE_CREATE);"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
@@ -363,31 +381,6 @@
       <genClasses ecoreClass="ui.ecore#//data/DateType"/>
       <genClasses ecoreClass="ui.ecore#//data/EnumerationMember">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/EnumerationMember/ordinal"/>
-      </genClasses>
-      <genClasses documentation="" ecoreClass="ui.ecore#//data/RelationBehaviour">
-        <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference ui.ecore#//data/RelationBehaviour/targetRelationType"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationBehaviour/behaviourTypes"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/toString"
-            body="hu.blackbelt.judo.meta.ui.data.ClassType clazz = (hu.blackbelt.judo.meta.ui.data.ClassType) this.getTargetRelationType().eContainer();&#xA;return clazz.getName() + &quot;.&quot; + this.getTargetRelationType().getName() + &quot; &quot; + this.getBehaviourTypes().stream().map(t -> t.toString()).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/isCreatable"
-            body="return this.getBehaviourTypes().contains(RelationBehaviourType.CREATE);&#xA;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/isUpdateable"
-            body="return this.getBehaviourTypes().contains(RelationBehaviourType.UPDATE&#xA;);&#xA;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/isDeletable"
-            body="return this.getBehaviourTypes().contains(RelationBehaviourType.DELETE);&#xA;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/isSetable"
-            body="return this.getBehaviourTypes().contains(RelationBehaviourType.SET);&#xA;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/isUnsetable"
-            body="return this.getBehaviourTypes().contains(RelationBehaviourType.UNSET);&#xA;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/isAddable"
-            body="return this.getBehaviourTypes().contains(RelationBehaviourType.ADD);&#xA;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/isRemovable"
-            body="return this.getBehaviourTypes().contains(RelationBehaviourType.REMOVE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/isRangeable"
-            body="return this.getBehaviourTypes().contains(RelationBehaviourType.RANGE);&#xA;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationBehaviour/isGetable"
-            body="return this.getBehaviourTypes().contains(RelationBehaviourType.GET);&#xA;"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>
