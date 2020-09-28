@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.meta.ui.runtime;
 
+import static hu.blackbelt.judo.meta.ui.data.util.builder.DataBuilders.newClassTypeBuilder;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -8,6 +9,8 @@ import java.util.Collections;
 import java.util.Optional;
 
 import hu.blackbelt.judo.meta.ui.*;
+import hu.blackbelt.judo.meta.ui.data.ClassType;
+import hu.blackbelt.judo.meta.ui.data.util.builder.DataBuilders;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -61,7 +64,8 @@ public class UiUtilTest {
     	
     	useFlex(pageContainer).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
 
-    	Application app = newApplicationBuilder().withName("APP").withLayoutTypes(layoutType).withPages(page).build();
+		ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
+    	Application app = newApplicationBuilder().withName("APP").withLayoutTypes(layoutType).withDataElements(actor).withActor(actor).withPages(page).build();
     	
     	uiModel.addContent(app);
 
@@ -221,8 +225,9 @@ public class UiUtilTest {
     	Formatted formatted2 = newFormattedBuilder().withName("formatted2").withFormat("format").withRow(5).withCol(10).build();
     	
     	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
-    	
-    	Application app = newApplicationBuilder().withName("APP").withLayoutTypes(layoutType).withPages(page).build();
+
+		ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
+		Application app = newApplicationBuilder().withName("APP").withLayoutTypes(layoutType).withDataElements(actor).withActor(actor).withDataElements(actor).withPages(page).build();
     	uiModel.addContent(app);
     	validateModel();
     	
@@ -499,8 +504,9 @@ public class UiUtilTest {
     	Formatted formatted2 = newFormattedBuilder().withName("formatted2").withFormat("format").withRow(5).withCol(10).build();
     	
     	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
-    	
-    	Application app = newApplicationBuilder().withName("APP").withLayoutTypes(layoutType).withPages(page).build();
+
+		ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
+		Application app = newApplicationBuilder().withName("APP").withDataElements(actor).withActor(actor).withLayoutTypes(layoutType).withPages(page).build();
     	uiModel.addContent(app);
 
     	validateModel();

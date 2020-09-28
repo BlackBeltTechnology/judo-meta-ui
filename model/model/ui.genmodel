@@ -198,16 +198,21 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/containers"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/pageType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/label"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeCreate" body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeUpdate" body="return hu.blackbelt.judo.meta.ui.PageType.UPDATE.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeView" body="return hu.blackbelt.judo.meta.ui.PageType.VIEW.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeTable" body="return hu.blackbelt.judo.meta.ui.PageType.TABLE.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeCustom" body="return hu.blackbelt.judo.meta.ui.PageType.CUSTOM.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeOperationInput"
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCreate"
+          body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeUpdate"
+          body="return hu.blackbelt.judo.meta.ui.PageType.UPDATE.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeView"
+          body="return hu.blackbelt.judo.meta.ui.PageType.VIEW.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeTable"
+          body="return hu.blackbelt.judo.meta.ui.PageType.TABLE.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCustom"
+          body="return hu.blackbelt.judo.meta.ui.PageType.CUSTOM.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationInput"
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_INPUT.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeOperationOutput"
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationOutput"
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeDashboard"
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeDashboard"
           body="return hu.blackbelt.judo.meta.ui.PageType.DASHBOARD.equals(this.getPageType());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Application">
@@ -217,7 +222,8 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dataElements"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dataTypes"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/layoutTypes"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Application/classType"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Application/actor"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Application/principal"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getTables" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(this.getPages().stream()&#xA;        .flatMap(p -> java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(p.eAllContents(), java.util.Spliterator.ORDERED), false))&#xA;        .filter(o -> hu.blackbelt.judo.meta.ui.Table.class.equals(o.eClass().getInstanceClass()))&#xA;        .collect(java.util.stream.Collectors.toSet()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getRelationTypes" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(this.getDataElements().stream()&#xA;        .filter(t -> t instanceof hu.blackbelt.judo.meta.ui.data.ClassType)&#xA;        .flatMap(t -> ((hu.blackbelt.judo.meta.ui.data.ClassType) t).getRelations().stream())&#xA;        .collect(java.util.stream.Collectors.toSet()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getPageContainers" body=" return org.eclipse.emf.common.util.ECollections.newBasicEList(&#xA;        this.getPages().stream()&#xA;                .flatMap(p -> p.getContainers().stream())&#xA;                .collect(java.util.stream.Collectors.toList()));&#xA;"/>
@@ -342,13 +348,15 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isPrincipal"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isActor"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/behaviours"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsRefreshable"
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeRefreshable"
             body="return this.getBehaviours().contains(ClassBehaviourType.REFRESH);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsUpdatable" body="return this.getBehaviours().contains(ClassBehaviourType.UPDATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsDeletable" body="return this.getBehaviours().contains(ClassBehaviourType.DELETE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsTemplateable"
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeUpdatable"
+            body="return this.getBehaviours().contains(ClassBehaviourType.UPDATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeDeletable"
+            body="return this.getBehaviours().contains(ClassBehaviourType.DELETE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeTemplateable"
             body="return this.getBehaviours().contains(ClassBehaviourType.TEMPLATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsUpdateValidatable"
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeUpdateValidatable"
             body="return this.getBehaviours().contains(ClassBehaviourType.VALIDATE_UPDATE);"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/RelationType">
@@ -359,24 +367,42 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/memberType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isAccess"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/behaviours"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsEmbedded"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationEmbedded"
             body="return this.getRelationKind() != hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsListable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeListable"
             body="return this.getBehaviours().contains(RelationBehaviourType.LIST);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsCreatable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeCreatable"
             body="return this.getBehaviours().contains(RelationBehaviourType.CREATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsSetable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeSetable"
             body="return this.getBehaviours().contains(RelationBehaviourType.SET);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsUnsetable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeUnsetable"
             body="return this.getBehaviours().contains(RelationBehaviourType.UNSET);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsAddable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeAddable"
             body="return this.getBehaviours().contains(RelationBehaviourType.ADD);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRemovable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeRemovable"
             body="return this.getBehaviours().contains(RelationBehaviourType.REMOVE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRangeable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeRangeable"
             body="return this.getBehaviours().contains(RelationBehaviourType.RANGE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsCreateValidatable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeCreateValidatable"
             body="return this.getBehaviours().contains(RelationBehaviourType.VALIDATE_CREATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationKindAssociation"
+            body="return this.getRelationKind() == hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationKindComposition"
+            body="return this.getRelationKind() == hu.blackbelt.judo.meta.ui.data.RelationKind.COMPOSITION;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationKindAggregation"
+            body="return this.getRelationKind() == hu.blackbelt.judo.meta.ui.data.RelationKind.AGGREGATION;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationKindStatic"
+            body="return this.getRelationKind() == hu.blackbelt.judo.meta.ui.data.RelationKind.STATIC;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeStored"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.STORED;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeDerived"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.DERIVED;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeMapped"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.MAPPED;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeTransient"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.TRANSIENT;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeAccess"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.ACCESS;"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
