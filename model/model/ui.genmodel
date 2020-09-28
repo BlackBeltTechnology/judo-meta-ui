@@ -73,7 +73,6 @@
     </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NamedElement/dataElement"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getSeparator" body="return &quot;::&quot;;"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getFQName" body="if (this.eContainer() != null)&#xA;&#x9;return ((NamedElement)this.eContainer()).getFQName() + this.getSeparator() + this.getName();&#xA;else&#xA;&#x9;return this.getName();"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getOwner" body="return (NamedElement) this.eContainer();"/>
@@ -86,25 +85,30 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/mainAxisAlignment"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/crossAxisAlignment"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/mainAxisSize"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isDirectionHorizontal" body="return hu.blackbelt.judo.meta.ui.Axis.HORIZONTAL.equals(this.getDirection());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isDirectionVertical" body="return hu.blackbelt.judo.meta.ui.Axis.VERTICAL.equals(this.getDirection());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisSizeMin" body="return hu.blackbelt.judo.meta.ui.MainAxisSize.MIN.equals(this.getMainAxisSize());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisSizeMax" body="return hu.blackbelt.judo.meta.ui.MainAxisSize.MAX.equals(this.getMainAxisSize());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentCenter" body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.CENTER.equals(this.getMainAxisAlignment());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentEnd" body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.END.equals(this.getMainAxisAlignment());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentSpaceAround"
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Flex/dataElement"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsDirectionHorizontal" body="return hu.blackbelt.judo.meta.ui.Axis.HORIZONTAL.equals(this.getDirection());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsDirectionVertical" body="return hu.blackbelt.judo.meta.ui.Axis.VERTICAL.equals(this.getDirection());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsMainAxisSizeMin" body="return hu.blackbelt.judo.meta.ui.MainAxisSize.MIN.equals(this.getMainAxisSize());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsMainAxisSizeMax" body="return hu.blackbelt.judo.meta.ui.MainAxisSize.MAX.equals(this.getMainAxisSize());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsMainAxisAlignmentCenter"
+          body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.CENTER.equals(this.getMainAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsMainAxisAlignmentEnd" body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.END.equals(this.getMainAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsMainAxisAlignmentSpaceAround"
           body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.SPACEAROUND.equals(this.getMainAxisAlignment());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentSpaceBetween"
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsMainAxisAlignmentSpaceBetween"
           body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.SPACEBETWEEN.equals(this.getMainAxisAlignment());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentSpaceEvenly"
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsMainAxisAlignmentSpaceEvenly"
           body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.SPACEEVENLY.equals(this.getMainAxisAlignment());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isMainAxisAlignmentStart" body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.START.equals(this.getMainAxisAlignment());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isCrossAxisAlignmentBaseline"
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsMainAxisAlignmentStart"
+          body="return hu.blackbelt.judo.meta.ui.MainAxisAlignment.START.equals(this.getMainAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsCrossAxisAlignmentBaseline"
           body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.BASELINE.equals(this.getCrossAxisAlignment());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isCrossAxisAlignmentCenter" body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.CENTER.equals(this.getCrossAxisAlignment());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isCrossAxisAlignmentEnd" body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.END.equals(this.getCrossAxisAlignment());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isCrossAxisAlignmentStart" body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.START.equals(this.getCrossAxisAlignment());"/>
-      <genOperations ecoreOperation="ui.ecore#//Flex/isCrossAxisAlignmentStretch"
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsCrossAxisAlignmentCenter"
+          body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.CENTER.equals(this.getCrossAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsCrossAxisAlignmentEnd" body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.END.equals(this.getCrossAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsCrossAxisAlignmentStart"
+          body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.START.equals(this.getCrossAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/getIsCrossAxisAlignmentStretch"
           body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.STRETCH.equals(this.getCrossAxisAlignment());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Spacer"/>
@@ -162,7 +166,9 @@
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Table/relationActions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/rowActions"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//Input"/>
+    <genClasses ecoreClass="ui.ecore#//Input">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Input/attributeType"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//Text"/>
     <genClasses ecoreClass="ui.ecore#//Divider"/>
     <genClasses ecoreClass="ui.ecore#//Radio">
@@ -192,16 +198,21 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/containers"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/pageType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/label"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeCreate" body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeUpdate" body="return hu.blackbelt.judo.meta.ui.PageType.UPDATE.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeView" body="return hu.blackbelt.judo.meta.ui.PageType.VIEW.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeTable" body="return hu.blackbelt.judo.meta.ui.PageType.TABLE.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeCustom" body="return hu.blackbelt.judo.meta.ui.PageType.CUSTOM.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeOperationInput"
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCreate"
+          body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeUpdate"
+          body="return hu.blackbelt.judo.meta.ui.PageType.UPDATE.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeView"
+          body="return hu.blackbelt.judo.meta.ui.PageType.VIEW.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeTable"
+          body="return hu.blackbelt.judo.meta.ui.PageType.TABLE.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCustom"
+          body="return hu.blackbelt.judo.meta.ui.PageType.CUSTOM.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationInput"
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_INPUT.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeOperationOutput"
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationOutput"
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/isPageTypeDashboard"
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeDashboard"
           body="return hu.blackbelt.judo.meta.ui.PageType.DASHBOARD.equals(this.getPageType());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Application">
@@ -211,6 +222,8 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dataElements"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dataTypes"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/layoutTypes"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Application/actor"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Application/principal"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getTables" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(this.getPages().stream()&#xA;        .flatMap(p -> java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(p.eAllContents(), java.util.Spliterator.ORDERED), false))&#xA;        .filter(o -> hu.blackbelt.judo.meta.ui.Table.class.equals(o.eClass().getInstanceClass()))&#xA;        .collect(java.util.stream.Collectors.toSet()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getRelationTypes" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(this.getDataElements().stream()&#xA;        .filter(t -> t instanceof hu.blackbelt.judo.meta.ui.data.ClassType)&#xA;        .flatMap(t -> ((hu.blackbelt.judo.meta.ui.data.ClassType) t).getRelations().stream())&#xA;        .collect(java.util.stream.Collectors.toSet()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getPageContainers" body=" return org.eclipse.emf.common.util.ECollections.newBasicEList(&#xA;        this.getPages().stream()&#xA;                .flatMap(p -> p.getContainers().stream())&#xA;                .collect(java.util.stream.Collectors.toList()));&#xA;"/>
@@ -240,6 +253,7 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Formatted">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Formatted/format"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Formatted/attributeType"/>
     </genClasses>
     <genClasses image="false" ecoreClass="ui.ecore#//Button">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/icon"/>
@@ -247,7 +261,9 @@
       <genOperations ecoreOperation="ui.ecore#//Button/isSaveButton" body="return this.getAction() != null &amp;&amp; hu.blackbelt.judo.meta.ui.SaveAction.class.equals(this.getAction().eClass().getInstanceClass());"/>
       <genOperations ecoreOperation="ui.ecore#//Button/isBackButton" body="return this.getAction() != null &amp;&amp; hu.blackbelt.judo.meta.ui.BackAction.class.equals(this.getAction().eClass().getInstanceClass());"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//Action"/>
+    <genClasses ecoreClass="ui.ecore#//Action">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Action/icon"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationToPageAction">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationToPageAction/target"/>
     </genClasses>
@@ -277,6 +293,19 @@
     <genClasses ecoreClass="ui.ecore#//DeleteAction"/>
     <genClasses ecoreClass="ui.ecore#//SetAction"/>
     <genClasses ecoreClass="ui.ecore#//UnsetAction"/>
+    <genClasses ecoreClass="ui.ecore#//OperationParameterOrRelationDataElement">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//OperationParameterOrRelationDataElement/dataElement"/>
+      <genOperations ecoreOperation="ui.ecore#//OperationParameterOrRelationDataElement/getRelationType"
+          body="if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.RelationType) {&#xA;&#x9;return (hu.blackbelt.judo.meta.ui.data.RelationType) this.getDataElement();&#xA;} else {&#xA;&#x9;return null;&#xA;}"/>
+      <genOperations ecoreOperation="ui.ecore#//OperationParameterOrRelationDataElement/getIsRelationType"
+          body="return (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.RelationType);"/>
+      <genOperations ecoreOperation="ui.ecore#//OperationParameterOrRelationDataElement/getTargetClassType"
+          body="if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.ClassType) {&#xA;&#x9;return (hu.blackbelt.judo.meta.ui.data.ClassType) this.getDataElement();&#xA;} else if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.OperationParameterType) {&#xA;&#x9;return ((hu.blackbelt.judo.meta.ui.data.OperationParameterType) this.getDataElement()).getTarget();&#xA;} else if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.RelationType) {&#xA;&#x9;return ((hu.blackbelt.judo.meta.ui.data.RelationType) this.getDataElement()).getTarget();&#xA;}&#xA;return null;&#xA;"/>
+      <genOperations ecoreOperation="ui.ecore#//OperationParameterOrRelationDataElement/getOperationParameterType"
+          body="if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.OperationParameterType) {&#xA;&#x9;return (hu.blackbelt.judo.meta.ui.data.OperationParameterType) this.getDataElement();&#xA;} else {&#xA;&#x9;return null;&#xA;}"/>
+      <genOperations ecoreOperation="ui.ecore#//OperationParameterOrRelationDataElement/getIsOperationParameterType"
+          body="return (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.OperationParameterType);"/>
+    </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
@@ -319,11 +348,15 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isPrincipal"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isActor"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/behaviours"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isRefreshable" body="return this.getBehaviours().contains(ClassBehaviourType.REFRESH);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isUpdatable" body="return this.getBehaviours().contains(ClassBehaviourType.UPDATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isDeletable" body="return this.getBehaviours().contains(ClassBehaviourType.DELETE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isTemplateable" body="return this.getBehaviours().contains(ClassBehaviourType.TEMPLATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/isUpdateValidatable"
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeRefreshable"
+            body="return this.getBehaviours().contains(ClassBehaviourType.REFRESH);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeUpdatable"
+            body="return this.getBehaviours().contains(ClassBehaviourType.UPDATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeDeletable"
+            body="return this.getBehaviours().contains(ClassBehaviourType.DELETE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeTemplateable"
+            body="return this.getBehaviours().contains(ClassBehaviourType.TEMPLATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeUpdateValidatable"
             body="return this.getBehaviours().contains(ClassBehaviourType.VALIDATE_UPDATE);"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/RelationType">
@@ -334,16 +367,42 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/memberType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isAccess"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/behaviours"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isEmbedded" body="return this.getRelationKind() != hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isListable" body="return this.getBehaviours().contains(RelationBehaviourType.LIST);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isCreatable" body="return this.getBehaviours().contains(RelationBehaviourType.CREATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isSetable" body="return this.getBehaviours().contains(RelationBehaviourType.SET);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isUnsetable" body="return this.getBehaviours().contains(RelationBehaviourType.UNSET);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isAddable" body="return this.getBehaviours().contains(RelationBehaviourType.ADD);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isRemovable" body="return this.getBehaviours().contains(RelationBehaviourType.REMOVE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isRangeable" body="return this.getBehaviours().contains(RelationBehaviourType.RANGE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/isCreateValidatable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationEmbedded"
+            body="return this.getRelationKind() != hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeListable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.LIST);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeCreatable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.CREATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeSetable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.SET);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeUnsetable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.UNSET);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeAddable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.ADD);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeRemovable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.REMOVE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeRangeable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.RANGE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeCreateValidatable"
             body="return this.getBehaviours().contains(RelationBehaviourType.VALIDATE_CREATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationKindAssociation"
+            body="return this.getRelationKind() == hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationKindComposition"
+            body="return this.getRelationKind() == hu.blackbelt.judo.meta.ui.data.RelationKind.COMPOSITION;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationKindAggregation"
+            body="return this.getRelationKind() == hu.blackbelt.judo.meta.ui.data.RelationKind.AGGREGATION;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationKindStatic"
+            body="return this.getRelationKind() == hu.blackbelt.judo.meta.ui.data.RelationKind.STATIC;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeStored"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.STORED;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeDerived"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.DERIVED;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeMapped"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.MAPPED;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeTransient"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.TRANSIENT;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeAccess"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.ACCESS;"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
