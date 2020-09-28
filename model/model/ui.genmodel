@@ -263,6 +263,18 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Action">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Action/icon"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsBackAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.BackAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsAddAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.AddAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsDeleteAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.DeleteAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsRemoveAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.RemoveAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsCreateAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.CreateAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsViewAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.ViewAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsSetAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SetAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsUnsetAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.UnsetAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsCallOperationAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.CallOperationAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsNavigationToPageAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.NavigationToPageAction);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationToPageAction">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationToPageAction/target"/>
