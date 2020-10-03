@@ -333,6 +333,8 @@
   <eClassifiers xsi:type="ecore:EClass" name="CallOperationAction" eSuperTypes="#//Action">
     <eStructuralFeatures xsi:type="ecore:EReference" name="inputParameterPage" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="outputParameterPage" eType="#//PageDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="operation" lowerBound="1"
+        eType="#//data/OperationType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="PageType">
     <eLiterals name="CREATE"/>
@@ -381,6 +383,7 @@
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="behaviours" upperBound="-1"
           eType="#//data/ClassBehaviourType" defaultValueLiteral=""/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="representation" eType="#//data/AttributeType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="RelationType" eSuperTypes="#//data/DataElement">
       <eOperations name="getIsRelationEmbedded" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
