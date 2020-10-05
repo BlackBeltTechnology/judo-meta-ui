@@ -292,6 +292,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/minimumResolution"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/maximumResolution"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/original"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/menuCollapsed"/>
       <genOperations ecoreOperation="ui.ecore#//LayoutType/getTables" body="            return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.Table>&#xA;                    (((hu.blackbelt.judo.meta.ui.Application) this.eContainer()).getTables()).stream()&#xA;                    .filter(t -> t.getPageContainer().getLayoutType().equals(this))&#xA;                    .collect(java.util.stream.Collectors.toList()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//LayoutType/getPageContainers" body="            return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.PageContainer>&#xA;                    (((hu.blackbelt.judo.meta.ui.Application) this.eContainer()).getPageContainers()).stream()&#xA;                    .filter(c -> c.getLayoutType().equals(this))&#xA;                    .collect(java.util.stream.Collectors.toList()));&#xA;"/>
     </genClasses>
