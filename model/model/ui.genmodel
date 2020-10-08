@@ -127,6 +127,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/col"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/row"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/label"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/disabled"/>
       <genOperations ecoreOperation="ui.ecore#//VisualElement/getPageDefinition" body="org.eclipse.emf.ecore.EObject parent = this.eContainer();&#xA;while (parent != null &amp;&amp; !hu.blackbelt.judo.meta.ui.PageDefinition.class.equals(parent.eClass().getInstanceClass())) {&#xA;    parent = parent.eContainer();&#xA;}&#xA;return parent != null ? ((hu.blackbelt.judo.meta.ui.PageDefinition) parent) : null;&#xA;&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//VisualElement/getPageContainer" body="org.eclipse.emf.ecore.EObject parent = this.eContainer();&#xA;while (parent != null &amp;&amp; !hu.blackbelt.judo.meta.ui.PageContainer.class.equals(parent.eClass().getInstanceClass())) {&#xA;    parent = parent.eContainer();&#xA;}&#xA;return parent != null ? ((hu.blackbelt.judo.meta.ui.PageContainer) parent) : null;&#xA;&#xA;"/>
     </genClasses>
