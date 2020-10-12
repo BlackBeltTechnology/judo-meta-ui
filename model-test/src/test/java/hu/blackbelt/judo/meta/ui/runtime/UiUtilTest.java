@@ -65,7 +65,14 @@ public class UiUtilTest {
     	useFlex(pageContainer).withChildren(pageFlexCh1,pageFlexCh2,pageFlexCh3).build();
 
 		ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
-    	Application app = newApplicationBuilder().withName("APP").withLayoutTypes(layoutType).withDataElements(actor).withActor(actor).withPages(page).build();
+    	Application app = newApplicationBuilder().
+				withName("APP")
+				.withLayoutTypes(layoutType)
+				.withDataElements(actor)
+				.withActor(actor)
+				.withPages(page)
+				.withDashboard(page)
+				.build();
     	
     	uiModel.addContent(app);
 
@@ -227,7 +234,16 @@ public class UiUtilTest {
     	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
 
 		ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
-		Application app = newApplicationBuilder().withName("APP").withLayoutTypes(layoutType).withDataElements(actor).withActor(actor).withDataElements(actor).withPages(page).build();
+		Application app = newApplicationBuilder()
+				.withName("APP")
+				.withLayoutTypes(layoutType)
+				.withDataElements(actor)
+				.withActor(actor)
+				.withDataElements(actor)
+				.withPages(page)
+				.withDashboard(page)
+				.build();
+
     	uiModel.addContent(app);
     	validateModel();
     	
@@ -506,7 +522,14 @@ public class UiUtilTest {
     	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
 
 		ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
-		Application app = newApplicationBuilder().withName("APP").withDataElements(actor).withActor(actor).withLayoutTypes(layoutType).withPages(page).build();
+		Application app = newApplicationBuilder()
+				.withName("APP")
+				.withDataElements(actor)
+				.withActor(actor)
+				.withLayoutTypes(layoutType)
+				.withPages(page)
+				.withDashboard(page)
+				.build();
     	uiModel.addContent(app);
 
     	validateModel();
