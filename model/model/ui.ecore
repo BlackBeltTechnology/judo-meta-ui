@@ -177,13 +177,15 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Text" eSuperTypes="#//VisualElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="Divider" eSuperTypes="#//VisualElement"/>
-  <eClassifiers xsi:type="ecore:EClass" name="Radio" eSuperTypes="#//Input">
+  <eClassifiers xsi:type="ecore:EClass" name="EnumerationRadio" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EReference" name="options" upperBound="-1"
         eType="#//Option" containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Option">
+  <eClassifiers xsi:type="ecore:EClass" name="Option" eSuperTypes="#//NamedElement">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="selected" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="enumerationMember" lowerBound="1"
+        eType="#//data/EnumerationMember"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="TextInput" eSuperTypes="#//Input #//InputWithLeadingIcon #//InputWithTrailingIcon">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="mask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
@@ -370,6 +372,10 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationToPageAction" eSuperTypes="#//PageAction"/>
+  <eClassifiers xsi:type="ecore:EClass" name="EnumerationCombo" eSuperTypes="#//Input">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="options" upperBound="-1"
+        eType="#//Option" containment="true"/>
+  </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">

@@ -172,11 +172,12 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Text"/>
     <genClasses ecoreClass="ui.ecore#//Divider"/>
-    <genClasses ecoreClass="ui.ecore#//Radio">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Radio/options"/>
+    <genClasses ecoreClass="ui.ecore#//EnumerationRadio">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//EnumerationRadio/options"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Option">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Option/selected"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Option/enumerationMember"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//TextInput">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextInput/mask"/>
@@ -328,6 +329,9 @@
           body="return (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.OperationParameterType);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationToPageAction"/>
+    <genClasses ecoreClass="ui.ecore#//EnumerationCombo">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//EnumerationCombo/options"/>
+    </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
