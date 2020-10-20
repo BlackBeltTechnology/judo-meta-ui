@@ -1,0 +1,7 @@
+context UI!ui::Tab {
+	
+	constraint TabElementIsFlex {
+		check: self.element.isKindOf(UI!ui::Flex)
+		message: "Element of tab " + self.name + " must be of type Flex."
+	}
+}

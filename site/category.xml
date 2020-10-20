@@ -12,12 +12,6 @@
       </description>
    </category-def>
 
-   <category-def name="adapters" label="Judo UI Adapters">
-      <description>
-         Judo UI Model adapters for other metamodels
-      </description>
-   </category-def>
-
 
    <feature id="hu.blackbelt.judo.meta.ui.feature.source">
       <category name="ui_source"/>
@@ -28,22 +22,6 @@
       </description>
    </category-def>
 
-
-   <feature id="hu.blackbelt.judo.meta.ui.adapter.asm.feature">
-      <category name="adapters"/>
-   </feature>
-
-   <feature id="hu.blackbelt.judo.meta.ui.adapter.asm.feature.source">
-      <category name="adapters_source"/>
-   </feature>
-
-   <feature id="hu.blackbelt.judo.meta.ui.adapter.esm.feature">
-      <category name="adapters"/>
-   </feature>
-
-   <feature id="hu.blackbelt.judo.meta.ui.adapter.esm.feature.source">
-      <category name="adapters_source"/>
-   </feature>
 
    <!-- This is currently ignored by Tycho, see https://bugs.eclipse.org/bugs/show_bug.cgi?id=453708 -->
    <!-- The tycho plugin 1.5.0 will fix it -->
