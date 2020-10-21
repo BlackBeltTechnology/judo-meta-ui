@@ -268,6 +268,7 @@
     <genClasses ecoreClass="ui.ecore#//Action">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Action/icon"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/label"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/isNested"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsBackAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.BackAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsAddAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.AddAction);"/>
