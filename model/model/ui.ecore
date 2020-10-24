@@ -178,8 +178,8 @@
   <eClassifiers xsi:type="ecore:EClass" name="Text" eSuperTypes="#//VisualElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="Divider" eSuperTypes="#//VisualElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="EnumerationRadio" eSuperTypes="#//Input">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="options" upperBound="-1"
-        eType="#//Option" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="options" lowerBound="1"
+        upperBound="-1" eType="#//Option" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Option" eSuperTypes="#//NamedElement">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="selected" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
@@ -376,8 +376,8 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationToPageAction" eSuperTypes="#//PageAction"/>
   <eClassifiers xsi:type="ecore:EClass" name="EnumerationCombo" eSuperTypes="#//Input">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="options" upperBound="-1"
-        eType="#//Option" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="options" lowerBound="1"
+        upperBound="-1" eType="#//Option" containment="true"/>
   </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
