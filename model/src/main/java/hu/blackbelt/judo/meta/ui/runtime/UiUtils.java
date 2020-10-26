@@ -3,11 +3,14 @@ package hu.blackbelt.judo.meta.ui.runtime;
 import hu.blackbelt.judo.meta.ui.Application;
 import hu.blackbelt.judo.meta.ui.Axis;
 import hu.blackbelt.judo.meta.ui.Container;
+import hu.blackbelt.judo.meta.ui.CrossAxisAlignment;
 import hu.blackbelt.judo.meta.ui.Flex;
 import hu.blackbelt.judo.meta.ui.LayoutType;
+import hu.blackbelt.judo.meta.ui.MainAxisAlignment;
 import hu.blackbelt.judo.meta.ui.PageContainer;
 import hu.blackbelt.judo.meta.ui.PageDefinition;
 import hu.blackbelt.judo.meta.ui.TabController;
+import hu.blackbelt.judo.meta.ui.Table;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
@@ -144,6 +147,8 @@ public class UiUtils {
     			Flex inner = newFlexBuilder()
     					.withName(element.getName() + "Inner")
     					.withDirection(Axis.VERTICAL)
+    					.withMainAxisAlignment(MainAxisAlignment.START)
+    					.withCrossAxisAlignment(CrossAxisAlignment.CENTER)
     					.withCol(element.getCol())
     					.withRow(1)
     					.build();
@@ -223,6 +228,14 @@ public class UiUtils {
         	});
 
         	element.setRow(rowSize + ((TabController) element).getControllerRow());
+        	
+        } else if (element instanceof Table) {
+        	
+        	int maxVisibleElements = ((Table)element).getRow();
+        	int maxColRow = ((Table)element).getColumns().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(element.getRow());
+        	int newRow = maxColRow * (maxVisibleElements + 1);
+        	((Table)element).setRow(newRow);
+        	
         }
     }
 
