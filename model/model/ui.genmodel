@@ -439,6 +439,16 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/isReadOnly"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/AttributeType/dataType"/>
+        <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getIsMemberTypeMapped"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.MAPPED;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getIsMemberTypeStored"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.STORED;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getIsMemberTypeTransient"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.TRANSIENT;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getIsMemberTypeDerived"
+            body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.DERIVED;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getIsMemberTypeAccess"
+            body="return false;"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/EnumerationType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/EnumerationType/members"/>
