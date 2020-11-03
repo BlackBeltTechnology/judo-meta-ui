@@ -468,10 +468,14 @@
           eType="#//data/ClassType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationType" eSuperTypes="#//data/DataElement">
+      <eOperations name="getIsStatic" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsMapped" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//data/OperationParameterType"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="output" eType="#//data/OperationParameterType"
           containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationType" lowerBound="1"
+          eType="#//data/OperationTypeEnum" defaultValueLiteral="MAPPED"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationParameterType" eSuperTypes="#//data/DataElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
@@ -528,6 +532,10 @@
       <eLiterals name="VALIDATE_UPDATE" value="2"/>
       <eLiterals name="DELETE" value="3"/>
       <eLiterals name="TEMPLATE" value="4"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="OperationTypeEnum">
+      <eLiterals name="MAPPED" literal="MAPPED"/>
+      <eLiterals name="STATIC" value="1" literal="STATIC"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
