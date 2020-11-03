@@ -377,6 +377,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/behaviours"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/representation"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/transferObjectTypeName"/>
         <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeRefreshable"
             body="return this.getBehaviours().contains(ClassBehaviourType.REFRESH);"/>
         <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeUpdatable"

@@ -405,6 +405,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="behaviours" upperBound="-1"
           eType="#//data/ClassBehaviourType" defaultValueLiteral=""/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="representation" eType="#//data/AttributeType"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferObjectTypeName"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="RelationType" eSuperTypes="#//data/DataElement">
       <eOperations name="getIsRelationEmbedded" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
