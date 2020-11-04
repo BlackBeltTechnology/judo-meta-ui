@@ -366,6 +366,10 @@
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/ClassBehaviourType/DELETE"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/ClassBehaviourType/TEMPLATE"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/OperationTypeEnum">
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/OperationTypeEnum/MAPPED"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/OperationTypeEnum/STATIC"/>
+      </genEnums>
       <genClasses image="false" ecoreClass="ui.ecore#//data/DataElement"/>
       <genClasses ecoreClass="ui.ecore#//data/ClassType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/operations"/>
@@ -461,6 +465,11 @@
       <genClasses ecoreClass="ui.ecore#//data/OperationType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/OperationType/input"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/OperationType/output"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/OperationType/operationType"/>
+        <genOperations ecoreOperation="ui.ecore#//data/OperationType/getIsStatic"
+            body="return this.getOperationType() == hu.blackbelt.judo.meta.ui.data.OperationTypeEnum.STATIC;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/OperationType/getIsMapped"
+            body="return this.getOperationType() == hu.blackbelt.judo.meta.ui.data.OperationTypeEnum.MAPPED;"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/OperationParameterType">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
