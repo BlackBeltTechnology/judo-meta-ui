@@ -1,20 +1,29 @@
 package hu.blackbelt.judo.meta.ui.runtime;
 
+import hu.blackbelt.judo.meta.ui.Action;
 import hu.blackbelt.judo.meta.ui.Application;
 import hu.blackbelt.judo.meta.ui.Axis;
+import hu.blackbelt.judo.meta.ui.Button;
 import hu.blackbelt.judo.meta.ui.Container;
+import hu.blackbelt.judo.meta.ui.CreateAction;
 import hu.blackbelt.judo.meta.ui.CrossAxisAlignment;
+import hu.blackbelt.judo.meta.ui.EditAction;
 import hu.blackbelt.judo.meta.ui.Flex;
 import hu.blackbelt.judo.meta.ui.LayoutType;
 import hu.blackbelt.judo.meta.ui.MainAxisAlignment;
 import hu.blackbelt.judo.meta.ui.PageContainer;
 import hu.blackbelt.judo.meta.ui.PageDefinition;
+import hu.blackbelt.judo.meta.ui.PageType;
 import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Table;
 import hu.blackbelt.judo.meta.ui.VisualElement;
+import hu.blackbelt.judo.meta.ui.data.ClassType;
+import hu.blackbelt.judo.meta.ui.data.RelationType;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -24,9 +33,12 @@ import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class UiUtils {
 
+	private static final Logger log = LoggerFactory.getLogger(UiUtils.class);
     /**
      * Check whether a visual element is a Flex object with vertical direction
      *
@@ -296,7 +308,132 @@ public class UiUtils {
 
 		return newPageContainer;
 	}
+	
+    /**
+    *
+    * @param pageDefinition	the page container that needs to be cloned
+    */
+	public static void addInstanceActions(PageDefinition pageDefinition, Application application) {
+		RelationType relationType = pageDefinition.getRelationType();
+		ClassType classType = pageDefinition.getTargetClassType();
+		
+		if (pageDefinition.getPageType().equals(PageType.CREATE) || pageDefinition.getPageType().equals(PageType.UPDATE)) {
+			
+			pageDefinition.getContainers().stream().forEach(p -> {
+				Flex buttonGroup = createGroupForInstanceActionButtons(p);
+				useFlex(buttonGroup).withChildren(createButton("back", "BACK", 2, newBackActionBuilder().build())).build();
+				useFlex(buttonGroup).withChildren(createButton("save", "SAVE", 2, newSaveActionBuilder().build())).build();
+			});
+
+		} else if (pageDefinition.getPageType().equals(PageType.VIEW)) {
+			
+			if (classType == null) {
+				throw new IllegalStateException("View type page: " + pageDefinition.getName() + " have to be mapped to a class tpye or a relation type or an operation parameter type.");
+			}
+			
+			pageDefinition.getContainers().stream().forEach(p -> {
+				Flex buttonGroup = createGroupForInstanceActionButtons(p);
+				useFlex(buttonGroup).withChildren(createButton("back", "BACK", 2, newBackActionBuilder().build())).build();
+
+				if (classType.getIsClassBehaviourTypeDeletable()) {
+					useFlex(buttonGroup).withChildren(createButton("delete", "DELETE", 2, newDeleteActionBuilder().build())).build();
+				}
+				
+				if (classType.getIsClassBehaviourTypeUpdatable()) {
+					Optional<PageDefinition> target = application.getPages().stream()
+							.filter(page -> page.getPageType().equals(PageType.UPDATE) && page.getRelationType().equals(relationType)).findFirst();
+					
+					if (target.isPresent()) {
+						log.debug(" ========= PAGE DEF: UPDATE: " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName() + " - " + target.get().getName());
+						Button editButton = createButton("edit", "EDIT", 2, newEditActionBuilder().build());
+						((EditAction)editButton.getAction()).setTarget(target.get());
+						useFlex(buttonGroup).withChildren(editButton).build();
+					} else {
+						log.warn("No update page defined for: " + pageDefinition.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+					}
+				}
+			});
+
+		} else if (pageDefinition.getPageType().equals(PageType.TABLE)) {
+			
+			if (relationType == null) {
+				throw new IllegalStateException("Table type page: " + pageDefinition.getName() + " have to be mapped to a relation type.");
+			}
+			
+			pageDefinition.getContainers().stream().forEach(p -> {
+				Flex buttonGroup = createGroupForInstanceActionButtons(p);
+
+				if (!relationType.isIsAccess()) {
+					useFlex(buttonGroup).withChildren(createButton("back", "BACK", 2, newBackActionBuilder().build())).build();
+				}
+				
+				if (relationType.getIsRelationBehaviourTypeCreatable()) {
+					Optional<PageDefinition> target = application.getPages().stream()
+							.filter(page -> page.getPageType().equals(PageType.CREATE) && page.getRelationType().equals(relationType)).findFirst();
+					
+					if (target.isPresent()) {
+						log.debug(" ========= PAGE DEF: CREATE: " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName() + " - " + target.get().getName());
+						Button createButton = createButton("create", "CREATE", 2, newCreateActionBuilder().build());
+						((CreateAction)createButton.getAction()).setTarget(target.get());
+						useFlex(buttonGroup).withChildren(createButton).build();
+					} else {
+						log.warn("No create page defined for: " + pageDefinition.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+					}
+				}
+				
+				if (relationType.getIsRelationBehaviourTypeSetable()) {
+					useFlex(buttonGroup).withChildren(createButton("set", "SET", 2, newSetActionBuilder().build())).build();
+				}
+				
+				if (relationType.getIsRelationBehaviourTypeUnsetable()) {
+					useFlex(buttonGroup).withChildren(createButton("unset", "UNSET", 2, newUnsetActionBuilder().build())).build();
+				}
+				
+				if (relationType.getIsRelationBehaviourTypeAddable()) {
+					useFlex(buttonGroup).withChildren(createButton("add", "ADD", 2, newAddActionBuilder().build())).build();
+				}
+			});
+		}
+		
+	}
+	
+	private static Flex createGroupForInstanceActionButtons(PageContainer pageContainer) {
+
+		Flex newGroup = createFlex(pageContainer.getName(), pageContainer.getCol(), Axis.VERTICAL);
+		Flex newGroupForButtons = createFlex("instanceActions", pageContainer.getCol(), Axis.HORIZONTAL);
+		Flex newGroupForChildren = createFlex(pageContainer.getName(), pageContainer.getCol(), pageContainer.getDirection().equals(Axis.HORIZONTAL) ? Axis.HORIZONTAL : Axis.VERTICAL);
+
+		useFlex(newGroup).withChildren(newGroupForButtons).build();
+		useFlex(newGroup).withChildren(newGroupForChildren).build();
+		
+		ListIterator<VisualElement> childIterator = pageContainer.getChildren().listIterator();
+		while(childIterator.hasNext()) {
+			VisualElement child = childIterator.next();
+			childIterator.remove();
+			useFlex(newGroupForChildren).withChildren(child).build();
+		}
+		pageContainer.getChildren().add(newGroup);
+		
+		return newGroupForButtons;
+	}
     
+	private static Button createButton(String name, String label, int col, Action action) {
+		return newButtonBuilder()
+				.withName(name)
+				.withLabel(label)
+				.withCol(col)
+				.withAction(action)
+				.build();
+	}
+	
+	private static Flex createFlex(String name, int col, Axis axis) {
+		return newFlexBuilder()
+				.withName(name)
+				.withCol(col)
+				.withDirection(axis)
+				.build();
+	}
+	
     /**
      * Get all contents with a type from resource set of a given EObject.
      *
