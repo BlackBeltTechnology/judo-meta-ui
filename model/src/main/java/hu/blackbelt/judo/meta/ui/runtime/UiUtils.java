@@ -16,6 +16,7 @@ import hu.blackbelt.judo.meta.ui.PageDefinition;
 import hu.blackbelt.judo.meta.ui.PageType;
 import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Table;
+import hu.blackbelt.judo.meta.ui.ViewAction;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 import hu.blackbelt.judo.meta.ui.data.ClassType;
 import hu.blackbelt.judo.meta.ui.data.RelationType;
@@ -315,7 +316,7 @@ public class UiUtils {
     * @param pageDefinition	the page definition for which instance actions are to be generated
     * @param application 
     */
-	public static void addInstanceActions(PageDefinition pageDefinition, Application application) {
+	public static void addInstanceActionsToPage(PageDefinition pageDefinition, Application application) {
 		RelationType relationType = pageDefinition.getRelationType();
 		ClassType classType = pageDefinition.getTargetClassType();
 		
@@ -342,11 +343,9 @@ public class UiUtils {
 				}
 				
 				if (classType.getIsClassBehaviourTypeUpdatable()) {
-					Optional<PageDefinition> target = application.getPages().stream()
-							.filter(page -> page.getPageType().equals(PageType.UPDATE) && page.getRelationType().equals(relationType)).findFirst();
 					
+					Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.UPDATE);
 					if (target.isPresent()) {
-						log.debug(" ========= PAGE DEF: UPDATE: " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName() + " - " + target.get().getName());
 						Button editButton = createButton("edit", "EDIT", 2, newEditActionBuilder().build());
 						((EditAction)editButton.getAction()).setTarget(target.get());
 						useFlex(buttonGroup).withChildren(editButton).build();
@@ -370,11 +369,9 @@ public class UiUtils {
 				}
 				
 				if (relationType.getIsRelationBehaviourTypeCreatable()) {
-					Optional<PageDefinition> target = application.getPages().stream()
-							.filter(page -> page.getPageType().equals(PageType.CREATE) && page.getRelationType().equals(relationType)).findFirst();
+					Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.CREATE);
 					
 					if (target.isPresent()) {
-						log.debug(" ========= PAGE DEF: CREATE: " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName() + " - " + target.get().getName());
 						Button createButton = createButton("create", "CREATE", 2, newCreateActionBuilder().build());
 						((CreateAction)createButton.getAction()).setTarget(target.get());
 						useFlex(buttonGroup).withChildren(createButton).build();
@@ -396,7 +393,6 @@ public class UiUtils {
 				}
 			});
 		}
-		
 	}
 	
     /**
@@ -410,7 +406,8 @@ public class UiUtils {
 
 		Flex newGroup = createFlex(pageContainer.getName(), pageContainer.getCol(), Axis.VERTICAL);
 		Flex newGroupForButtons = createFlex("instanceActions", pageContainer.getCol(), Axis.HORIZONTAL);
-		Flex newGroupForChildren = createFlex(pageContainer.getName(), pageContainer.getCol(), pageContainer.getDirection().equals(Axis.HORIZONTAL) ? Axis.HORIZONTAL : Axis.VERTICAL);
+		Flex newGroupForChildren = createFlex(pageContainer.getName(), pageContainer.getCol(),
+				pageContainer.getDirection().equals(Axis.HORIZONTAL) ? Axis.HORIZONTAL : Axis.VERTICAL);
 
 		useFlex(newGroup).withChildren(newGroupForButtons).build();
 		useFlex(newGroup).withChildren(newGroupForChildren).build();
@@ -422,6 +419,97 @@ public class UiUtils {
 			useFlex(newGroupForChildren).withChildren(child).build();
 		}
 		pageContainer.getChildren().add(newGroup);
+		
+		return newGroupForButtons;
+	}
+	
+    /**
+    * Adds new group of instance action buttons for the given table. For create and edit actions target is also calculated.
+    *
+    * @param table	the page definition for which instance actions are to be generated
+    * @param application 
+    */
+	public static void addActionsToTable(Table table, Application application) {
+		RelationType relationType = table.getRelationType();
+		ClassType classType = table.getTargetClassType();
+		
+		if (relationType != null) {
+			
+			Flex buttonGroup = createGroupForTableActionButtons(table);
+			
+			Optional<PageDefinition> viewTarget = getTargetPage(application, relationType, PageType.VIEW);
+			
+			if (viewTarget.isPresent()) {
+				Button viewButton = createButton("view", "VIEW", 2, newViewActionBuilder().build());
+				((ViewAction)viewButton.getAction()).setTarget(viewTarget.get());
+				useFlex(buttonGroup).withChildren(viewButton).build();
+			} else {
+				log.warn("No view page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+			}
+			
+			if (classType.getIsClassBehaviourTypeDeletable()) {
+				useFlex(buttonGroup).withChildren(createButton("delete", "DELETE", 2, newDeleteActionBuilder().build())).build();
+			}
+			
+			if (classType.getIsClassBehaviourTypeUpdatable()) {
+				Optional<PageDefinition> updateTarget = getTargetPage(application, relationType, PageType.UPDATE);
+				
+				if (updateTarget.isPresent()) {
+					Button editButton = createButton("edit", "EDIT", 2, newEditActionBuilder().build());
+					((EditAction)editButton.getAction()).setTarget(updateTarget.get());
+					useFlex(buttonGroup).withChildren(editButton).build();
+				} else {
+					log.warn("No update page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+				}
+			}
+			
+			if (relationType.getIsRelationBehaviourTypeCreatable()) {
+				Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.CREATE);
+				
+				if (target.isPresent()) {
+					Button createButton = createButton("create", "CREATE", 2, newCreateActionBuilder().build());
+					((CreateAction)createButton.getAction()).setTarget(target.get());
+					useFlex(buttonGroup).withChildren(createButton).build();
+				} else {
+					log.warn("No update page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+				}
+			}
+			
+			if (relationType.getIsRelationBehaviourTypeRemovable()) {
+				useFlex(buttonGroup).withChildren(createButton("remove", "REMOVE", 2, newRemoveActionBuilder().build())).build();
+			}
+			
+			if (relationType.getIsRelationBehaviourTypeSetable()) {
+				useFlex(buttonGroup).withChildren(createButton("set", "SET", 2, newSetActionBuilder().build())).build();
+			}
+			
+			if (relationType.getIsRelationBehaviourTypeUnsetable()) {
+				useFlex(buttonGroup).withChildren(createButton("unset", "UNSET", 2, newUnsetActionBuilder().build())).build();
+			}
+			
+			if (relationType.getIsRelationBehaviourTypeAddable()) {
+				useFlex(buttonGroup).withChildren(createButton("add", "ADD", 2, newAddActionBuilder().build())).build();
+			}
+		}
+	}
+	
+    /**
+    * Creates a new vertical flex within the given page container and adds a new horizontal group for instance action buttons and another flex to group the original elements of the page container.
+    * The new vertical flex will be the only child of the page container after.
+    * 
+    * @param table	the page container that is reorganized in order to fit action buttons within
+    * @return the flex that will contain the instance buttons
+    */
+	private static Flex createGroupForTableActionButtons(Table table) {
+
+		Flex newGroup = createFlex(table.getName(), table.getCol(), Axis.VERTICAL);
+		Flex newGroupForButtons = createFlex("tableActions", table.getCol(), Axis.HORIZONTAL);
+		Flex newGroupForTable = createFlex(table.getName(), table.getCol(), Axis.HORIZONTAL);
+
+		useFlex(newGroup).withChildren(newGroupForButtons).build();
+		useFlex(newGroup).withChildren(newGroupForTable).build();
+		
+		useFlex(newGroupForTable).withChildren(table).build();
 		
 		return newGroupForButtons;
 	}
@@ -458,6 +546,11 @@ public class UiUtils {
 				.withCol(col)
 				.withDirection(axis)
 				.build();
+	}
+	
+	private static Optional<PageDefinition> getTargetPage(Application application, RelationType relationType, PageType pageType) {
+		return application.getPages().stream()
+				.filter(page -> page.getPageType().equals(pageType) && page.getRelationType().equals(relationType)).findFirst();
 	}
 	
     /**
