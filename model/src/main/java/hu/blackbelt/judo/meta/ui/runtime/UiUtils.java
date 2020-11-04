@@ -310,8 +310,10 @@ public class UiUtils {
 	}
 	
     /**
+    * Adds new group of instance action buttons for each page container of the given page definition. For create and edit actions target is also calculated.
     *
-    * @param pageDefinition	the page container that needs to be cloned
+    * @param pageDefinition	the page definition for which instance actions are to be generated
+    * @param application 
     */
 	public static void addInstanceActions(PageDefinition pageDefinition, Application application) {
 		RelationType relationType = pageDefinition.getRelationType();
@@ -397,6 +399,13 @@ public class UiUtils {
 		
 	}
 	
+    /**
+    * Creates a new vertical flex within the given page container and adds a new horizontal group for instance action buttons and another flex to group the original elements of the page container.
+    * The new vertical flex will be the only child of the page container after.
+    * 
+    * @param pageContainer	the page container that is reorganized in order to fit action buttons within
+    * @return the flex that will contain the instance buttons
+    */
 	private static Flex createGroupForInstanceActionButtons(PageContainer pageContainer) {
 
 		Flex newGroup = createFlex(pageContainer.getName(), pageContainer.getCol(), Axis.VERTICAL);
@@ -417,6 +426,15 @@ public class UiUtils {
 		return newGroupForButtons;
 	}
     
+    /**
+    * Creates a button with the given parameters
+    * 
+    * @param name the name value of the button
+    * @param label the label value of the button
+    * @param col the col value of the button
+    * @param action the action to be added to the button
+    * @return the newly created Button
+    */
 	private static Button createButton(String name, String label, int col, Action action) {
 		return newButtonBuilder()
 				.withName(name)
@@ -426,6 +444,14 @@ public class UiUtils {
 				.build();
 	}
 	
+    /**
+    * Creates a flex with the given parameters
+    * 
+    * @param name the name value of the flex
+    * @param col the col value of the flex
+    * @param axis the direction of the flex
+    * @return the newly created Flex
+    */
 	private static Flex createFlex(String name, int col, Axis axis) {
 		return newFlexBuilder()
 				.withName(name)
