@@ -7,6 +7,7 @@ import hu.blackbelt.judo.meta.ui.Button;
 import hu.blackbelt.judo.meta.ui.Container;
 import hu.blackbelt.judo.meta.ui.CreateAction;
 import hu.blackbelt.judo.meta.ui.CrossAxisAlignment;
+import hu.blackbelt.judo.meta.ui.DeleteAction;
 import hu.blackbelt.judo.meta.ui.EditAction;
 import hu.blackbelt.judo.meta.ui.Flex;
 import hu.blackbelt.judo.meta.ui.LayoutType;
@@ -14,8 +15,11 @@ import hu.blackbelt.judo.meta.ui.MainAxisAlignment;
 import hu.blackbelt.judo.meta.ui.PageContainer;
 import hu.blackbelt.judo.meta.ui.PageDefinition;
 import hu.blackbelt.judo.meta.ui.PageType;
+import hu.blackbelt.judo.meta.ui.RemoveAction;
 import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Table;
+import hu.blackbelt.judo.meta.ui.Text;
+import hu.blackbelt.judo.meta.ui.UnsetAction;
 import hu.blackbelt.judo.meta.ui.ViewAction;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 import hu.blackbelt.judo.meta.ui.data.ClassType;
@@ -31,6 +35,7 @@ import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 import org.eclipse.emf.common.notify.Notifier;
+import org.eclipse.emf.common.util.BasicEList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
@@ -434,87 +439,78 @@ public class UiUtils {
 		ClassType classType = table.getTargetClassType();
 		
 		if (relationType != null) {
-			
-			Flex buttonGroup = createGroupForTableActionButtons(table);
-			
+
 			Optional<PageDefinition> viewTarget = getTargetPage(application, relationType, PageType.VIEW);
 			
 			if (viewTarget.isPresent()) {
-				Button viewButton = createButton("view", "VIEW", 2, newViewActionBuilder().build());
-				((ViewAction)viewButton.getAction()).setTarget(viewTarget.get());
-				useFlex(buttonGroup).withChildren(viewButton).build();
+				
+				ViewAction viewAction = newViewActionBuilder().withTarget(viewTarget.get()).build();
+				useTable(table).withRowActions(viewAction).build();
+				
 			} else {
 				log.warn("No view page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
 			}
 			
 			if (classType.getIsClassBehaviourTypeDeletable()) {
-				useFlex(buttonGroup).withChildren(createButton("delete", "DELETE", 2, newDeleteActionBuilder().build())).build();
+				DeleteAction deleteAction = newDeleteActionBuilder().build();
+				useTable(table).withRowActions(deleteAction).build();
 			}
 			
 			if (classType.getIsClassBehaviourTypeUpdatable()) {
 				Optional<PageDefinition> updateTarget = getTargetPage(application, relationType, PageType.UPDATE);
 				
 				if (updateTarget.isPresent()) {
-					Button editButton = createButton("edit", "EDIT", 2, newEditActionBuilder().build());
-					((EditAction)editButton.getAction()).setTarget(updateTarget.get());
-					useFlex(buttonGroup).withChildren(editButton).build();
-				} else {
-					log.warn("No update page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
-				}
-			}
-			
-			if (relationType.getIsRelationBehaviourTypeCreatable()) {
-				Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.CREATE);
-				
-				if (target.isPresent()) {
-					Button createButton = createButton("create", "CREATE", 2, newCreateActionBuilder().build());
-					((CreateAction)createButton.getAction()).setTarget(target.get());
-					useFlex(buttonGroup).withChildren(createButton).build();
+					EditAction editAction = newEditActionBuilder().withTarget(updateTarget.get()).build();
+					useTable(table).withRowActions(editAction).build();
 				} else {
 					log.warn("No update page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
 				}
 			}
 			
 			if (relationType.getIsRelationBehaviourTypeRemovable()) {
-				useFlex(buttonGroup).withChildren(createButton("remove", "REMOVE", 2, newRemoveActionBuilder().build())).build();
-			}
-			
-			if (relationType.getIsRelationBehaviourTypeSetable()) {
-				useFlex(buttonGroup).withChildren(createButton("set", "SET", 2, newSetActionBuilder().build())).build();
+				RemoveAction removeAction = newRemoveActionBuilder().build();
+				useTable(table).withRowActions(removeAction).build();
 			}
 			
 			if (relationType.getIsRelationBehaviourTypeUnsetable()) {
-				useFlex(buttonGroup).withChildren(createButton("unset", "UNSET", 2, newUnsetActionBuilder().build())).build();
+				UnsetAction unsetAction = newUnsetActionBuilder().build();
+				useTable(table).withRowActions(unsetAction).build();
 			}
 			
-			if (relationType.getIsRelationBehaviourTypeAddable()) {
-				useFlex(buttonGroup).withChildren(createButton("add", "ADD", 2, newAddActionBuilder().build())).build();
+			if (relationType.getIsRelationBehaviourTypeCreatable() || relationType.getIsRelationBehaviourTypeAddable() || relationType.getIsRelationBehaviourTypeSetable()) {
+				createRelationActionButtonsForTable(table, application);
 			}
 		}
 	}
 	
-    /**
-    * Creates a new vertical flex adds a new horizontal group for instance action buttons and another flex the table. Replaces table within the children of the table's container with the new group.
-    * 
-    * @param table	the table that will be replaced with a group of buttons and the table itself
-    * @return the flex that will contain the table action buttons
-    */
-	private static Flex createGroupForTableActionButtons(Table table) {
-
-		Container tableContainer = (Container)table.eContainer();
+	private static void createRelationActionButtonsForTable(Table table, Application application) {
+		
+		RelationType relationType = table.getRelationType();
+		
+		Flex tableContainer = (Flex)table.eContainer();
 		int tableIndex = tableContainer.getChildren().indexOf(table);
-		Flex newGroup = createFlex(table.getName(), table.getCol(), Axis.VERTICAL);
-		Flex newGroupForButtons = createFlex("tableActions", table.getCol(), Axis.HORIZONTAL);
-		Flex newGroupForTable = createFlex(table.getName(), table.getCol(), Axis.HORIZONTAL);
-
-		useFlex(newGroup).withChildren(newGroupForButtons).build();
-		useFlex(newGroup).withChildren(newGroupForTable).build();
+		Flex buttonGroup = createFlex("tableActions", table.getCol(), Axis.HORIZONTAL);
+		tableContainer.getChildren().add(tableIndex, buttonGroup);
 		
-		useFlex(newGroupForTable).withChildren(tableContainer.getChildren().remove(tableIndex)).build();
+		if (relationType.getIsRelationBehaviourTypeCreatable()) {
+			Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.CREATE);
+			
+			if (target.isPresent()) {
+				Button createButton = createButton("create", "CREATE", 2, newCreateActionBuilder().build());
+				((CreateAction)createButton.getAction()).setTarget(target.get());
+				useFlex(buttonGroup).withChildren(createButton).build();
+			} else {
+				log.warn("No update page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+			}
+		}
 		
-		tableContainer.getChildren().add(tableIndex, newGroup);
+		if (relationType.getIsRelationBehaviourTypeSetable()) {
+			useFlex(buttonGroup).withChildren(createButton("set", "SET", 2, newSetActionBuilder().build())).build();
+		}
 		
-		return newGroupForButtons;
+		if (relationType.getIsRelationBehaviourTypeAddable()) {
+			useFlex(buttonGroup).withChildren(createButton("add", "ADD", 2, newAddActionBuilder().build())).build();
+		}
 	}
     
     /**
@@ -562,6 +558,44 @@ public class UiUtils {
 	private static Optional<PageDefinition> getTargetPage(Application application, RelationType relationType, PageType pageType) {
 		return application.getPages().stream()
 				.filter(page -> page.getPageType().equals(pageType) && page.getRelationType().equals(relationType)).findFirst();
+	}
+	
+	public static boolean isTablePage(Table table) {
+		PageDefinition pageDefinition = table.getPageDefinition();
+		return pageDefinition != null ? pageDefinition.getPageType().equals(PageType.TABLE) : false;
+	}
+	
+	private static Flex wrapTable(Table table) {
+		Container tableContainer = (Container)table.eContainer();
+		int tableIndex = tableContainer.getChildren().indexOf(table);
+		Flex wrapper = createFlex(table.getName(), table.getCol(), Axis.VERTICAL);
+		//useFlex(wrapper).withChildren((Table) tableContainer.getChildren().remove(tableIndex)).build();
+		useFlex(wrapper).withChildren(table).build();
+		tableContainer.getChildren().add(tableIndex, wrapper);
+		return wrapper;
+	}
+	
+	public static void wrapAndLabelTable(Table table) {
+		
+		Flex wrapper = wrapTable(table);
+		
+		if (!isTablePage(table) && (table.getLabel() != null || table.getIcon() != null)) {
+			int tableIndex = wrapper.getChildren().indexOf(table);
+			Text label = newTextBuilder()
+					.withCol(table.getCol())
+					.withName(table.getName() + "Label")
+					.build();
+			
+			if (table.getLabel() != null) {
+				useText(label).withLabel(table.getLabel()).build();
+			}
+			
+			if (table.getIcon() != null) {
+				useText(label).withLeadingIcon(newIconBuilder().withName(table.getIcon()).build()).build();
+			}
+			
+			wrapper.getChildren().add(tableIndex, label);
+		}
 	}
 	
     /**
