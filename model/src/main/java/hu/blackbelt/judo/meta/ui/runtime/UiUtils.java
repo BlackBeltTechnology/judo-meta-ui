@@ -494,14 +494,15 @@ public class UiUtils {
 	}
 	
     /**
-    * Creates a new vertical flex within the given page container and adds a new horizontal group for instance action buttons and another flex to group the original elements of the page container.
-    * The new vertical flex will be the only child of the page container after.
+    * Creates a new vertical flex adds a new horizontal group for instance action buttons and another flex the table. Replaces table within the children of the table's container with the new group.
     * 
-    * @param table	the page container that is reorganized in order to fit action buttons within
-    * @return the flex that will contain the instance buttons
+    * @param table	the table that will be replaced with a group of buttons and the table itself
+    * @return the flex that will contain the table action buttons
     */
 	private static Flex createGroupForTableActionButtons(Table table) {
 
+		Container tableContainer = (Container)table.eContainer();
+		int tableIndex = tableContainer.getChildren().indexOf(table);
 		Flex newGroup = createFlex(table.getName(), table.getCol(), Axis.VERTICAL);
 		Flex newGroupForButtons = createFlex("tableActions", table.getCol(), Axis.HORIZONTAL);
 		Flex newGroupForTable = createFlex(table.getName(), table.getCol(), Axis.HORIZONTAL);
@@ -509,7 +510,9 @@ public class UiUtils {
 		useFlex(newGroup).withChildren(newGroupForButtons).build();
 		useFlex(newGroup).withChildren(newGroupForTable).build();
 		
-		useFlex(newGroupForTable).withChildren(table).build();
+		useFlex(newGroupForTable).withChildren(tableContainer.getChildren().remove(tableIndex)).build();
+		
+		tableContainer.getChildren().add(tableIndex, newGroup);
 		
 		return newGroupForButtons;
 	}
@@ -548,6 +551,14 @@ public class UiUtils {
 				.build();
 	}
 	
+    /**
+    * In the given application finds the page definition that is mapped to the given relation type and has the given page type.
+    * 
+    * @param application 
+    * @param relationType 
+    * @param pageType 
+    * @return the optional page defintion found
+    */
 	private static Optional<PageDefinition> getTargetPage(Application application, RelationType relationType, PageType pageType) {
 		return application.getPages().stream()
 				.filter(page -> page.getPageType().equals(pageType) && page.getRelationType().equals(relationType)).findFirst();
