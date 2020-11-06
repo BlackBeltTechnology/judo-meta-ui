@@ -1,6 +1,7 @@
 package hu.blackbelt.judo.meta.ui.runtime;
 
 import hu.blackbelt.judo.meta.ui.Action;
+import hu.blackbelt.judo.meta.ui.AddAction;
 import hu.blackbelt.judo.meta.ui.Application;
 import hu.blackbelt.judo.meta.ui.Axis;
 import hu.blackbelt.judo.meta.ui.Button;
@@ -16,6 +17,7 @@ import hu.blackbelt.judo.meta.ui.PageContainer;
 import hu.blackbelt.judo.meta.ui.PageDefinition;
 import hu.blackbelt.judo.meta.ui.PageType;
 import hu.blackbelt.judo.meta.ui.RemoveAction;
+import hu.blackbelt.judo.meta.ui.SetAction;
 import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Table;
 import hu.blackbelt.judo.meta.ui.Text;
@@ -543,7 +545,9 @@ public class UiUtils {
 				Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.CREATE);
 				if (target.isPresent()) {
 					Button createButton = createButton("create", "CREATE", 2, newCreateActionBuilder().build());
-					((CreateAction)createButton.getAction()).setTarget(target.get());
+					CreateAction action = ((CreateAction)createButton.getAction());
+					useCreateAction(action).withTarget(target.get()).build();
+					useCreateAction(action).withDataElement(relationType).build();
 					useFlex(buttonGroup).withChildren(createButton).build();
 				} else {
 					log.warn("No update page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
@@ -555,7 +559,10 @@ public class UiUtils {
 		
 		if (relationType.getIsRelationBehaviourTypeSetable()) {
 			if (!preview) {
-				useFlex(buttonGroup).withChildren(createButton("set", "SET", 2, newSetActionBuilder().build())).build();
+				Button setButton = createButton("set", "SET", 2, newSetActionBuilder().build());
+				SetAction action = ((SetAction)setButton.getAction());
+				useSetAction(action).withDataElement(relationType).build();
+				useFlex(buttonGroup).withChildren(setButton).build();
 			} else {
 				useFlex(buttonGroup).withChildren(createPreviewButton("set", "SET", 2)).build();
 			}
@@ -563,7 +570,10 @@ public class UiUtils {
 		
 		if (relationType.getIsRelationBehaviourTypeAddable()) {
 			if (!preview) {
-				useFlex(buttonGroup).withChildren(createButton("add", "ADD", 2, newAddActionBuilder().build())).build();
+				Button addButton = createButton("add", "ADD", 2, newAddActionBuilder().build());
+				AddAction action = ((AddAction)addButton.getAction());
+				useAddAction(action).withDataElement(relationType).build();
+				useFlex(buttonGroup).withChildren(addButton).build();
 			} else {
 				useFlex(buttonGroup).withChildren(createPreviewButton("add", "ADD", 2)).build();
 			}
@@ -635,7 +645,6 @@ public class UiUtils {
 		Container tableContainer = (Container)table.eContainer();
 		int tableIndex = tableContainer.getChildren().indexOf(table);
 		Flex wrapper = createFlex(table.getName(), table.getCol(), Axis.VERTICAL);
-		//useFlex(wrapper).withChildren((Table) tableContainer.getChildren().remove(tableIndex)).build();
 		useFlex(wrapper).withChildren(table).build();
 		tableContainer.getChildren().add(tableIndex, wrapper);
 		return wrapper;
@@ -660,7 +669,7 @@ public class UiUtils {
 				useText(label).withLeadingIcon(newIconBuilder().withName(table.getIcon()).build()).build();
 			}
 			
-			wrapper.getChildren().add(0, label);
+			wrapper.getChildren().add(tableIndex, label);
 		}
 	}
 	
