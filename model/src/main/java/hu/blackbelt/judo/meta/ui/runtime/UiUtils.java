@@ -321,7 +321,7 @@ public class UiUtils {
     * @param pageDefinition	the page definition for which instance actions are to be generated
     * @param application 
     */
-	public static void addInstanceActionsToPage(PageDefinition pageDefinition, Application application) {
+	public static void addInstanceActionsToPage(PageDefinition pageDefinition, Application application, boolean preview) {
 		RelationType relationType = pageDefinition.getRelationType();
 		ClassType classType = pageDefinition.getTargetClassType();
 		
@@ -329,8 +329,13 @@ public class UiUtils {
 			
 			pageDefinition.getContainers().stream().forEach(p -> {
 				Flex buttonGroup = createGroupForInstanceActionButtons(p);
-				useFlex(buttonGroup).withChildren(createButton("back", "BACK", 2, newBackActionBuilder().build())).build();
-				useFlex(buttonGroup).withChildren(createButton("save", "SAVE", 2, newSaveActionBuilder().build())).build();
+				if (!preview) {
+					useFlex(buttonGroup).withChildren(createButton("back", "BACK", 2, newBackActionBuilder().build())).build();
+					useFlex(buttonGroup).withChildren(createButton("save", "SAVE", 2, newSaveActionBuilder().build())).build();
+				} else {
+					useFlex(buttonGroup).withChildren(createPreviewButton("back", "BACK", 2)).build();
+					useFlex(buttonGroup).withChildren(createPreviewButton("save", "SAVE", 2)).build();
+				}
 			});
 
 		} else if (pageDefinition.getPageType().equals(PageType.VIEW)) {
@@ -344,19 +349,27 @@ public class UiUtils {
 				useFlex(buttonGroup).withChildren(createButton("back", "BACK", 2, newBackActionBuilder().build())).build();
 
 				if (classType.getIsClassBehaviourTypeDeletable()) {
-					useFlex(buttonGroup).withChildren(createButton("delete", "DELETE", 2, newDeleteActionBuilder().build())).build();
+					if (!preview) {
+						useFlex(buttonGroup).withChildren(createButton("delete", "DELETE", 2, newDeleteActionBuilder().build())).build();
+					} else {
+						useFlex(buttonGroup).withChildren(createPreviewButton("delete", "DELETE", 2)).build();
+					}
 				}
 				
 				if (classType.getIsClassBehaviourTypeUpdatable()) {
-					
-					Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.UPDATE);
-					if (target.isPresent()) {
-						Button editButton = createButton("edit", "EDIT", 2, newEditActionBuilder().build());
-						((EditAction)editButton.getAction()).setTarget(target.get());
-						useFlex(buttonGroup).withChildren(editButton).build();
+					if (!preview) {
+						Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.UPDATE);
+						if (target.isPresent()) {
+							Button editButton = createButton("edit", "EDIT", 2, newEditActionBuilder().build());
+							((EditAction)editButton.getAction()).setTarget(target.get());
+							useFlex(buttonGroup).withChildren(editButton).build();
+						} else {
+							log.warn("No update page defined for: " + pageDefinition.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+						}
 					} else {
-						log.warn("No update page defined for: " + pageDefinition.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+						useFlex(buttonGroup).withChildren(createPreviewButton("edit", "EDIT", 2)).build();
 					}
+
 				}
 			});
 
@@ -370,31 +383,50 @@ public class UiUtils {
 				Flex buttonGroup = createGroupForInstanceActionButtons(p);
 
 				if (!relationType.isIsAccess()) {
-					useFlex(buttonGroup).withChildren(createButton("back", "BACK", 2, newBackActionBuilder().build())).build();
+					if (!preview) {
+						useFlex(buttonGroup).withChildren(createButton("back", "BACK", 2, newBackActionBuilder().build())).build();
+					} else {
+						useFlex(buttonGroup).withChildren(createPreviewButton("back", "BACK", 2)).build();
+					}
 				}
 				
 				if (relationType.getIsRelationBehaviourTypeCreatable()) {
-					Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.CREATE);
-					
-					if (target.isPresent()) {
-						Button createButton = createButton("create", "CREATE", 2, newCreateActionBuilder().build());
-						((CreateAction)createButton.getAction()).setTarget(target.get());
-						useFlex(buttonGroup).withChildren(createButton).build();
+					if (!preview) {
+						Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.CREATE);
+						if (target.isPresent()) {
+							Button createButton = createButton("create", "CREATE", 2, newCreateActionBuilder().build());
+							((CreateAction)createButton.getAction()).setTarget(target.get());
+							useFlex(buttonGroup).withChildren(createButton).build();
+						} else {
+							log.warn("No create page defined for: " + pageDefinition.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+						}
 					} else {
-						log.warn("No create page defined for: " + pageDefinition.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+						useFlex(buttonGroup).withChildren(createPreviewButton("create", "CREATE", 2)).build();
 					}
 				}
 				
 				if (relationType.getIsRelationBehaviourTypeSetable()) {
-					useFlex(buttonGroup).withChildren(createButton("set", "SET", 2, newSetActionBuilder().build())).build();
+					if (!preview) {
+						useFlex(buttonGroup).withChildren(createButton("set", "SET", 2, newSetActionBuilder().build())).build();
+					} else {
+						useFlex(buttonGroup).withChildren(createPreviewButton("set", "SET", 2)).build();
+					}
 				}
 				
 				if (relationType.getIsRelationBehaviourTypeUnsetable()) {
-					useFlex(buttonGroup).withChildren(createButton("unset", "UNSET", 2, newUnsetActionBuilder().build())).build();
+					if (!preview) {
+						useFlex(buttonGroup).withChildren(createButton("unset", "UNSET", 2, newUnsetActionBuilder().build())).build();
+					} else {
+						useFlex(buttonGroup).withChildren(createPreviewButton("unset", "UNSET", 2)).build();
+					}
 				}
 				
 				if (relationType.getIsRelationBehaviourTypeAddable()) {
-					useFlex(buttonGroup).withChildren(createButton("add", "ADD", 2, newAddActionBuilder().build())).build();
+					if (!preview) {
+						useFlex(buttonGroup).withChildren(createButton("add", "ADD", 2, newAddActionBuilder().build())).build();
+					} else {
+						useFlex(buttonGroup).withChildren(createPreviewButton("add", "ADD", 2)).build();
+					}
 				}
 			});
 		}
@@ -434,7 +466,7 @@ public class UiUtils {
     * @param table	the page definition for which instance actions are to be generated
     * @param application 
     */
-	public static void addActionsToTable(Table table, Application application) {
+	public static void addActionsToTable(Table table, Application application, boolean preview) {
 		RelationType relationType = table.getRelationType();
 		ClassType classType = table.getTargetClassType();
 		
@@ -443,73 +475,98 @@ public class UiUtils {
 			Optional<PageDefinition> viewTarget = getTargetPage(application, relationType, PageType.VIEW);
 			
 			if (viewTarget.isPresent()) {
-				
-				ViewAction viewAction = newViewActionBuilder().withTarget(viewTarget.get()).build();
-				useTable(table).withRowActions(viewAction).build();
-				
+				if (!preview) {
+					ViewAction viewAction = newViewActionBuilder().withTarget(viewTarget.get()).build();
+					useTable(table).withRowActions(viewAction).build();
+				}
 			} else {
 				log.warn("No view page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
 			}
 			
 			if (classType.getIsClassBehaviourTypeDeletable()) {
-				DeleteAction deleteAction = newDeleteActionBuilder().build();
-				useTable(table).withRowActions(deleteAction).build();
+				if (!preview) {
+					DeleteAction deleteAction = newDeleteActionBuilder().build();
+					useTable(table).withRowActions(deleteAction).build();
+				}
 			}
 			
 			if (classType.getIsClassBehaviourTypeUpdatable()) {
-				Optional<PageDefinition> updateTarget = getTargetPage(application, relationType, PageType.UPDATE);
-				
-				if (updateTarget.isPresent()) {
-					EditAction editAction = newEditActionBuilder().withTarget(updateTarget.get()).build();
-					useTable(table).withRowActions(editAction).build();
-				} else {
-					log.warn("No update page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+				if (!preview) {
+					Optional<PageDefinition> updateTarget = getTargetPage(application, relationType, PageType.UPDATE);
+					if (updateTarget.isPresent()) {
+						EditAction editAction = newEditActionBuilder().withTarget(updateTarget.get()).build();
+						useTable(table).withRowActions(editAction).build();
+					} else {
+						log.warn("No update page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+					}
 				}
 			}
 			
 			if (relationType.getIsRelationBehaviourTypeRemovable()) {
-				RemoveAction removeAction = newRemoveActionBuilder().build();
-				useTable(table).withRowActions(removeAction).build();
-			}
-			
+				if (!preview) {
+					RemoveAction removeAction = newRemoveActionBuilder().build();
+					useTable(table).withRowActions(removeAction).build();
+				}
+			}			
 			if (relationType.getIsRelationBehaviourTypeUnsetable()) {
-				UnsetAction unsetAction = newUnsetActionBuilder().build();
-				useTable(table).withRowActions(unsetAction).build();
+				if (!preview) {
+					UnsetAction unsetAction = newUnsetActionBuilder().build();
+					useTable(table).withRowActions(unsetAction).build();
+				}
 			}
 			
 			if (relationType.getIsRelationBehaviourTypeCreatable() || relationType.getIsRelationBehaviourTypeAddable() || relationType.getIsRelationBehaviourTypeSetable()) {
-				createRelationActionButtonsForTable(table, application);
+				
+				createRelationActionButtonsForTable(table, application, preview);
 			}
 		}
 	}
 	
-	private static void createRelationActionButtonsForTable(Table table, Application application) {
+	private static void createRelationActionButtonsForTable(Table table, Application application, boolean preview) {
 		
 		RelationType relationType = table.getRelationType();
 		
 		Flex tableContainer = (Flex)table.eContainer();
 		int tableIndex = tableContainer.getChildren().indexOf(table);
 		Flex buttonGroup = createFlex("tableActions", table.getCol(), Axis.HORIZONTAL);
-		tableContainer.getChildren().add(tableIndex, buttonGroup);
+		if (tableContainer.getChildren().size() == 2 && tableContainer.getChildren().get(0) instanceof Text) {
+			tableContainer.getChildren().add(1, buttonGroup);
+		} else if (tableContainer.getChildren().size() == 1 && tableContainer.getChildren().get(0) instanceof Table) {
+			tableContainer.getChildren().add(0, buttonGroup);
+		} else {
+			tableContainer.getChildren().add(tableIndex, buttonGroup);
+		}
+		
 		
 		if (relationType.getIsRelationBehaviourTypeCreatable()) {
-			Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.CREATE);
-			
-			if (target.isPresent()) {
-				Button createButton = createButton("create", "CREATE", 2, newCreateActionBuilder().build());
-				((CreateAction)createButton.getAction()).setTarget(target.get());
-				useFlex(buttonGroup).withChildren(createButton).build();
+			if (!preview) {
+				Optional<PageDefinition> target = getTargetPage(application, relationType, PageType.CREATE);
+				if (target.isPresent()) {
+					Button createButton = createButton("create", "CREATE", 2, newCreateActionBuilder().build());
+					((CreateAction)createButton.getAction()).setTarget(target.get());
+					useFlex(buttonGroup).withChildren(createButton).build();
+				} else {
+					log.warn("No update page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+				}
 			} else {
-				log.warn("No update page defined for: " + table.getName() + " - " + ((ClassType)relationType.eContainer()).getName() + "." + relationType.getName());
+				useFlex(buttonGroup).withChildren(createPreviewButton("create", "CREATE", 2)).build();
 			}
 		}
 		
 		if (relationType.getIsRelationBehaviourTypeSetable()) {
-			useFlex(buttonGroup).withChildren(createButton("set", "SET", 2, newSetActionBuilder().build())).build();
+			if (!preview) {
+				useFlex(buttonGroup).withChildren(createButton("set", "SET", 2, newSetActionBuilder().build())).build();
+			} else {
+				useFlex(buttonGroup).withChildren(createPreviewButton("set", "SET", 2)).build();
+			}
 		}
 		
 		if (relationType.getIsRelationBehaviourTypeAddable()) {
-			useFlex(buttonGroup).withChildren(createButton("add", "ADD", 2, newAddActionBuilder().build())).build();
+			if (!preview) {
+				useFlex(buttonGroup).withChildren(createButton("add", "ADD", 2, newAddActionBuilder().build())).build();
+			} else {
+				useFlex(buttonGroup).withChildren(createPreviewButton("add", "ADD", 2)).build();
+			}
 		}
 	}
     
@@ -528,6 +585,15 @@ public class UiUtils {
 				.withLabel(label)
 				.withCol(col)
 				.withAction(action)
+				.build();
+	}
+	
+	private static Button createPreviewButton(String name, String label, int col) {
+		return newButtonBuilder()
+				.withName(name)
+				.withLabel(label)
+				.withCol(col)
+				.withAction(newBackActionBuilder().build())
 				.build();
 	}
 	
@@ -594,7 +660,7 @@ public class UiUtils {
 				useText(label).withLeadingIcon(newIconBuilder().withName(table.getIcon()).build()).build();
 			}
 			
-			wrapper.getChildren().add(tableIndex, label);
+			wrapper.getChildren().add(0, label);
 		}
 	}
 	
