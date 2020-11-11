@@ -167,15 +167,14 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="detail" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="columns" lowerBound="1"
         upperBound="-1" eType="#//VisualElement" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="relationActions" upperBound="-1"
-        eType="#//Action" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="rowActions" upperBound="-1"
         eType="#//Action" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="icon" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Text" eSuperTypes="#//VisualElement"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Text" eSuperTypes="#//VisualElement #//TextWithTrailingIcon #//TextWithLeadingIcon"/>
   <eClassifiers xsi:type="ecore:EClass" name="Divider" eSuperTypes="#//VisualElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="EnumerationRadio" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EReference" name="options" lowerBound="1"
@@ -214,8 +213,6 @@
     <eOperations name="getIsPageTypeOperationInput" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPageTypeOperationOutput" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPageTypeDashboard" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="instanceActions" upperBound="-1"
-        eType="#//Action" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="containers" lowerBound="1"
         upperBound="-1" eType="#//PageContainer" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="pageType" lowerBound="1"
@@ -290,7 +287,6 @@
   <eClassifiers xsi:type="ecore:EClass" name="Button" eSuperTypes="#//VisualElement #//OperationParameterOrRelationDataElement">
     <eOperations name="isSaveButton" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="isBackButton" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="action" lowerBound="1"
         eType="#//Action" containment="true"/>
   </eClassifiers>
@@ -313,6 +309,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isNested" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageAction" abstract="true" eSuperTypes="#//Action">
     <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
@@ -378,6 +375,14 @@
   <eClassifiers xsi:type="ecore:EClass" name="EnumerationCombo" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EReference" name="options" lowerBound="1"
         upperBound="-1" eType="#//Option" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TextWithTrailingIcon" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="trailingIcon" eType="#//Icon"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TextWithLeadingIcon" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="leadingIcon" eType="#//Icon"
+        containment="true"/>
   </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
