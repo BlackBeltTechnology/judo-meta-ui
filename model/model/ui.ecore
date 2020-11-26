@@ -412,6 +412,9 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="representation" eType="#//data/AttributeType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferObjectTypeName"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isOptional" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+          defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="RelationType" eSuperTypes="#//data/DataElement">
       <eOperations name="getIsRelationEmbedded" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -485,6 +488,9 @@
     <eClassifiers xsi:type="ecore:EClass" name="OperationParameterType" eSuperTypes="#//data/DataElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
           eType="#//data/ClassType"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isCollection" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationKind">
       <eLiterals name="ASSOCIATION"/>
