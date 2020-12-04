@@ -73,6 +73,7 @@
     </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/sourceId"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getSeparator" body="return &quot;::&quot;;"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getFQName" body="if (this.eContainer() != null)&#xA;&#x9;return ((NamedElement)this.eContainer()).getFQName() + this.getSeparator() + this.getName();&#xA;else&#xA;&#x9;return this.getName();"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getOwner" body="return (NamedElement) this.eContainer();"/>
