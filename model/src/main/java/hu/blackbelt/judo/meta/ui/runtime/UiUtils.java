@@ -9,12 +9,14 @@ import hu.blackbelt.judo.meta.ui.LayoutType;
 import hu.blackbelt.judo.meta.ui.MainAxisAlignment;
 import hu.blackbelt.judo.meta.ui.PageContainer;
 import hu.blackbelt.judo.meta.ui.PageDefinition;
+import hu.blackbelt.judo.meta.ui.Spacer;
 import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Table;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 
+import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -24,9 +26,13 @@ import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class UiUtils {
 
+	private static final Logger log = LoggerFactory.getLogger(UiUtils.class);
+	
     /**
      * Check whether a visual element is a Flex object with vertical direction
      *
@@ -149,6 +155,7 @@ public class UiUtils {
     					.withDirection(Axis.VERTICAL)
     					.withMainAxisAlignment(MainAxisAlignment.START)
     					.withCrossAxisAlignment(CrossAxisAlignment.CENTER)
+    					.withStretch(true)
     					.withCol(element.getCol())
     					.withRow(1)
     					.build();
@@ -156,6 +163,9 @@ public class UiUtils {
     			Flex group = newFlexBuilder()
     					.withName(inner.getName() + "Group" + (groupCounter++))
     					.withDirection(Axis.HORIZONTAL)
+    					.withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
+    					.withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
+    					.withStretch(true)
     					.withCol(element.getCol())
     					.withRow(1)
     					.build();
@@ -167,7 +177,12 @@ public class UiUtils {
         	    	shrinkColSize(child, width);
         	       	
         	   		if (width < columnCounter + child.getCol()) {
-        	   			group = newFlexBuilder().withName(inner.getName() + "Group" + (groupCounter++)).withDirection(Axis.HORIZONTAL).withCol(width).withRow(1).build();
+        	   			group = newFlexBuilder().withName(inner.getName() + "Group" + (groupCounter++))
+        	   					.withDirection(Axis.HORIZONTAL)
+        	   					.withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
+            					.withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
+            					.withStretch(true)
+        	   					.withCol(width).withRow(1).build();
         	   			inner.getChildren().add(group);
         	   			inner.setRow(inner.getRow() + group.getRow());
         	   			columnCounter = 0;
@@ -265,6 +280,7 @@ public class UiUtils {
 				if (cloneable.isPresent()) {
 					PageContainer newContainer =  clonePageContainerWithLayoutType(cloneable.get(), layout);
 					organizeElements(newContainer, layoutCol);
+					addSpacers(newContainer);
 				} else {
 					throw new IllegalStateException("PageDefinition " + p.getFQName() + " must have at least one original page container") ;
 				}
@@ -296,7 +312,116 @@ public class UiUtils {
 
 		return newPageContainer;
 	}
-    
+	
+	public static void addSpacers(Flex group) {
+		
+		if (isHorizontalFlex(group) && group.getCol() - getSumOfCols(group) > 0) {
+			if (group.getChildren().stream().allMatch(c -> !c.isStretch())) {
+					int sumOfCols = getSumOfCols(group);
+					int remain = group.getCol() - sumOfCols;
+					if (group.getIsMainAxisAlignmentStart()) {
+						Spacer spacer = newSpacerBuilder().withName("Spacer" + group.getName())
+								.withRow(group.getRow()).withCol(remain).build();
+						group.getChildren().add(spacer);
+						group.getChildren().stream().forEach(c -> { 
+							if (c instanceof Flex) {
+								addSpacers((Flex) c);
+							}
+						});
+					}
+					if (group.getIsMainAxisAlignmentEnd()) {
+						Spacer spacer = newSpacerBuilder().withName("Spacer" + group.getName())
+								.withRow(group.getRow()).withCol(remain).build();
+						group.getChildren().add(0, spacer);
+						group.getChildren().stream().forEach(c -> { 
+							if (c instanceof Flex) {
+								addSpacers((Flex) c);
+							}
+						});
+					}
+					if (group.getIsMainAxisAlignmentCenter()) {
+						group.getChildren().stream().forEach(c -> { 
+							if (c instanceof Flex) {
+								addSpacers((Flex) c);
+							}
+							int col = c.getCol();
+							c.setCol(col * 2);
+						});
+						Spacer spacer1 = newSpacerBuilder().withName("Spacer1" + group.getName())
+								.withRow(group.getRow()).withCol(remain).build();
+						Spacer spacer2 = newSpacerBuilder().withName("Spacer2" + group.getName())
+								.withRow(group.getRow()).withCol(remain).build();
+						group.getChildren().add(0, spacer1);
+						group.getChildren().add(spacer2);
+					}
+					if (group.getIsMainAxisAlignmentSpaceBetween()) {
+						int spacers = group.getChildren().size() - 1;
+						group.getChildren().stream().forEach(c -> { 
+							if (c instanceof Flex) {
+								addSpacers((Flex) c);
+							}
+							int col = c.getCol();
+							c.setCol(col * spacers);
+						});
+						int newLength = group.getChildren().size() + spacers;
+						
+						for (int i = 1; i < newLength; i+=2) {
+							Spacer spacer = newSpacerBuilder().withName("Spacer" + String.valueOf(i) + group.getName())
+									.withRow(group.getRow()).withCol(remain).build();
+							group.getChildren().add(i, spacer);
+						}
+					}
+					if (group.getIsMainAxisAlignmentSpaceAround()) {
+						int spacers = group.getChildren().size();
+						group.getChildren().stream().forEach(c -> { 
+							if (c instanceof Flex) {
+								addSpacers((Flex) c);
+							}
+							int col = c.getCol();
+							c.setCol(col * spacers * 2);
+						});
+						int newLength = group.getChildren().size() * 2 - 1;
+						
+						for (int i = 1; i < newLength; i+=2) {
+							Spacer spacer = newSpacerBuilder().withName("Spacer" + String.valueOf(i) + group.getName())
+									.withRow(group.getRow()).withCol(2 * remain).build();
+							group.getChildren().add(i, spacer);
+						}
+						
+						Spacer spacer1 = newSpacerBuilder().withName("SpacerFirst" + group.getName())
+								.withRow(group.getRow()).withCol(remain).build();
+						Spacer spacer2 = newSpacerBuilder().withName("SpacerLast" + group.getName())
+								.withRow(group.getRow()).withCol(remain).build();
+						group.getChildren().add(0, spacer1);
+						group.getChildren().add(spacer2);
+					}
+							
+			} else if (group.getChildren().stream().anyMatch(c -> !c.isStretch()) || group.getChildren().stream().anyMatch(c -> c.isStretch())) {
+					int sumOfCols = getSumOfCols(group);
+					int remain = group.getCol() - sumOfCols;
+					int sumOfStretchCols = group.getChildren().stream().filter(c -> c.isStretch()).map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+					
+					group.getChildren().stream().forEach(c -> { 
+						if (c instanceof Flex) {
+							addSpacers((Flex) c);
+						}
+						int col = c.getCol();
+						if (c.isStretch()) {
+							c.setCol(col * (sumOfStretchCols + remain));
+						} else {
+							c.setCol(col * sumOfStretchCols);
+						}
+					});
+			}
+		} else {
+			group.getChildren().stream().forEach(c -> { 
+				if (c instanceof Flex) {
+					addSpacers((Flex) c);
+				}
+			});
+		}
+	}
+	
     /**
      * Get all contents with a type from resource set of a given EObject.
      *

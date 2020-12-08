@@ -55,6 +55,8 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="mainAxisSize" lowerBound="1"
         eType="#//MainAxisSize"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="card" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+        defaultValueLiteral="false"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="Axis">
     <eLiterals name="HORIZONTAL"/>
@@ -380,7 +382,9 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="options" lowerBound="1"
         upperBound="-1" eType="#//Option" containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="IconImage" eSuperTypes="#//VisualElement #//Icon"/>
+  <eClassifiers xsi:type="ecore:EClass" name="IconImage" eSuperTypes="#//VisualElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Label" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
   </eClassifiers>
