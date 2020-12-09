@@ -97,8 +97,8 @@ public class UiUtilTest {
     		logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
     	});
     	
-    	int sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	int sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	double sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+    	double sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
     	
     	assertTrue(sumOfCols <= pageContainer.getCol());
     	assertTrue(sumOfRows <= pageContainer.getRow());
@@ -106,8 +106,8 @@ public class UiUtilTest {
     	assertEquals(7, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
-    	int maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageContainer.getRow());
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
+    	double maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).max().orElse(pageContainer.getRow());
     	assertTrue(sumOfCols <= pageContainer.getCol());
     	assertTrue(maxRow <= pageContainer.getRow());
     	
@@ -118,8 +118,8 @@ public class UiUtilTest {
     	assertEquals(2, innerFlex.get().getChildren().size());
     	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
     	
-    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
-    	int maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex.get().getRow());
+    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
+    	double maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).max().orElse(innerFlex.get().getRow());
     	
     	assertTrue(maxCol <= innerFlex.get().getCol());
     	assertTrue(sumOfRows <= innerFlex.get().getRow());
@@ -152,8 +152,8 @@ public class UiUtilTest {
     	assertEquals(7, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+    	sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
     	
     	assertTrue(sumOfCols <= pageContainer.getCol());
     	assertTrue(sumOfRows <= pageContainer.getRow());
@@ -161,8 +161,8 @@ public class UiUtilTest {
     	assertEquals(7, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageContainer.getRow());
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+    	maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).max().orElse(pageContainer.getRow());
     	assertTrue(sumOfCols <= pageContainer.getCol());
     	assertTrue(maxRow <= pageContainer.getRow());
     	
@@ -171,8 +171,8 @@ public class UiUtilTest {
     	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "Inner")).findAny();
     	assertTrue(innerFlex.isPresent());
     	
-    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
-    	maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex.get().getRow());
+    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
+    	maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).max().orElse(innerFlex.get().getRow());
     	
     	assertTrue(maxCol <= innerFlex.get().getCol());
     	assertTrue(sumOfRows <= innerFlex.get().getRow());
@@ -266,8 +266,8 @@ public class UiUtilTest {
     		logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
     	});
     	
-    	int sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	int sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	double sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+    	double sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
     	
     	assertTrue(sumOfCols <= pageContainer.getCol());
     	assertTrue(sumOfRows <= pageContainer.getRow());
@@ -275,8 +275,8 @@ public class UiUtilTest {
     	assertEquals(26, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	int maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageContainer.getRow());
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+    	double maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).max().orElse(pageContainer.getRow());
     	assertTrue(sumOfCols <= pageContainer.getCol());
     	assertTrue(maxRow <= pageContainer.getRow());
     	
@@ -287,8 +287,8 @@ public class UiUtilTest {
     	assertEquals(2, innerFlex.get().getChildren().size());
     	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
     	
-    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
-    	int maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex.get().getRow());
+    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
+    	double maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).max().orElse(innerFlex.get().getRow());
     	
     	assertTrue(maxCol <= innerFlex.get().getCol());
     	assertTrue(sumOfRows <= innerFlex.get().getRow());
@@ -307,20 +307,20 @@ public class UiUtilTest {
     	assertEquals(3, innerFlex2.get().getChildren().size());
     	assertEquals(innerFlex2.get().getDirection(), Axis.VERTICAL);
     	
-    	sumOfRows = innerFlex2.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
-    	maxCol = innerFlex2.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex2.get().getRow());
+    	sumOfRows = innerFlex2.get().getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
+    	maxCol = innerFlex2.get().getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).max().orElse(innerFlex2.get().getRow());
     	
     	assertTrue(maxCol <= innerFlex2.get().getCol());
     	assertTrue(sumOfRows <= innerFlex2.get().getRow());
     	
     	innerFlex2.get().getChildren().stream().forEach(group -> {
-    		int sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-        	int maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(group.getRow());
+    		double sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+        	double maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).max().orElse(group.getRow());
         	assertTrue(sumOfChildrenCol <= group.getCol());
         	assertTrue(maxChildRow <= group.getRow());
     	});
     	
-    	sumOfRows = pageFlexCh2.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	sumOfRows = pageFlexCh2.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
     	assertTrue(sumOfRows <= pageFlexCh2.getRow());
     	
     	Optional<Flex> innerFlex3 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh3.getName() + "Inner")).findAny();
@@ -328,15 +328,15 @@ public class UiUtilTest {
     	assertEquals(3, innerFlex3.get().getChildren().size());
     	assertEquals(innerFlex3.get().getDirection(), Axis.VERTICAL);
     	
-    	sumOfRows = innerFlex3.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
-    	maxCol = innerFlex3.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex2.get().getRow());
+    	sumOfRows = innerFlex3.get().getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
+    	maxCol = innerFlex3.get().getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).max().orElse(innerFlex2.get().getRow());
     	
     	assertTrue(maxCol <= innerFlex3.get().getCol());
     	assertTrue(sumOfRows <= innerFlex3.get().getRow());
     	
     	innerFlex3.get().getChildren().stream().forEach(group -> {
-    		int sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-        	int maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(group.getRow());
+    		double sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+        	double maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).max().orElse(group.getRow());
         	assertTrue(sumOfChildrenCol <= group.getCol());
         	assertTrue(maxChildRow <= group.getRow());
     	});
@@ -354,8 +354,8 @@ public class UiUtilTest {
     	assertEquals(26, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+    	sumOfRows = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
     	
     	assertTrue(sumOfCols <= pageContainer.getCol());
     	assertTrue(sumOfRows <= pageContainer.getRow());
@@ -363,8 +363,8 @@ public class UiUtilTest {
     	assertEquals(26, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
-    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-    	maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(pageContainer.getRow());
+    	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+    	maxRow = pageContainer.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).max().orElse(pageContainer.getRow());
     	assertTrue(sumOfCols <= pageContainer.getCol());
     	assertTrue(maxRow <= pageContainer.getRow());
     	
@@ -375,8 +375,8 @@ public class UiUtilTest {
     	assertEquals(2, innerFlex.get().getChildren().size());
     	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
     	
-    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
-    	maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex.get().getRow());
+    	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
+    	maxCol = innerFlex.get().getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).max().orElse(innerFlex.get().getRow());
     	
     	assertTrue(maxCol <= innerFlex.get().getCol());
     	assertTrue(sumOfRows <= innerFlex.get().getRow());
@@ -395,20 +395,20 @@ public class UiUtilTest {
     	assertEquals(3, innerFlex2.get().getChildren().size());
     	assertEquals(innerFlex2.get().getDirection(), Axis.VERTICAL);
     	
-    	sumOfRows = innerFlex2.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
-    	maxCol = innerFlex2.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex2.get().getRow());
+    	sumOfRows = innerFlex2.get().getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
+    	maxCol = innerFlex2.get().getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).max().orElse(innerFlex2.get().getRow());
     	
     	assertTrue(maxCol <= innerFlex2.get().getCol());
     	assertTrue(sumOfRows <= innerFlex2.get().getRow());
     	
     	innerFlex2.get().getChildren().stream().forEach(group -> {
-    		int sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-        	int maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(group.getRow());
+    		double sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+        	double maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).max().orElse(group.getRow());
         	assertTrue(sumOfChildrenCol <= group.getCol());
         	assertTrue(maxChildRow <= group.getRow());
     	});
     	
-    	sumOfRows = pageFlexCh2.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    	sumOfRows = pageFlexCh2.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
     	assertTrue(sumOfRows <= pageFlexCh2.getRow());
     	
     	innerFlex3 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh3.getName() + "Inner")).findAny();
@@ -416,15 +416,15 @@ public class UiUtilTest {
     	assertEquals(3, innerFlex3.get().getChildren().size());
     	assertEquals(innerFlex3.get().getDirection(), Axis.VERTICAL);
     	
-    	sumOfRows = innerFlex3.get().getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
-    	maxCol = innerFlex3.get().getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(innerFlex2.get().getRow());
+    	sumOfRows = innerFlex3.get().getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
+    	maxCol = innerFlex3.get().getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).max().orElse(innerFlex2.get().getRow());
     	
     	assertTrue(maxCol <= innerFlex3.get().getCol());
     	assertTrue(sumOfRows <= innerFlex3.get().getRow());
     	
     	innerFlex3.get().getChildren().stream().forEach(group -> {
-    		int sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
-        	int maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(group.getRow());
+    		double sumOfChildrenCol = ((Container) group).getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+        	double maxChildRow = ((Container) group).getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).max().orElse(group.getRow());
         	assertTrue(sumOfChildrenCol <= group.getCol());
         	assertTrue(maxChildRow <= group.getRow());
     	});
@@ -547,7 +547,7 @@ public class UiUtilTest {
     	Optional<TabController> tabc1 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
     	assertTrue(tabc1.isPresent());
     	
-    	int maxRow1 = tabc1.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToInt(Integer::valueOf).max().orElse(tabc1.get().getRow());
+    	double maxRow1 = tabc1.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToDouble(Double::valueOf).max().orElse(tabc1.get().getRow());
     	
     	tabc1.get().getTabs().stream().forEach(t -> {
     		assertTrue(t.getElement().getCol() == tabc1.get().getCol());
@@ -561,7 +561,7 @@ public class UiUtilTest {
     	Optional<TabController> tabc2 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController2.getName())).findAny();
     	assertTrue(tabc2.isPresent());
     	
-    	int maxRow2 = tabc2.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToInt(Integer::valueOf).max().orElse(tabc2.get().getRow());
+    	double maxRow2 = tabc2.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToDouble(Double::valueOf).max().orElse(tabc2.get().getRow());
     	
     	tabc2.get().getTabs().stream().forEach(t -> {
     		assertTrue(t.getElement().getCol() == tabc2.get().getCol());
@@ -591,7 +591,7 @@ public class UiUtilTest {
     	Optional<TabController> tabc21 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
     	assertTrue(tabc21.isPresent());
     	
-    	int maxRow21 = tabc21.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToInt(Integer::valueOf).max().orElse(tabc21.get().getRow());
+    	double maxRow21 = tabc21.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToDouble(Double::valueOf).max().orElse(tabc21.get().getRow());
     	
     	tabc21.get().getTabs().stream().forEach(t -> {
     		assertTrue(t.getElement().getCol() == tabc21.get().getCol());
@@ -605,7 +605,7 @@ public class UiUtilTest {
     	Optional<TabController>  tabc22 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController2.getName())).findAny();
     	assertTrue(tabc22.isPresent());
     	
-    	int maxRow22 = tabc22.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToInt(Integer::valueOf).max().orElse(tabc22.get().getRow());
+    	double maxRow22 = tabc22.get().getTabs().stream().map(t -> t.getElement().getRow()).mapToDouble(Double::valueOf).max().orElse(tabc22.get().getRow());
     	
     	tabc22.get().getTabs().stream().forEach(t -> {
     		assertTrue(t.getElement().getCol() == tabc22.get().getCol());
@@ -625,16 +625,16 @@ public class UiUtilTest {
         return sb.toString();
     }
       
-    private static String print(VisualElement element, int level, boolean isTab) {
+    private static String print(VisualElement element, double level, boolean isTab) {
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < level; ++i) sb.append("  ");
+        for (double i = 0; i < level; ++i) sb.append("  ");
         if (isTab) sb.append("TAB: ");
         sb.append(element.getName());
         
         if(UiUtils.isHorizontalFlex(element)) {
           sb.append("---HORIZONTAL---");
-          int sumCol = UiUtils.getSumOfCols((Container) element);
-          int maxRow = UiUtils.getMaxOfRows((Container) element);
+          double sumCol = UiUtils.getSumOfCols((Container) element);
+          double maxRow = UiUtils.getMaxOfRows((Container) element);
           sb.append(maxRow + " rows in " + element.getRow());
           if (maxRow <= element.getRow()) sb.append(" ***FITS*** //////// ");
           else sb.append(" ===WRONG=== //////// ");
@@ -644,8 +644,8 @@ public class UiUtilTest {
         }
         else if(UiUtils.isVerticalFlex(element)) {
           sb.append("|||VERTICAL||| ");
-          int sumRow = UiUtils.getSumOfRows((Container) element);
-          int maxCol = UiUtils.getMaxOfCols((Container) element);
+          double sumRow = UiUtils.getSumOfRows((Container) element);
+          double maxCol = UiUtils.getMaxOfCols((Container) element);
 
           sb.append(sumRow + " rows in " + element.getRow());
           if (sumRow <= element.getRow()) sb.append(" ***FITS*** //////// ");
