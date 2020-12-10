@@ -321,80 +321,67 @@ public class UiUtils {
 		
 		if (isHorizontalFlex(group) && group.getCol() - getSumOfCols(group) > 0.01) {
 			if (group.getChildren().stream().allMatch(c -> !c.isStretch())) {
-					double sumOfCols = getSumOfCols(group);
-					double remain = group.getCol() - sumOfCols;
+				double remain = group.getCol() - getSumOfCols(group);
+				
+				if (group.getIsMainAxisAlignmentStart() || group.getIsMainAxisAlignmentEnd() || group.getIsMainAxisAlignmentCenter()) {
+					Spacer spacer = newSpacerBuilder().withName("Spacer" + group.getName())
+							.withRow(group.getRow()).withCol(remain).build();
+					
 					if (group.getIsMainAxisAlignmentStart()) {
-						Spacer spacer = newSpacerBuilder().withName("Spacer" + group.getName())
-								.withRow(group.getRow()).withCol(remain).build();
 						group.getChildren().add(spacer);
-						group.getChildren().stream().forEach(c -> { 
-							if (c instanceof Flex) {
-								addSpacers((Flex) c);
-							}
-						});
-					}
-					if (group.getIsMainAxisAlignmentEnd()) {
-						Spacer spacer = newSpacerBuilder().withName("Spacer" + group.getName())
-								.withRow(group.getRow()).withCol(remain).build();
+					} else if (group.getIsMainAxisAlignmentEnd()) {
 						group.getChildren().add(0, spacer);
-						group.getChildren().stream().forEach(c -> { 
-							if (c instanceof Flex) {
-								addSpacers((Flex) c);
-							}
-						});
-					}
-					if (group.getIsMainAxisAlignmentCenter()) {
-						Spacer spacer1 = newSpacerBuilder().withName("Spacer1" + group.getName())
+					} else {
+						spacer.setCol(remain / 2);
+						group.getChildren().add(0, spacer);
+						Spacer otherSpacer = newSpacerBuilder().withName("Spacer2" + group.getName())
 								.withRow(group.getRow()).withCol(remain / 2).build();
-						Spacer spacer2 = newSpacerBuilder().withName("Spacer2" + group.getName())
-								.withRow(group.getRow()).withCol(remain / 2).build();
-						group.getChildren().add(0, spacer1);
-						group.getChildren().add(spacer2);
-						group.getChildren().stream().forEach(c -> { 
-							if (c instanceof Flex) {
-								addSpacers((Flex) c);
-							}
-						});
+						group.getChildren().add(otherSpacer);
 					}
-					if (group.getIsMainAxisAlignmentSpaceBetween()) {
-						int spacers = group.getChildren().size() - 1;
-						int newLength = group.getChildren().size() + spacers;
-						for (int i = 1; i < newLength; i+=2) {
-							Spacer spacer = newSpacerBuilder().withName("Spacer" + String.valueOf(i) + group.getName())
-									.withRow(group.getRow()).withCol(remain / spacers).build();
-							group.getChildren().add(i, spacer);
+					
+					group.getChildren().stream().forEach(c -> { 
+						if (c instanceof Flex) {
+							addSpacers((Flex) c);
 						}
-						group.getChildren().stream().forEach(c -> { 
-							if (c instanceof Flex) {
-								addSpacers((Flex) c);
-							}
-						});
+					});
+				} else if (group.getIsMainAxisAlignmentSpaceBetween() || group.getIsMainAxisAlignmentSpaceAround()) {
+					int spacers = group.getChildren().size();
+					
+					for (int i = 1; i < (spacers * 2 - 1); i+=2) {
+						Spacer spacer = newSpacerBuilder().withName("Spacer" + String.valueOf(i) + group.getName())
+								.withRow(group.getRow()).build();
+						if (group.getIsMainAxisAlignmentSpaceBetween()) {
+							spacer.setCol(remain / (spacers - 1));
+						} else {
+							spacer.setCol(remain / spacers);
+						}
+						group.getChildren().add(i, spacer);
 					}
+					
 					if (group.getIsMainAxisAlignmentSpaceAround()) {
-						int spacers = group.getChildren().size();
-						int newLength = group.getChildren().size() * 2 - 1;
-						for (int i = 1; i < newLength; i+=2) {
-							Spacer spacer = newSpacerBuilder().withName("Spacer" + String.valueOf(i) + group.getName())
-									.withRow(group.getRow()).withCol(remain / spacers).build();
-							group.getChildren().add(i, spacer);
-						}
-						
 						Spacer spacer1 = newSpacerBuilder().withName("SpacerFirst" + group.getName())
 								.withRow(group.getRow()).withCol(remain / spacers / 2).build();
 						Spacer spacer2 = newSpacerBuilder().withName("SpacerLast" + group.getName())
 								.withRow(group.getRow()).withCol(remain / spacers / 2).build();
 						group.getChildren().add(0, spacer1);
 						group.getChildren().add(spacer2);
-						group.getChildren().stream().forEach(c -> { 
-							if (c instanceof Flex) {
-								addSpacers((Flex) c);
-							}
-						});
 					}
+					group.getChildren().stream().forEach(c -> { 
+						if (c instanceof Flex) {
+							addSpacers((Flex) c);
+						}
+					});
+				} else {
+					group.getChildren().stream().forEach(c -> { 
+						if (c instanceof Flex) {
+							addSpacers((Flex) c);
+						}
+					});
+				}
 							
 			} else if (group.getChildren().stream().anyMatch(c -> !c.isStretch()) || group.getChildren().stream().anyMatch(c -> c.isStretch())) {
 					double sumOfCols = getSumOfCols(group);
-					double remain = group.getCol() - sumOfCols;
+					double remain = group.getCol() - getSumOfCols(group);
 					
 					group.getChildren().stream().forEach(c -> {
 						double col = c.getCol();
@@ -405,6 +392,75 @@ public class UiUtils {
 							addSpacers((Flex) c);
 						}
 					});
+			} else {
+				group.getChildren().stream().forEach(c -> { 
+					if (c instanceof Flex) {
+						addSpacers((Flex) c);
+					}
+				});
+			}
+		} else if (isVerticalFlex(group) && ((Flex)group).getChildren().stream().anyMatch(c -> c.getCol() < group.getCol())) {
+			if (((Flex)group).getIsCrossAxisAlignmentStart() || ((Flex)group).getIsCrossAxisAlignmentEnd() || ((Flex)group).getIsCrossAxisAlignmentCenter()) {
+				Flex inner = newFlexBuilder()
+    					.withName(group.getName())
+    					.withDirection(Axis.VERTICAL)
+    					.withMainAxisAlignment(group.getMainAxisAlignment())
+    					.withCrossAxisAlignment(group.getCrossAxisAlignment())
+    					.withStretch(true)
+    					.withCol(group.getCol())
+    					.withRow(group.getRow())
+    					.build();
+				ListIterator<VisualElement> childIterator = ((Flex)group).getChildren().listIterator();
+				while (childIterator.hasNext()) {
+					VisualElement child = childIterator.next();
+					if (child instanceof Flex) {
+						addSpacers((Flex) child);
+					}
+					if (child.getCol() < group.getCol()) {
+						Flex wrapper = newFlexBuilder().withName(child.getName())
+        	   					.withDirection(Axis.HORIZONTAL)
+            					.withStretch(true)
+        	   					.withCol(group.getCol()).withRow(child.getRow()).build();
+						childIterator.remove();
+						Spacer spacer = newSpacerBuilder().withName("Spacer" + child.getName())
+								.withRow(child.getRow()).withCol(group.getCol() - child.getCol()).build();
+						
+						if (((Flex)group).getIsCrossAxisAlignmentStart()) {
+							wrapper.getChildren().add(child);
+							wrapper.getChildren().add(spacer);
+						} else if (((Flex)group).getIsCrossAxisAlignmentEnd()) {
+							wrapper.getChildren().add(spacer);
+							wrapper.getChildren().add(child);
+						} else {
+							spacer.setCol((group.getCol() - child.getCol()) / 2);
+							wrapper.getChildren().add(spacer);
+							wrapper.getChildren().add(child);
+							Spacer otherSpacer = newSpacerBuilder().withName("SpacerEnd" + child.getName())
+									.withRow(child.getRow()).withCol((group.getCol() - child.getCol())/2).build();
+							wrapper.getChildren().add(otherSpacer);
+						}
+						inner.getChildren().add(wrapper);
+					} else {
+						childIterator.remove();
+						inner.getChildren().add(child);
+					}
+        		}
+				group.getChildren().add(inner);
+			} else if (((Flex)group).getIsCrossAxisAlignmentStretch()) {
+				group.getChildren().stream().forEach(c -> {
+					if (c.getCol() < group.getCol()) {
+						c.setCol(group.getCol());
+					}
+					if (c instanceof Flex) {
+						addSpacers((Flex) c);
+					}
+				});
+			} else {
+				group.getChildren().stream().forEach(c -> { 
+					if (c instanceof Flex) {
+						addSpacers((Flex) c);
+					}
+				});
 			}
 		} else {
 			group.getChildren().stream().forEach(c -> { 
