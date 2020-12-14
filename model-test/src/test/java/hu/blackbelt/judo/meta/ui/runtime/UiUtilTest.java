@@ -257,7 +257,7 @@ public class UiUtilTest {
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
-    	assertEquals(26, pageContainer.getRow());
+    	assertEquals(28, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
     	assertEquals(4, page.getContainers().size());
@@ -272,7 +272,7 @@ public class UiUtilTest {
     	assertTrue(sumOfCols <= pageContainer.getCol());
     	assertTrue(sumOfRows <= pageContainer.getRow());
     	
-    	assertEquals(26, pageContainer.getRow());
+    	assertEquals(28, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
     	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
@@ -351,7 +351,7 @@ public class UiUtilTest {
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
-    	assertEquals(26, pageContainer.getRow());
+    	assertEquals(28, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
     	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
@@ -360,7 +360,7 @@ public class UiUtilTest {
     	assertTrue(sumOfCols <= pageContainer.getCol());
     	assertTrue(sumOfRows <= pageContainer.getRow());
     	
-    	assertEquals(26, pageContainer.getRow());
+    	assertEquals(28, pageContainer.getRow());
     	assertEquals(8, pageContainer.getCol());
     	
     	sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();

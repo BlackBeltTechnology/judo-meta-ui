@@ -157,8 +157,8 @@ public class UiUtils {
     					.withMainAxisAlignment(MainAxisAlignment.START)
     					.withCrossAxisAlignment(CrossAxisAlignment.CENTER)
     					.withStretch(Stretch.BOTH)
-    					.withCol(element.getCol())
-    					.withRow(1)
+    					.withCol(width)
+    					.withRow(element.getRow())
     					.build();
     			int groupCounter = 1;
     			Flex group = newFlexBuilder()
@@ -167,8 +167,8 @@ public class UiUtils {
     					.withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
     					.withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
     					.withStretch(Stretch.BOTH)
-    					.withCol(element.getCol())
-    					.withRow(1)
+    					.withCol(width)
+    					.withRow(element.getRow())
     					.build();
     			inner.getChildren().add(group);
     			double columnCounter = 0;
@@ -183,7 +183,9 @@ public class UiUtils {
         	   					.withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
             					.withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
             					.withStretch(Stretch.BOTH)
-        	   					.withCol(width).withRow(1).build();
+            					.withCol(width)
+            					.withRow(element.getRow())
+            					.build();
         	   			inner.getChildren().add(group);
         	   			inner.setRow(inner.getRow() + group.getRow());
         	   			columnCounter = 0;
@@ -232,9 +234,9 @@ public class UiUtils {
     		}
         } else if (element instanceof TabController) {
         	((TabController) element).getTabs().stream().forEach(t -> {
-        		t.getElement().setCol(element.getCol());
+        		t.getElement().setCol(width);
         		
-        		organizeElements(t.getElement(), t.getElement().getCol());
+        		organizeElements(t.getElement(), width);
         		
         		if (element.getRow() < t.getElement().getRow()) {
         			element.setRow(t.getElement().getRow());
@@ -248,14 +250,6 @@ public class UiUtils {
         	});
 
         	element.setRow(rowSize + ((TabController) element).getControllerRow());
-        	
-        } else if (element instanceof Table) {
-        	
-        	double maxVisibleElements = ((Table)element).getRow();
-        	double maxColRow = ((Table)element).getColumns().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).max().orElse(element.getRow());
-        	double newRow = maxColRow * (maxVisibleElements + 1);
-        	((Table)element).setRow(newRow);
-        	
         }
     }
 
@@ -330,13 +324,15 @@ public class UiUtils {
 				}
 			});
 		} else if (isVerticalFlex(group) && group.getRow() - getSumOfRows(group) > 0.01) {
-			double sumOfRows = getSumOfRows(group);
+			double sumOfRowsOfGrow = group.getChildren().stream()
+					.filter(c -> c.isVerticalGrow())
+					.map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
 			double remain = group.getRow() - getSumOfRows(group);
 			
 			group.getChildren().stream().forEach(c -> {
-				double row = c.getRow();
 				if (c.isVerticalGrow()) {
-					c.setRow(remain * row / sumOfRows);
+					double newRow = c.getRow() * (1 + remain / sumOfRowsOfGrow);
+					c.setRow(newRow);
 				}
 				if (c instanceof Flex) {
 					setVerticalLayout((Flex) c);
@@ -408,13 +404,15 @@ public class UiUtils {
 				}
 							
 			} else if (group.getChildren().stream().anyMatch(c -> !c.isHorizontalGrow()) || group.getChildren().stream().anyMatch(c -> c.isHorizontalGrow())) {
-					double sumOfCols = getSumOfCols(group);
+					double sumOfColsOfGrow = group.getChildren().stream()
+							.filter(c -> c.isHorizontalGrow())
+							.map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
 					double remain = group.getCol() - getSumOfCols(group);
 					
 					group.getChildren().stream().forEach(c -> {
-						double col = c.getCol();
 						if (c.isHorizontalGrow()) {
-							c.setCol(remain * col / sumOfCols);
+							double newCol = c.getCol() * (1 + remain / sumOfColsOfGrow);
+							c.setCol(newCol);
 						}
 						if (c instanceof Flex) {
 							setHorizontalLayout((Flex) c);
