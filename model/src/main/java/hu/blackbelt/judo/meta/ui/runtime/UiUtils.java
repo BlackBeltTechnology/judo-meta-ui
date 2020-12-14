@@ -2,6 +2,7 @@ package hu.blackbelt.judo.meta.ui.runtime;
 
 import hu.blackbelt.judo.meta.ui.Application;
 import hu.blackbelt.judo.meta.ui.Axis;
+import hu.blackbelt.judo.meta.ui.Stretch;
 import hu.blackbelt.judo.meta.ui.Container;
 import hu.blackbelt.judo.meta.ui.CrossAxisAlignment;
 import hu.blackbelt.judo.meta.ui.Flex;
@@ -9,12 +10,14 @@ import hu.blackbelt.judo.meta.ui.LayoutType;
 import hu.blackbelt.judo.meta.ui.MainAxisAlignment;
 import hu.blackbelt.judo.meta.ui.PageContainer;
 import hu.blackbelt.judo.meta.ui.PageDefinition;
+import hu.blackbelt.judo.meta.ui.Spacer;
 import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Table;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 
+import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -24,9 +27,13 @@ import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class UiUtils {
 
+	private static final Logger log = LoggerFactory.getLogger(UiUtils.class);
+	
     /**
      * Check whether a visual element is a Flex object with vertical direction
      *
@@ -53,8 +60,8 @@ public class UiUtils {
      * @param element a Container object
      * @return the sum of the row values of element's children
      */
-    public static int getSumOfRows(Container element) {
-    	int sum = element.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).sum();
+    public static double getSumOfRows(Container element) {
+    	double sum = element.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
     	return sum > 0 ? sum : element.getRow();
     }
     
@@ -64,8 +71,8 @@ public class UiUtils {
      * @param element a Container object
      * @return the maximum of the row values of element's children
      */
-    public static int getMaxOfRows(Container element) {
-    	return element.getChildren().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(element.getRow());
+    public static double getMaxOfRows(Container element) {
+    	return element.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).max().orElse(element.getRow());
     }
 
     /**
@@ -74,8 +81,8 @@ public class UiUtils {
      * @param element a Container object
      * @return the sum of the col values of element's children
      */
-    public static int getSumOfCols(Container element) {
-    	int sum = element.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).sum();
+    public static double getSumOfCols(Container element) {
+    	double sum = element.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
     	return sum > 0 ? sum : element.getCol();
     }
     
@@ -85,8 +92,8 @@ public class UiUtils {
      * @param element a Container object
      * @return the maximum of the col values of element's children
      */
-    public static int getMaxOfCols(Container element) {
-    	return element.getChildren().stream().map(c -> c.getCol()).mapToInt(Integer::valueOf).max().orElse(element.getCol());
+    public static double getMaxOfCols(Container element) {
+    	return element.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).max().orElse(element.getCol());
     }
     
     /**
@@ -95,7 +102,7 @@ public class UiUtils {
      * @param element a VisualElement object
      * @param width the desired col value of the element (if the actual col value is greater, the desired value will be set)
      */
-    private static void shrinkColSize(VisualElement element, int width) {
+    private static void shrinkColSize(VisualElement element, double width) {
     	if (element.getCol() > width) {
     		element.setCol(width);
     	}
@@ -107,7 +114,7 @@ public class UiUtils {
      * @param element a VisualElement object
      * @param height the desired row value of the element (if the actual row value is less, the desired value will be set)
      */
-    private static void extendRowSize(VisualElement element, int height) {
+    private static void extendRowSize(VisualElement element, double height) {
     	if (element.getRow() < height) {
     		element.setRow(height);
     	}
@@ -121,8 +128,8 @@ public class UiUtils {
      */
     private static boolean mustOrganizeHorizontally(VisualElement element) {
     	if (isHorizontalFlex(element)) {
-    		int sum = getSumOfCols((Container) element);
-    		int width = element.getCol();
+    		double sum = getSumOfCols((Container) element);
+    		double width = element.getCol();
     		return sum > width;
     	} else {
     		return false;
@@ -137,7 +144,7 @@ public class UiUtils {
      * @param element a VisualElement object
      * @param width the requested column
      */
-    public static void organizeElements(VisualElement element, int width) {
+    public static void organizeElements(VisualElement element, double width) {
     	if ((element instanceof Container)) {
     		
     		element.setCol(width);
@@ -149,25 +156,36 @@ public class UiUtils {
     					.withDirection(Axis.VERTICAL)
     					.withMainAxisAlignment(MainAxisAlignment.START)
     					.withCrossAxisAlignment(CrossAxisAlignment.CENTER)
-    					.withCol(element.getCol())
-    					.withRow(1)
+    					.withStretch(Stretch.BOTH)
+    					.withCol(width)
+    					.withRow(element.getRow())
     					.build();
     			int groupCounter = 1;
     			Flex group = newFlexBuilder()
     					.withName(inner.getName() + "Group" + (groupCounter++))
     					.withDirection(Axis.HORIZONTAL)
-    					.withCol(element.getCol())
-    					.withRow(1)
+    					.withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
+    					.withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
+    					.withStretch(Stretch.BOTH)
+    					.withCol(width)
+    					.withRow(element.getRow())
     					.build();
     			inner.getChildren().add(group);
-    			int columnCounter = 0;
+    			double columnCounter = 0;
         		
         		while (childIterator.hasNext()) {
         	    	VisualElement child = childIterator.next();
         	    	shrinkColSize(child, width);
         	       	
         	   		if (width < columnCounter + child.getCol()) {
-        	   			group = newFlexBuilder().withName(inner.getName() + "Group" + (groupCounter++)).withDirection(Axis.HORIZONTAL).withCol(width).withRow(1).build();
+        	   			group = newFlexBuilder().withName(inner.getName() + "Group" + (groupCounter++))
+        	   					.withDirection(Axis.HORIZONTAL)
+        	   					.withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
+            					.withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
+            					.withStretch(Stretch.BOTH)
+            					.withCol(width)
+            					.withRow(element.getRow())
+            					.build();
         	   			inner.getChildren().add(group);
         	   			inner.setRow(inner.getRow() + group.getRow());
         	   			columnCounter = 0;
@@ -188,54 +206,50 @@ public class UiUtils {
         	    ((Container) element).getChildren().add(inner);
         	    extendRowSize(element, inner.getRow());
         	    
-    		} else {
+    		} else if (isVerticalFlex(element)) {
     			
-    			boolean horizontal = isHorizontalFlex(element);
-    			int height = 0;
+    			double rowcounter = 0;
     			
     			while(childIterator.hasNext()) {
-    				
     				VisualElement child = childIterator.next();
     		    	shrinkColSize(child, width);
-    		    	
     		    	organizeElements(child, child.getCol());
-    		    	
-    		    	if (horizontal) {
-    		    		if (height < child.getRow()) {
-    		    			height = child.getRow();
-    		    		}
-    		    	} else {
-    		    		height += child.getRow();
-    		    	}
+    		    	rowcounter += child.getRow();
+    			}
+    			extendRowSize(element, rowcounter);
+    			
+    		} else if (isHorizontalFlex(element)){
+    			
+    			double height = 0;
+    			
+    			while(childIterator.hasNext()) {
+    				VisualElement child = childIterator.next();
+    		    	shrinkColSize(child, width);
+    		    	organizeElements(child, child.getCol());
+    		    	if (height < child.getRow()) {
+		    			height = child.getRow();
+		    		}
     			}
     			extendRowSize(element, height);
     		}
         } else if (element instanceof TabController) {
         	((TabController) element).getTabs().stream().forEach(t -> {
-        		t.getElement().setCol(element.getCol());
+        		t.getElement().setCol(width);
         		
-        		organizeElements(t.getElement(), t.getElement().getCol());
+        		organizeElements(t.getElement(), width);
         		
         		if (element.getRow() < t.getElement().getRow()) {
         			element.setRow(t.getElement().getRow());
         		}
         	});
 
-        	int rowSize = element.getRow();
+        	double rowSize = element.getRow();
         	
         	((TabController) element).getTabs().stream().forEach(t -> {
         		t.getElement().setRow(rowSize);
         	});
 
         	element.setRow(rowSize + ((TabController) element).getControllerRow());
-        	
-        } else if (element instanceof Table) {
-        	
-        	int maxVisibleElements = ((Table)element).getRow();
-        	int maxColRow = ((Table)element).getColumns().stream().map(c -> c.getRow()).mapToInt(Integer::valueOf).max().orElse(element.getRow());
-        	int newRow = maxColRow * (maxVisibleElements + 1);
-        	((Table)element).setRow(newRow);
-        	
         }
     }
 
@@ -265,6 +279,8 @@ public class UiUtils {
 				if (cloneable.isPresent()) {
 					PageContainer newContainer =  clonePageContainerWithLayoutType(cloneable.get(), layout);
 					organizeElements(newContainer, layoutCol);
+					setHorizontalLayout(newContainer);
+					setVerticalLayout(newContainer);
 				} else {
 					throw new IllegalStateException("PageDefinition " + p.getFQName() + " must have at least one original page container") ;
 				}
@@ -296,7 +312,196 @@ public class UiUtils {
 
 		return newPageContainer;
 	}
-    
+	
+	public static void setVerticalLayout(Flex group) {
+		if (isHorizontalFlex(group)) {
+			group.getChildren().stream().forEach(c -> {
+				if (c.isVerticalGrow()) {
+					c.setRow(group.getRow());
+				}
+				if (c instanceof Flex) {
+					setVerticalLayout((Flex) c);
+				}
+			});
+		} else if (isVerticalFlex(group) && group.getRow() - getSumOfRows(group) > 0.01) {
+			double sumOfRowsOfGrow = group.getChildren().stream()
+					.filter(c -> c.isVerticalGrow())
+					.map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
+			double remain = group.getRow() - getSumOfRows(group);
+			
+			group.getChildren().stream().forEach(c -> {
+				if (c.isVerticalGrow()) {
+					double newRow = c.getRow() * (1 + remain / sumOfRowsOfGrow);
+					c.setRow(newRow);
+				}
+				if (c instanceof Flex) {
+					setVerticalLayout((Flex) c);
+				}
+			});
+		}
+	}
+	
+	public static void setHorizontalLayout(Flex group) {
+		
+		if (isHorizontalFlex(group) && group.getCol() - getSumOfCols(group) > 0.01) {
+			if (group.getChildren().stream().allMatch(c -> !c.isHorizontalGrow())) {
+				double remain = group.getCol() - getSumOfCols(group);
+				
+				if (group.getIsMainAxisAlignmentStart() || group.getIsMainAxisAlignmentEnd() || group.getIsMainAxisAlignmentCenter()) {
+					Spacer spacer = newSpacerBuilder().withName("Spacer" + group.getName())
+							.withRow(group.getRow()).withCol(remain).build();
+					
+					if (group.getIsMainAxisAlignmentStart()) {
+						group.getChildren().add(spacer);
+					} else if (group.getIsMainAxisAlignmentEnd()) {
+						group.getChildren().add(0, spacer);
+					} else {
+						spacer.setCol(remain / 2);
+						group.getChildren().add(0, spacer);
+						Spacer otherSpacer = newSpacerBuilder().withName("Spacer2" + group.getName())
+								.withRow(group.getRow()).withCol(remain / 2).build();
+						group.getChildren().add(otherSpacer);
+					}
+					
+					group.getChildren().stream().forEach(c -> {
+						if (c instanceof Flex) {
+							setHorizontalLayout((Flex) c);
+						}
+					});
+				} else if (group.getIsMainAxisAlignmentSpaceBetween() || group.getIsMainAxisAlignmentSpaceAround()) {
+					int spacers = group.getChildren().size();
+					
+					for (int i = 1; i < (spacers * 2 - 1); i+=2) {
+						Spacer spacer = newSpacerBuilder().withName("Spacer" + String.valueOf(i) + group.getName())
+								.withRow(group.getRow()).build();
+						if (group.getIsMainAxisAlignmentSpaceBetween()) {
+							spacer.setCol(remain / (spacers - 1));
+						} else {
+							spacer.setCol(remain / spacers);
+						}
+						group.getChildren().add(i, spacer);
+					}
+					
+					if (group.getIsMainAxisAlignmentSpaceAround()) {
+						Spacer spacer1 = newSpacerBuilder().withName("SpacerFirst" + group.getName())
+								.withRow(group.getRow()).withCol(remain / spacers / 2).build();
+						Spacer spacer2 = newSpacerBuilder().withName("SpacerLast" + group.getName())
+								.withRow(group.getRow()).withCol(remain / spacers / 2).build();
+						group.getChildren().add(0, spacer1);
+						group.getChildren().add(spacer2);
+					}
+					group.getChildren().stream().forEach(c -> {
+						if (c instanceof Flex) {
+							setHorizontalLayout((Flex) c);
+						}
+					});
+				} else {
+					group.getChildren().stream().forEach(c -> {
+						if (c instanceof Flex) {
+							setHorizontalLayout((Flex) c);
+						}
+					});
+				}
+							
+			} else if (group.getChildren().stream().anyMatch(c -> !c.isHorizontalGrow()) || group.getChildren().stream().anyMatch(c -> c.isHorizontalGrow())) {
+					double sumOfColsOfGrow = group.getChildren().stream()
+							.filter(c -> c.isHorizontalGrow())
+							.map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
+					double remain = group.getCol() - getSumOfCols(group);
+					
+					group.getChildren().stream().forEach(c -> {
+						if (c.isHorizontalGrow()) {
+							double newCol = c.getCol() * (1 + remain / sumOfColsOfGrow);
+							c.setCol(newCol);
+						}
+						if (c instanceof Flex) {
+							setHorizontalLayout((Flex) c);
+						}
+					});
+			} else {
+				group.getChildren().stream().forEach(c -> {
+					if (c instanceof Flex) {
+						setHorizontalLayout((Flex) c);
+					}
+				});
+			}
+		} else if (isVerticalFlex(group) && ((Flex)group).getChildren().stream().anyMatch(c -> c.getCol() < group.getCol())) {
+			if (((Flex)group).getIsCrossAxisAlignmentStart() || ((Flex)group).getIsCrossAxisAlignmentEnd() || ((Flex)group).getIsCrossAxisAlignmentCenter()) {
+				Flex inner = newFlexBuilder()
+    					.withName(group.getName())
+    					.withDirection(Axis.VERTICAL)
+    					.withMainAxisAlignment(group.getMainAxisAlignment())
+    					.withCrossAxisAlignment(group.getCrossAxisAlignment())
+    					.withStretch(Stretch.BOTH)
+    					.withCol(group.getCol())
+    					.withRow(group.getRow())
+    					.build();
+				ListIterator<VisualElement> childIterator = ((Flex)group).getChildren().listIterator();
+				while (childIterator.hasNext()) {
+					VisualElement child = childIterator.next();
+					
+					if (child.getCol() < group.getCol() && !child.isHorizontalGrow()) {
+						Flex wrapper = newFlexBuilder().withName(child.getName())
+        	   					.withDirection(Axis.HORIZONTAL)
+        	   					.withStretch(Stretch.BOTH)
+        	   					.withCol(group.getCol()).withRow(child.getRow()).build();
+						childIterator.remove();
+						Spacer spacer = newSpacerBuilder().withName("Spacer" + child.getName())
+								.withRow(child.getRow()).withCol(group.getCol() - child.getCol()).build();
+						
+						if (((Flex)group).getIsCrossAxisAlignmentStart()) {
+							wrapper.getChildren().add(child);
+							wrapper.getChildren().add(spacer);
+						} else if (((Flex)group).getIsCrossAxisAlignmentEnd()) {
+							wrapper.getChildren().add(spacer);
+							wrapper.getChildren().add(child);
+						} else {
+							spacer.setCol((group.getCol() - child.getCol()) / 2);
+							wrapper.getChildren().add(spacer);
+							wrapper.getChildren().add(child);
+							Spacer otherSpacer = newSpacerBuilder().withName("SpacerEnd" + child.getName())
+									.withRow(child.getRow()).withCol((group.getCol() - child.getCol())/2).build();
+							wrapper.getChildren().add(otherSpacer);
+						}
+						inner.getChildren().add(wrapper);
+					} else if (child.isHorizontalGrow()) {
+						childIterator.remove();
+						child.setCol(group.getCol());
+						inner.getChildren().add(child);
+					} else {
+						childIterator.remove();
+						inner.getChildren().add(child);
+					}
+					if (child instanceof Flex) {
+						setHorizontalLayout((Flex) child);
+					}
+        		}
+				group.getChildren().add(inner);
+			} else if (((Flex)group).getIsCrossAxisAlignmentStretch()) {
+				group.getChildren().stream().forEach(c -> {
+					if (c.getCol() < group.getCol()) {
+						c.setCol(group.getCol());
+					}
+					if (c instanceof Flex) {
+						setHorizontalLayout((Flex) c);
+					}
+				});
+			} else {
+				group.getChildren().stream().forEach(c -> {
+					if (c instanceof Flex) {
+						setHorizontalLayout((Flex) c);
+					}
+				});
+			}
+		} else {
+			group.getChildren().stream().forEach(c -> {
+				if (c instanceof Flex) {
+					setHorizontalLayout((Flex) c);
+				}
+			});
+		}
+	}
+	
     /**
      * Get all contents with a type from resource set of a given EObject.
      *

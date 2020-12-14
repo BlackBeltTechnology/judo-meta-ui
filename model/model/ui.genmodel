@@ -71,6 +71,12 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_OUTPUT"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/DASHBOARD"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Stretch">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/NONE"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/HORIZONTAL"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/VERTICAL"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/BOTH"/>
+    </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/sourceId"/>
@@ -133,6 +139,8 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/stretch"/>
       <genOperations ecoreOperation="ui.ecore#//VisualElement/getPageDefinition" body="org.eclipse.emf.ecore.EObject parent = this.eContainer();&#xA;while (parent != null &amp;&amp; !hu.blackbelt.judo.meta.ui.PageDefinition.class.equals(parent.eClass().getInstanceClass())) {&#xA;    parent = parent.eContainer();&#xA;}&#xA;return parent != null ? ((hu.blackbelt.judo.meta.ui.PageDefinition) parent) : null;&#xA;&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//VisualElement/getPageContainer" body="org.eclipse.emf.ecore.EObject parent = this.eContainer();&#xA;while (parent != null &amp;&amp; !hu.blackbelt.judo.meta.ui.PageContainer.class.equals(parent.eClass().getInstanceClass())) {&#xA;    parent = parent.eContainer();&#xA;}&#xA;return parent != null ? ((hu.blackbelt.judo.meta.ui.PageContainer) parent) : null;&#xA;&#xA;"/>
+      <genOperations ecoreOperation="ui.ecore#//VisualElement/isHorizontalGrow" body="return this.getStretch().equals(hu.blackbelt.judo.meta.ui.Stretch.HORIZONTAL) || this.getStretch().equals(hu.blackbelt.judo.meta.ui.Stretch.BOTH);"/>
+      <genOperations ecoreOperation="ui.ecore#//VisualElement/isVerticalGrow" body="return this.getStretch().equals(hu.blackbelt.judo.meta.ui.Stretch.VERTICAL) || this.getStretch().equals(hu.blackbelt.judo.meta.ui.Stretch.BOTH);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Icon"/>
     <genClasses ecoreClass="ui.ecore#//TabController">
