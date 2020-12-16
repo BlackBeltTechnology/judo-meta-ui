@@ -338,7 +338,13 @@ public class UiUtils {
 					setVerticalLayout((Flex) c);
 				}
 			});
-		}
+		} else if (group instanceof TabController) {
+        	((TabController) group).getTabs().stream().forEach(t -> {
+        		if (t.getElement() instanceof Flex) {
+        			setVerticalLayout((Flex) t.getElement());
+				}
+        	});
+        }
 	}
 	
 	public static void setHorizontalLayout(Flex group) {
@@ -493,7 +499,13 @@ public class UiUtils {
 					}
 				});
 			}
-		} else {
+		} else if (group instanceof TabController) {
+        	((TabController) group).getTabs().stream().forEach(t -> {
+        		if (t.getElement() instanceof Flex) {
+					setHorizontalLayout((Flex) t.getElement());
+				}
+        	});
+        } else {
 			group.getChildren().stream().forEach(c -> {
 				if (c instanceof Flex) {
 					setHorizontalLayout((Flex) c);
