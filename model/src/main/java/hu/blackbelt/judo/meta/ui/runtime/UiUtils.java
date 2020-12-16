@@ -313,205 +313,180 @@ public class UiUtils {
 		return newPageContainer;
 	}
 	
-	public static void setVerticalLayout(Flex group) {
+	public static void setVerticalLayout(VisualElement group) {
 		if (isHorizontalFlex(group)) {
-			group.getChildren().stream().forEach(c -> {
+			((Flex) group).getChildren().stream().forEach(c -> {
 				if (c.isVerticalGrow()) {
 					c.setRow(group.getRow());
 				}
-				if (c instanceof Flex) {
-					setVerticalLayout((Flex) c);
-				}
+				setVerticalLayout(c);
 			});
-		} else if (isVerticalFlex(group) && group.getRow() - getSumOfRows(group) > 0.01) {
-			double sumOfRowsOfGrow = group.getChildren().stream()
+		} else if (isVerticalFlex(group) && group.getRow() - getSumOfRows(((Flex) group)) > 0.01) {
+			double sumOfRowsOfGrow = ((Flex) group).getChildren().stream()
 					.filter(c -> c.isVerticalGrow())
 					.map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
-			double remain = group.getRow() - getSumOfRows(group);
+			double remain = group.getRow() - getSumOfRows(((Flex) group));
 			
-			group.getChildren().stream().forEach(c -> {
+			((Flex) group).getChildren().stream().forEach(c -> {
 				if (c.isVerticalGrow()) {
 					double newRow = c.getRow() * (1 + remain / sumOfRowsOfGrow);
 					c.setRow(newRow);
 				}
-				if (c instanceof Flex) {
-					setVerticalLayout((Flex) c);
-				}
+				setVerticalLayout(c);
 			});
 		} else if (group instanceof TabController) {
         	((TabController) group).getTabs().stream().forEach(t -> {
-        		if (t.getElement() instanceof Flex) {
-        			setVerticalLayout((Flex) t.getElement());
-				}
+        		setVerticalLayout(t.getElement());
         	});
         }
 	}
 	
-	public static void setHorizontalLayout(Flex group) {
+	public static void setHorizontalLayout(VisualElement group) {
 		
-		if (isHorizontalFlex(group) && group.getCol() - getSumOfCols(group) > 0.01) {
-			if (group.getChildren().stream().allMatch(c -> !c.isHorizontalGrow())) {
-				double remain = group.getCol() - getSumOfCols(group);
+		if (isHorizontalFlex(group) && group.getCol() - getSumOfCols(((Flex) group)) > 0.01) {
+			
+			Flex flexGroup = (Flex) group;
+			
+			if (flexGroup.getChildren().stream().allMatch(c -> !c.isHorizontalGrow())) {
+				double remain = flexGroup.getCol() - getSumOfCols(flexGroup);
 				
-				if (group.getIsMainAxisAlignmentStart() || group.getIsMainAxisAlignmentEnd() || group.getIsMainAxisAlignmentCenter()) {
-					Spacer spacer = newSpacerBuilder().withName("Spacer" + group.getName())
-							.withRow(group.getRow()).withCol(remain).build();
+				if (flexGroup.getIsMainAxisAlignmentStart() || flexGroup.getIsMainAxisAlignmentEnd() || flexGroup.getIsMainAxisAlignmentCenter()) {
+					Spacer spacer = newSpacerBuilder().withName("Spacer" + flexGroup.getName())
+							.withRow(flexGroup.getRow()).withCol(remain).build();
 					
-					if (group.getIsMainAxisAlignmentStart()) {
-						group.getChildren().add(spacer);
-					} else if (group.getIsMainAxisAlignmentEnd()) {
-						group.getChildren().add(0, spacer);
+					if (flexGroup.getIsMainAxisAlignmentStart()) {
+						flexGroup.getChildren().add(spacer);
+					} else if (flexGroup.getIsMainAxisAlignmentEnd()) {
+						flexGroup.getChildren().add(0, spacer);
 					} else {
 						spacer.setCol(remain / 2);
-						group.getChildren().add(0, spacer);
-						Spacer otherSpacer = newSpacerBuilder().withName("Spacer2" + group.getName())
-								.withRow(group.getRow()).withCol(remain / 2).build();
-						group.getChildren().add(otherSpacer);
+						flexGroup.getChildren().add(0, spacer);
+						Spacer otherSpacer = newSpacerBuilder().withName("Spacer2" + flexGroup.getName())
+								.withRow(flexGroup.getRow()).withCol(remain / 2).build();
+						flexGroup.getChildren().add(otherSpacer);
 					}
 					
-					group.getChildren().stream().forEach(c -> {
-						if (c instanceof Flex) {
-							setHorizontalLayout((Flex) c);
-						}
+					flexGroup.getChildren().stream().forEach(c -> {
+						setHorizontalLayout(c);
 					});
-				} else if (group.getIsMainAxisAlignmentSpaceBetween() || group.getIsMainAxisAlignmentSpaceAround()) {
-					int spacers = group.getChildren().size();
+				} else if (flexGroup.getIsMainAxisAlignmentSpaceBetween() || flexGroup.getIsMainAxisAlignmentSpaceAround()) {
+					int spacers = flexGroup.getChildren().size();
 					
 					for (int i = 1; i < (spacers * 2 - 1); i+=2) {
-						Spacer spacer = newSpacerBuilder().withName("Spacer" + String.valueOf(i) + group.getName())
-								.withRow(group.getRow()).build();
-						if (group.getIsMainAxisAlignmentSpaceBetween()) {
+						Spacer spacer = newSpacerBuilder().withName("Spacer" + String.valueOf(i) + flexGroup.getName())
+								.withRow(flexGroup.getRow()).build();
+						if (flexGroup.getIsMainAxisAlignmentSpaceBetween()) {
 							spacer.setCol(remain / (spacers - 1));
 						} else {
 							spacer.setCol(remain / spacers);
 						}
-						group.getChildren().add(i, spacer);
+						flexGroup.getChildren().add(i, spacer);
 					}
 					
-					if (group.getIsMainAxisAlignmentSpaceAround()) {
-						Spacer spacer1 = newSpacerBuilder().withName("SpacerFirst" + group.getName())
-								.withRow(group.getRow()).withCol(remain / spacers / 2).build();
-						Spacer spacer2 = newSpacerBuilder().withName("SpacerLast" + group.getName())
-								.withRow(group.getRow()).withCol(remain / spacers / 2).build();
-						group.getChildren().add(0, spacer1);
-						group.getChildren().add(spacer2);
+					if (flexGroup.getIsMainAxisAlignmentSpaceAround()) {
+						Spacer spacer1 = newSpacerBuilder().withName("SpacerFirst" + flexGroup.getName())
+								.withRow(flexGroup.getRow()).withCol(remain / spacers / 2).build();
+						Spacer spacer2 = newSpacerBuilder().withName("SpacerLast" + flexGroup.getName())
+								.withRow(flexGroup.getRow()).withCol(remain / spacers / 2).build();
+						flexGroup.getChildren().add(0, spacer1);
+						flexGroup.getChildren().add(spacer2);
 					}
-					group.getChildren().stream().forEach(c -> {
-						if (c instanceof Flex) {
-							setHorizontalLayout((Flex) c);
-						}
+					flexGroup.getChildren().stream().forEach(c -> {
+						setHorizontalLayout(c);
 					});
 				} else {
-					group.getChildren().stream().forEach(c -> {
-						if (c instanceof Flex) {
-							setHorizontalLayout((Flex) c);
-						}
+					flexGroup.getChildren().stream().forEach(c -> {
+						setHorizontalLayout(c);
 					});
 				}
 							
-			} else if (group.getChildren().stream().anyMatch(c -> !c.isHorizontalGrow()) || group.getChildren().stream().anyMatch(c -> c.isHorizontalGrow())) {
-					double sumOfColsOfGrow = group.getChildren().stream()
+			} else if (flexGroup.getChildren().stream().anyMatch(c -> !c.isHorizontalGrow()) || flexGroup.getChildren().stream().anyMatch(c -> c.isHorizontalGrow())) {
+					double sumOfColsOfGrow = flexGroup.getChildren().stream()
 							.filter(c -> c.isHorizontalGrow())
 							.map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
-					double remain = group.getCol() - getSumOfCols(group);
+					double remain = flexGroup.getCol() - getSumOfCols(flexGroup);
 					
-					group.getChildren().stream().forEach(c -> {
+					flexGroup.getChildren().stream().forEach(c -> {
 						if (c.isHorizontalGrow()) {
 							double newCol = c.getCol() * (1 + remain / sumOfColsOfGrow);
 							c.setCol(newCol);
 						}
-						if (c instanceof Flex) {
-							setHorizontalLayout((Flex) c);
-						}
+						setHorizontalLayout(c);
 					});
 			} else {
-				group.getChildren().stream().forEach(c -> {
-					if (c instanceof Flex) {
-						setHorizontalLayout((Flex) c);
-					}
+				flexGroup.getChildren().stream().forEach(c -> {
+					setHorizontalLayout(c);
 				});
 			}
 		} else if (isVerticalFlex(group) && ((Flex)group).getChildren().stream().anyMatch(c -> c.getCol() < group.getCol())) {
-			if (((Flex)group).getIsCrossAxisAlignmentStart() || ((Flex)group).getIsCrossAxisAlignmentEnd() || ((Flex)group).getIsCrossAxisAlignmentCenter()) {
+			Flex flexGroup = (Flex) group;
+			if (flexGroup.getIsCrossAxisAlignmentStart() || flexGroup.getIsCrossAxisAlignmentEnd() || flexGroup.getIsCrossAxisAlignmentCenter()) {
 				Flex inner = newFlexBuilder()
-    					.withName(group.getName())
+    					.withName(flexGroup.getName())
     					.withDirection(Axis.VERTICAL)
-    					.withMainAxisAlignment(group.getMainAxisAlignment())
-    					.withCrossAxisAlignment(group.getCrossAxisAlignment())
+    					.withMainAxisAlignment(flexGroup.getMainAxisAlignment())
+    					.withCrossAxisAlignment(flexGroup.getCrossAxisAlignment())
     					.withStretch(Stretch.BOTH)
-    					.withCol(group.getCol())
-    					.withRow(group.getRow())
+    					.withCol(flexGroup.getCol())
+    					.withRow(flexGroup.getRow())
     					.build();
-				ListIterator<VisualElement> childIterator = ((Flex)group).getChildren().listIterator();
+				ListIterator<VisualElement> childIterator = flexGroup.getChildren().listIterator();
 				while (childIterator.hasNext()) {
 					VisualElement child = childIterator.next();
 					
-					if (child.getCol() < group.getCol() && !child.isHorizontalGrow()) {
+					if (child.getCol() < flexGroup.getCol() && !child.isHorizontalGrow()) {
 						Flex wrapper = newFlexBuilder().withName(child.getName())
         	   					.withDirection(Axis.HORIZONTAL)
         	   					.withStretch(Stretch.BOTH)
-        	   					.withCol(group.getCol()).withRow(child.getRow()).build();
+        	   					.withCol(flexGroup.getCol()).withRow(child.getRow()).build();
 						childIterator.remove();
 						Spacer spacer = newSpacerBuilder().withName("Spacer" + child.getName())
-								.withRow(child.getRow()).withCol(group.getCol() - child.getCol()).build();
+								.withRow(child.getRow()).withCol(flexGroup.getCol() - child.getCol()).build();
 						
-						if (((Flex)group).getIsCrossAxisAlignmentStart()) {
+						if (flexGroup.getIsCrossAxisAlignmentStart()) {
 							wrapper.getChildren().add(child);
 							wrapper.getChildren().add(spacer);
-						} else if (((Flex)group).getIsCrossAxisAlignmentEnd()) {
+						} else if (flexGroup.getIsCrossAxisAlignmentEnd()) {
 							wrapper.getChildren().add(spacer);
 							wrapper.getChildren().add(child);
 						} else {
-							spacer.setCol((group.getCol() - child.getCol()) / 2);
+							spacer.setCol((flexGroup.getCol() - child.getCol()) / 2);
 							wrapper.getChildren().add(spacer);
 							wrapper.getChildren().add(child);
 							Spacer otherSpacer = newSpacerBuilder().withName("SpacerEnd" + child.getName())
-									.withRow(child.getRow()).withCol((group.getCol() - child.getCol())/2).build();
+									.withRow(child.getRow()).withCol((flexGroup.getCol() - child.getCol())/2).build();
 							wrapper.getChildren().add(otherSpacer);
 						}
 						inner.getChildren().add(wrapper);
 					} else if (child.isHorizontalGrow()) {
 						childIterator.remove();
-						child.setCol(group.getCol());
+						child.setCol(flexGroup.getCol());
 						inner.getChildren().add(child);
 					} else {
 						childIterator.remove();
 						inner.getChildren().add(child);
 					}
-					if (child instanceof Flex) {
-						setHorizontalLayout((Flex) child);
-					}
+					setHorizontalLayout(child);
+					
         		}
-				group.getChildren().add(inner);
-			} else if (((Flex)group).getIsCrossAxisAlignmentStretch()) {
-				group.getChildren().stream().forEach(c -> {
-					if (c.getCol() < group.getCol()) {
-						c.setCol(group.getCol());
+				flexGroup.getChildren().add(inner);
+			} else if (flexGroup.getIsCrossAxisAlignmentStretch()) {
+				flexGroup.getChildren().stream().forEach(c -> {
+					if (c.getCol() < flexGroup.getCol()) {
+						c.setCol(flexGroup.getCol());
 					}
-					if (c instanceof Flex) {
-						setHorizontalLayout((Flex) c);
-					}
+					setHorizontalLayout(c);
 				});
 			} else {
-				group.getChildren().stream().forEach(c -> {
-					if (c instanceof Flex) {
-						setHorizontalLayout((Flex) c);
-					}
+				flexGroup.getChildren().stream().forEach(c -> {
+					setHorizontalLayout(c);
 				});
 			}
 		} else if (group instanceof TabController) {
         	((TabController) group).getTabs().stream().forEach(t -> {
-        		if (t.getElement() instanceof Flex) {
-					setHorizontalLayout((Flex) t.getElement());
-				}
+				setHorizontalLayout(t.getElement());
         	});
-        } else {
-			group.getChildren().stream().forEach(c -> {
-				if (c instanceof Flex) {
-					setHorizontalLayout((Flex) c);
-				}
-			});
-		}
+        }
 	}
 	
     /**
