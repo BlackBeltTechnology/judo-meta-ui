@@ -3,6 +3,6 @@ context UI!ui::NamedElement {
 	constraint NamedElementIsUniqueInItsContainer {
 		guard: self.eContainer.isDefined()
 		check: not self.eContainer.eContents.excluding(self).select(c | c.isKindOf(UI!ui::NamedElement)).exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
-		message: "Named element " + self.name + " is not unique in its container " + self.eContainer.name
+		message: "Named element " + self.getFQName() + " is not unique in its container " + self.eContainer.getFQName()
 	}
 }
