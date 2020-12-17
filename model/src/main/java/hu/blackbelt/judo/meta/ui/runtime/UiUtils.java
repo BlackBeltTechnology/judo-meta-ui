@@ -332,7 +332,7 @@ public class UiUtils {
 					double newCol = c.getCol() * (1 + remain / sumOfColsOfGrow);
 					c.setCol(newCol);
 				}
-				if (c.isVerticalGrow()) {
+				if (c.isVerticalGrow() || flexGroup.getIsCrossAxisAlignmentStretch()) {
 					c.setRow(flexGroup.getRow());
 				}
 				setLayout(c);
