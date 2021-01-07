@@ -399,6 +399,7 @@
             ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/representation"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/transferObjectTypeName"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isOptional"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isForCreateOrUpdateType"/>
         <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeRefreshable"
             body="return this.getBehaviours().contains(ClassBehaviourType.REFRESH);"/>
         <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeUpdatable"

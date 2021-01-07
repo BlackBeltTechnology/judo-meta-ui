@@ -426,6 +426,9 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isOptional" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isForCreateOrUpdateType"
+          lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+          defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="RelationType" eSuperTypes="#//data/DataElement">
       <eOperations name="getIsRelationEmbedded" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
