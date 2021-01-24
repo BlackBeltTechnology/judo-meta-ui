@@ -12,12 +12,10 @@ import hu.blackbelt.judo.meta.ui.PageContainer;
 import hu.blackbelt.judo.meta.ui.PageDefinition;
 import hu.blackbelt.judo.meta.ui.Spacer;
 import hu.blackbelt.judo.meta.ui.TabController;
-import hu.blackbelt.judo.meta.ui.Table;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 
-import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Optional;
 import java.util.stream.Stream;
