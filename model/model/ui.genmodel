@@ -77,6 +77,11 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/VERTICAL"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/BOTH"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//ConfirmationType">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ConfirmationType/NONE"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ConfirmationType/CONDITIONAL"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ConfirmationType/MANDATORY"/>
+    </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/sourceId"/>
@@ -322,6 +327,8 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/inputParameterPage"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/outputParameterPage"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/operation"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//CallOperationAction/confirmationType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//CallOperationAction/confirmationMessage"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//DeleteAction"/>
     <genClasses ecoreClass="ui.ecore#//SetAction"/>
