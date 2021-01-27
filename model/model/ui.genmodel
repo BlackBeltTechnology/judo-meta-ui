@@ -284,6 +284,9 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/label"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/isNested"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/dataElement"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/confirmationCondition"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/confirmationType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/confirmationMessage"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsBackAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.BackAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsAddAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.AddAction);"/>
@@ -327,8 +330,6 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/inputParameterPage"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/outputParameterPage"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/operation"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//CallOperationAction/confirmationType"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//CallOperationAction/confirmationMessage"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//DeleteAction"/>
     <genClasses ecoreClass="ui.ecore#//SetAction"/>
