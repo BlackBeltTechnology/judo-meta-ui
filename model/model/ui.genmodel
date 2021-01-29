@@ -301,6 +301,12 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.NavigationToPageAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsEditAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.EditAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsPageAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.PageAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsConfirmationTypeConditional"
+          body="return this.getConfirmationType() == hu.blackbelt.judo.meta.ui.ConfirmationType.CONDITIONAL;"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsConfirmationTypeNone"
+          body="return this.getConfirmationType() == hu.blackbelt.judo.meta.ui.ConfirmationType.NONE;"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsConfirmationTypeMandatory"
+          body="return this.getConfirmationType() == hu.blackbelt.judo.meta.ui.ConfirmationType.MANDATORY;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//PageAction">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageAction/target"/>
