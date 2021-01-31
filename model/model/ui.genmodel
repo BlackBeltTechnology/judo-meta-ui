@@ -439,6 +439,8 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isAccess"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/behaviours"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isReadOnly"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isOrderable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isFilterable"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationEmbedded"
             body="return this.getRelationKind() != hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION;"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeListable"
