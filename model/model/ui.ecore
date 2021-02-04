@@ -326,6 +326,9 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="confirmationType" lowerBound="1"
         eType="#//ConfirmationType" defaultValueLiteral="NONE"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="confirmationMessage" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isTransient" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+        defaultValueLiteral="false"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageAction" abstract="true" eSuperTypes="#//Action">
     <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
@@ -470,6 +473,11 @@
       <eOperations name="getIsMemberTypeMapped" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getIsMemberTypeTransient" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getIsMemberTypeAccess" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsRelationBehaviourTypeRefreshable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsRelationBehaviourTypeUpdatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsRelationBehaviourTypeUpdateValidatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsRelationBehaviourTypeDeletable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsRelationBehaviourTypeTemplateable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
           eType="#//data/ClassType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isCollection" lowerBound="1"
@@ -576,6 +584,11 @@
       <eLiterals name="REMOVE" value="5"/>
       <eLiterals name="RANGE" value="6"/>
       <eLiterals name="VALIDATE_CREATE" value="7"/>
+      <eLiterals name="TEMPLATE" value="4"/>
+      <eLiterals name="UPDATE" value="1"/>
+      <eLiterals name="VALIDATE_UPDATE" value="2"/>
+      <eLiterals name="DELETE" value="3"/>
+      <eLiterals name="REFRESH"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="ClassBehaviourType">
       <eLiterals name="REFRESH"/>

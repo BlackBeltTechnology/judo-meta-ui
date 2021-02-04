@@ -288,6 +288,7 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/confirmationCondition"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/confirmationType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/confirmationMessage"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/isTransient"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsBackAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.BackAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsAddAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.AddAction);"/>
@@ -394,6 +395,11 @@
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/REMOVE"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/RANGE"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/VALIDATE_CREATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/TEMPLATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/UPDATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/VALIDATE_UPDATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/DELETE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/REFRESH"/>
       </genEnums>
       <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/ClassBehaviourType">
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/ClassBehaviourType/REFRESH"/>
@@ -478,6 +484,16 @@
             body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.TRANSIENT;"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeAccess"
             body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.ACCESS;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeRefreshable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.REFRESH);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeUpdatable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.UPDATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeUpdateValidatable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.VALIDATE_UPDATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeDeletable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.DELETE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeTemplateable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.TEMPLATE);"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
