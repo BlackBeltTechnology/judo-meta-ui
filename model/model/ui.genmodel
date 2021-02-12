@@ -515,6 +515,7 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/OperationParameterType/target"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/OperationParameterType/isCollection"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/OperationParameterType/isOptional"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/TimestampType"/>
       <genClasses image="false" ecoreClass="ui.ecore#//data/DataType">
