@@ -522,6 +522,7 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/OperationType/input"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/OperationType/output"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/OperationType/operationType"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/OperationType/isStateful"/>
         <genOperations ecoreOperation="ui.ecore#//data/OperationType/getIsStatic"
             body="return this.getOperationType() == hu.blackbelt.judo.meta.ui.data.OperationTypeEnum.STATIC;"/>
         <genOperations ecoreOperation="ui.ecore#//data/OperationType/getIsMapped"

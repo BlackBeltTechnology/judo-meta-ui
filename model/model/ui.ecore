@@ -532,6 +532,9 @@
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationType" lowerBound="1"
           eType="#//data/OperationTypeEnum" defaultValueLiteral="MAPPED"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isStateful" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationParameterType" eSuperTypes="#//data/DataElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
