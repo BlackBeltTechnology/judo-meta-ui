@@ -370,6 +370,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/parts"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Link/icon"/>
     </genClasses>
+    <genClasses ecoreClass="ui.ecore#//RefreshAction"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
