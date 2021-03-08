@@ -315,6 +315,7 @@
     <eOperations name="getIsConfirmationTypeConditional" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsConfirmationTypeNone" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsConfirmationTypeMandatory" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsRefreshAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isNested" lowerBound="1"
@@ -326,6 +327,9 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="confirmationType" lowerBound="1"
         eType="#//ConfirmationType" defaultValueLiteral="NONE"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="confirmationMessage" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isTransient" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+        defaultValueLiteral="false"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageAction" abstract="true" eSuperTypes="#//Action">
     <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
@@ -416,6 +420,7 @@
     <eLiterals name="CONDITIONAL" value="1"/>
     <eLiterals name="MANDATORY" value="2"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RefreshAction" eSuperTypes="#//Action"/>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
@@ -451,7 +456,7 @@
           lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="false"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="RelationType" eSuperTypes="#//data/DataElement">
+    <eClassifiers xsi:type="ecore:EClass" name="RelationType" eSuperTypes="#//data/ReferenceType">
       <eOperations name="getIsRelationEmbedded" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getIsRelationBehaviourTypeListable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getIsRelationBehaviourTypeCreatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -470,11 +475,11 @@
       <eOperations name="getIsMemberTypeMapped" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getIsMemberTypeTransient" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getIsMemberTypeAccess" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
-          eType="#//data/ClassType"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isCollection" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
-          defaultValueLiteral="true"/>
+      <eOperations name="getIsRelationBehaviourTypeRefreshable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsRelationBehaviourTypeUpdatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsRelationBehaviourTypeUpdateValidatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsRelationBehaviourTypeDeletable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsRelationBehaviourTypeTemplateable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="relationKind" lowerBound="1"
           eType="#//data/RelationKind" defaultValueLiteral="ASSOCIATION"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
@@ -524,17 +529,11 @@
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationType" lowerBound="1"
           eType="#//data/OperationTypeEnum" defaultValueLiteral="MAPPED"/>
-    </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="OperationParameterType" eSuperTypes="#//data/DataElement">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
-          eType="#//data/ClassType"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isCollection" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
-          defaultValueLiteral="true"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isOptional" lowerBound="1"
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isStateful" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="true"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="OperationParameterType" eSuperTypes="#//data/ReferenceType"/>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationKind">
       <eLiterals name="ASSOCIATION"/>
       <eLiterals name="COMPOSITION" value="1"/>
@@ -579,6 +578,11 @@
       <eLiterals name="REMOVE" value="5"/>
       <eLiterals name="RANGE" value="6"/>
       <eLiterals name="VALIDATE_CREATE" value="7"/>
+      <eLiterals name="TEMPLATE" value="4"/>
+      <eLiterals name="UPDATE" value="1"/>
+      <eLiterals name="VALIDATE_UPDATE" value="2"/>
+      <eLiterals name="DELETE" value="3"/>
+      <eLiterals name="REFRESH"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="ClassBehaviourType">
       <eLiterals name="REFRESH"/>
@@ -590,6 +594,16 @@
     <eClassifiers xsi:type="ecore:EEnum" name="OperationTypeEnum">
       <eLiterals name="MAPPED" literal="MAPPED"/>
       <eLiterals name="STATIC" value="1" literal="STATIC"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ReferenceType" abstract="true" eSuperTypes="#//data/DataElement">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isCollection" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+          defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
+          eType="#//data/ClassType"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isOptional" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
