@@ -164,7 +164,7 @@ public class UiUtils {
     					.withDirection(Axis.HORIZONTAL)
     					.withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
     					.withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
-    					.withStretch(Stretch.BOTH)
+    					.withStretch(((Flex)element).getStretch())
     					.withCol(width)
     					.withRow(element.getRow())
     					.build();
@@ -180,7 +180,7 @@ public class UiUtils {
         	   					.withDirection(Axis.HORIZONTAL)
         	   					.withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
             					.withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
-            					.withStretch(Stretch.BOTH)
+            					.withStretch(((Flex)element).getStretch())
             					.withCol(width)
             					.withRow(element.getRow())
             					.build();
