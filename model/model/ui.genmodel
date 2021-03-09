@@ -499,6 +499,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/isReadOnly"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/AttributeType/dataType"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/isFilterable"/>
         <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getIsMemberTypeMapped"
             body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.MAPPED;"/>
         <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getIsMemberTypeStored"
@@ -530,6 +531,8 @@
       <genClasses ecoreClass="ui.ecore#//data/OperationParameterType"/>
       <genClasses ecoreClass="ui.ecore#//data/TimestampType"/>
       <genClasses image="false" ecoreClass="ui.ecore#//data/DataType">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//data/DataType/operator"/>
         <genOperations ecoreOperation="ui.ecore#//data/DataType/getClassDisplayLabel"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/NumericType">

@@ -511,6 +511,8 @@
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="dataType" lowerBound="1"
           eType="#//data/DataType"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isFilterable" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="EnumerationType" eSuperTypes="#//data/DataType">
       <eStructuralFeatures xsi:type="ecore:EReference" name="members" lowerBound="1"
@@ -550,6 +552,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="TimestampType" eSuperTypes="#//data/DataType"/>
     <eClassifiers xsi:type="ecore:EClass" name="DataType" abstract="true" eSuperTypes="#//NamedElement">
       <eOperations name="getClassDisplayLabel" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="operator" eType="#//data/EnumerationType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="NumericType" eSuperTypes="#//data/DataType">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="precision" lowerBound="1"
