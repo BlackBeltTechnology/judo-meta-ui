@@ -392,7 +392,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationToPageAction" eSuperTypes="#//PageAction"/>
-  <eClassifiers xsi:type="ecore:EClass" name="EnumerationCombo" eSuperTypes="#//Input">
+  <eClassifiers xsi:type="ecore:EClass" name="EnumerationCombo" eSuperTypes="#//Input #//InputWithTrailingIcon #//InputWithLeadingIcon">
     <eStructuralFeatures xsi:type="ecore:EReference" name="options" lowerBound="1"
         upperBound="-1" eType="#//Option" containment="true"/>
   </eClassifiers>
