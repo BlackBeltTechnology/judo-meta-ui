@@ -310,6 +310,7 @@
       <genOperations ecoreOperation="ui.ecore#//Action/getIsConfirmationTypeMandatory"
           body="return this.getConfirmationType() == hu.blackbelt.judo.meta.ui.ConfirmationType.MANDATORY;"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsRefreshAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.RefreshAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsFilterAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.FilterAction);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//PageAction">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageAction/target"/>
