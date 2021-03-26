@@ -178,6 +178,8 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="rowActions" upperBound="-1"
         eType="#//Action" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="icon" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="filters" upperBound="-1"
+        eType="#//Filter" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
@@ -233,6 +235,7 @@
     <eOperations name="getPageContainers" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getClassTypes" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getDefaultLayoutType" eType="#//LayoutType"/>
+    <eOperations name="getLinks" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="navigationController" eType="#//NavigationController"
         containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="dashboard" lowerBound="1"
@@ -316,6 +319,7 @@
     <eOperations name="getIsConfirmationTypeNone" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsConfirmationTypeMandatory" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsRefreshAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsFilterAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isNested" lowerBound="1"
@@ -345,6 +349,7 @@
   <eClassifiers xsi:type="ecore:EClass" name="LayoutType" eSuperTypes="#//NamedElement">
     <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getPageContainers" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
+    <eOperations name="getLinks" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="cols" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
         defaultValueLiteral="12"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="minimumResolution" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
@@ -392,7 +397,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationToPageAction" eSuperTypes="#//PageAction"/>
-  <eClassifiers xsi:type="ecore:EClass" name="EnumerationCombo" eSuperTypes="#//Input">
+  <eClassifiers xsi:type="ecore:EClass" name="EnumerationCombo" eSuperTypes="#//Input #//InputWithTrailingIcon #//InputWithLeadingIcon">
     <eStructuralFeatures xsi:type="ecore:EReference" name="options" lowerBound="1"
         upperBound="-1" eType="#//Option" containment="true"/>
   </eClassifiers>
@@ -409,11 +414,14 @@
     <eLiterals name="BOTH" value="3"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Link" eSuperTypes="#//VisualElement #//OperationParameterOrRelationDataElement">
+    <eOperations name="getColumns" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
         eType="#//Action" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="parts" lowerBound="1" upperBound="-1"
         eType="#//VisualElement" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="icon" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="filters" upperBound="-1"
+        eType="#//Filter" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="ConfirmationType">
     <eLiterals name="NONE"/>
@@ -421,6 +429,10 @@
     <eLiterals name="MANDATORY" value="2"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="RefreshAction" eSuperTypes="#//Action"/>
+  <eClassifiers xsi:type="ecore:EClass" name="FilterAction" eSuperTypes="#//Action"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Filter" eSuperTypes="#//VisualElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
+  </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
@@ -511,6 +523,8 @@
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="dataType" lowerBound="1"
           eType="#//data/DataType"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isFilterable" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="EnumerationType" eSuperTypes="#//data/DataType">
       <eStructuralFeatures xsi:type="ecore:EReference" name="members" lowerBound="1"
@@ -550,6 +564,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="TimestampType" eSuperTypes="#//data/DataType"/>
     <eClassifiers xsi:type="ecore:EClass" name="DataType" abstract="true" eSuperTypes="#//NamedElement">
       <eOperations name="getClassDisplayLabel" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="operator" eType="#//data/EnumerationType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="NumericType" eSuperTypes="#//data/DataType">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="precision" lowerBound="1"
