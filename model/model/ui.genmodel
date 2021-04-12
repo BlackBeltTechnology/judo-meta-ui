@@ -186,7 +186,9 @@
     <genClasses ecoreClass="ui.ecore#//Input">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Input/attributeType"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//Text"/>
+    <genClasses ecoreClass="ui.ecore#//Text">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Text/text"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//Divider"/>
     <genClasses ecoreClass="ui.ecore#//EnumerationRadio">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//EnumerationRadio/options"/>
