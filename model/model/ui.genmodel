@@ -382,9 +382,10 @@
     <genClasses ecoreClass="ui.ecore#//LabeledElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/label"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/iconName"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/labelVisible"/>
-      <genOperations ecoreOperation="ui.ecore#//LabeledElement/isLabelVisibleAndDefined"
-          body="return this.isLabelVisible() &amp;&amp; this.getLabel() != null &amp;&amp; this.getLabel().trim().length() > 0;"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/showLabel"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/showIcon"/>
+      <genOperations ecoreOperation="ui.ecore#//LabeledElement/isLabelVisible" body="return this.isShowLabel() &amp;&amp; this.getLabel() != null &amp;&amp; this.getLabel().trim().length() > 0;"/>
+      <genOperations ecoreOperation="ui.ecore#//LabeledElement/isIconVisible" body="return this.isShowIcon() &amp;&amp; this.getIconName() != null &amp;&amp; this.getIconName().trim().length() > 0;"/>
     </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
