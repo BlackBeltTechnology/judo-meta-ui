@@ -510,6 +510,7 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/AttributeType/dataType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/isFilterable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/isRequired"/>
         <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getIsMemberTypeMapped"
             body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.MAPPED;"/>
         <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getIsMemberTypeStored"

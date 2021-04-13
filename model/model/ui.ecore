@@ -525,6 +525,8 @@
           eType="#//data/DataType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isFilterable" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isRequired" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="EnumerationType" eSuperTypes="#//data/DataType">
       <eStructuralFeatures xsi:type="ecore:EReference" name="members" lowerBound="1"
