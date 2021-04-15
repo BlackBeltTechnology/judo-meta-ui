@@ -134,6 +134,11 @@ public class UiUtils {
         }
     }
     
+    private static double getExtendedRow(VisualElement element) {
+        return (element instanceof Flex && ((Flex)element).isCard()) ?
+                element.getRow() + ((Flex)element).getFrame().getMargin().getTop()/56 + ((Flex)element).getFrame().getMargin().getBottom()/56 : element.getRow();
+    }
+    
     /**
      * Recursively regroups child elements of a container Visual Element, if they don't fit horizontally within the container element,
      * at the same time recalculates row value of the containers, if the children don't fit vertically.
@@ -143,7 +148,7 @@ public class UiUtils {
      * @param width the requested column
      * @param frameMargin the margin of the card elements
      */
-    public static void organizeElements(VisualElement element, double width, double frameMargin) {
+    public static void organizeElements(VisualElement element, double width) {
         if ((element instanceof Container)) {
             
             element.setCol(width);
@@ -171,21 +176,12 @@ public class UiUtils {
                         .build();
                 inner.getChildren().add(group);
                 double columnCounter = 0;
-                boolean hasFrame = false;
-                double largestFrameRow = 0.0;
                 
                 while (childIterator.hasNext()) {
                     VisualElement child = childIterator.next();
                     shrinkColSize(child, width);
                        
                        if (width < columnCounter + child.getCol()) {
-                           
-                           if (hasFrame && largestFrameRow == group.getRow()) {
-                               group.setRow(group.getRow() + 2*frameMargin);
-                               inner.setRow(inner.getRow() + 2*frameMargin);
-                               hasFrame = false;
-                               largestFrameRow = 0.0;
-                           }
                            
                            group = newFlexBuilder().withName(inner.getName() + "Group" + (groupCounter++))
                                 .withDirection(Axis.HORIZONTAL)
@@ -204,42 +200,32 @@ public class UiUtils {
                        group.getChildren().add(child);
                        columnCounter += child.getCol();
                        
-                       organizeElements(child, child.getCol(), frameMargin);
+                       organizeElements(child, child.getCol());
                        
-                       if (group.getRow() < child.getRow()) {
+                       double row = getExtendedRow(child);
+                       
+                       if (group.getRow() < row) {
                            inner.setRow(inner.getRow() - group.getRow());
-                           group.setRow(child.getRow());
+                           group.setRow(row);
                            inner.setRow(inner.getRow() + group.getRow());
-                       }
-                       
-                       if (child instanceof Flex && ((Flex)child).isFrame()) {
-                           hasFrame = true;
-                           if (child.getRow() > largestFrameRow) {
-                               largestFrameRow = child.getRow();
-                           }
                        }
                 }
                 ((Container) element).getChildren().add(inner);
-                
-                if (hasFrame && largestFrameRow == group.getRow()) {
-                    group.setRow(group.getRow() + 2*frameMargin);
-                    inner.setRow(inner.getRow() + 2*frameMargin);
-                }
                 
                 extendRowSize(element, inner.getRow());
                 
             } else if (isVerticalFlex(element)) {
                 
-                double rowCounter = 0;
+                double row = 0;
                 
                 while(childIterator.hasNext()) {
                     VisualElement child = childIterator.next();
                     shrinkColSize(child, width);
-                    organizeElements(child, child.getCol(), frameMargin);
-                    rowCounter = (child instanceof Flex && ((Flex)child).isFrame()) ? rowCounter + child.getRow() + 2*frameMargin : rowCounter + child.getRow();
+                    organizeElements(child, child.getCol());
+                    row = row + getExtendedRow(child);
                 }
                 
-                extendRowSize(element, rowCounter);
+                extendRowSize(element, row);
 
             } else if (isHorizontalFlex(element)){
                 
@@ -248,37 +234,30 @@ public class UiUtils {
                 while(childIterator.hasNext()) {
                     VisualElement child = childIterator.next();
                     shrinkColSize(child, width);
-                    organizeElements(child, child.getCol(), frameMargin);
-                    if (height < child.getRow()) {
-                        height = child.getRow();
-                        if (child instanceof Flex && ((Flex)child).isFrame()) {
-                            height = child.getRow() + 2*frameMargin;
-                        }
+                    organizeElements(child, child.getCol());
+                    double row = getExtendedRow(child);
+                    if (height < row) {
+                        height = row;
                     }
                 }
                 extendRowSize(element, height);
             }
         } else if (element instanceof TabController) {
             
-            boolean hasFrame = ((TabController) element).getTabs().stream()
-                    .anyMatch(t -> t.getElement() instanceof Flex && ((Flex)t.getElement()).isFrame());
-            
             ((TabController) element).getTabs().stream().forEach(t -> {
                 t.getElement().setCol(width);
-                organizeElements(t.getElement(), width, frameMargin);
-                if (element.getRow() < t.getElement().getRow()) {
-                    element.setRow(t.getElement().getRow());
+                organizeElements(t.getElement(), width);
+                double row = getExtendedRow(t.getElement());
+                if (element.getRow() < row) {
+                    element.setRow(row);
                 }
             });
             
-            double rowSize = hasFrame ? element.getRow() + 2*frameMargin : element.getRow();
-            
             ((TabController) element).getTabs().stream().forEach(t -> {
-                double elementRowSize = t.getElement() instanceof Flex && ((Flex)t.getElement()).isFrame() ? rowSize - 2*frameMargin : rowSize;
-                t.getElement().setRow(elementRowSize);
+                t.getElement().setRow(element.getRow());
             });
             
-            element.setRow(rowSize + ((TabController) element).getControllerRow());
+            element.setRow(element.getRow() + ((TabController) element).getControllerRow());
         }
     }
 
@@ -291,7 +270,7 @@ public class UiUtils {
      * @param layoutCol        col of the layout type
      * @param frameMargin the margin of the card elements
      */
-    public static void organizeApplication(Application application, String layoutName, int layoutCol, double frameMargin) {
+    public static void organizeApplication(Application application, String layoutName, int layoutCol) {
         
         LayoutType layout = application.getLayoutTypes().stream().filter(l -> l.getName().equals(layoutName)).findFirst()
                 .orElse(newLayoutTypeBuilder().withName(layoutName).withCols(layoutCol).withOriginal(false).build());
@@ -308,8 +287,8 @@ public class UiUtils {
             if (!existingByName.isPresent()) {
                 if (cloneable.isPresent()) {
                     PageContainer newContainer =  clonePageContainerWithLayoutType(cloneable.get(), layout);
-                    organizeElements(newContainer, layoutCol, frameMargin);
-                    setLayout(newContainer, frameMargin);
+                    organizeElements(newContainer, layoutCol);
+                    setLayout(newContainer);
                 } else {
                     throw new IllegalStateException("PageDefinition " + p.getFQName() + " must have at least one original page container") ;
                 }
@@ -342,7 +321,7 @@ public class UiUtils {
         return newPageContainer;
     }
     
-    public static void setLayout(VisualElement group, double frameMargin) {
+    public static void setLayout(VisualElement group) {
         
         if (isHorizontalFlex(group)) {
             Flex flexGroup = (Flex) group;
@@ -364,13 +343,13 @@ public class UiUtils {
                     c.setCol(newCol);
                 }
                 if (c.isVerticalGrow() || flexGroup.getIsCrossAxisAlignmentStretch()) {
-                    if (c instanceof Flex && ((Flex) c).isFrame()) {
-                        c.setRow(flexGroup.getRow() - 2*frameMargin);
+                    if (c instanceof Flex && ((Flex) c).isCard()) {
+                        c.setRow(flexGroup.getRow() - ((Flex) c).getFrame().getMargin().getTop()/56 - ((Flex) c).getFrame().getMargin().getBottom()/56);
                     } else {
                         c.setRow(flexGroup.getRow());
                     }
                 }
-                setLayout(c, frameMargin);
+                setLayout(c);
             });
             
         } else if (isVerticalFlex(group)) {
@@ -379,17 +358,19 @@ public class UiUtils {
                     .filter(c -> c.isVerticalGrow())
                     .map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
             
-            int frames = Long.valueOf(flexGroup.getChildren().stream()
-                    .filter(c -> c instanceof Flex && ((Flex) c).isFrame()).count()).intValue();
+            double frameMargins = flexGroup.getChildren().stream()
+                    .filter(c -> c instanceof Flex && ((Flex) c).isCard())
+                    .map(f -> ((Flex) f).getFrame().getMargin().getTop()/56 + ((Flex) f).getFrame().getMargin().getBottom()/56)
+                    .mapToDouble(Double::valueOf).sum();
             
-            double remain = flexGroup.getRow() - getSumOfRows(flexGroup) - frames*(2*frameMargin);
+            double remain = flexGroup.getRow() - getSumOfRows(flexGroup) - frameMargins;
 
             if (flexGroup.getChildren().stream().anyMatch(c -> c.getCol() < flexGroup.getCol())
                     && (flexGroup.getIsCrossAxisAlignmentStart() ||
                             flexGroup.getIsCrossAxisAlignmentEnd() ||
                             flexGroup.getIsCrossAxisAlignmentCenter())) {
 
-                addSpacersForVeritcalCrossStartEndCenter(flexGroup, sumOfRowsOfGrow, remain, frameMargin);
+                addSpacersForVeritcalCrossStartEndCenter(flexGroup, sumOfRowsOfGrow, remain);
             } else {
                 flexGroup.getChildren().stream().forEach(c -> {
                     if (c.isVerticalGrow() && remain > 0.01 && sumOfRowsOfGrow > 0) {
@@ -399,20 +380,20 @@ public class UiUtils {
                     if (c.isHorizontalGrow() || flexGroup.getIsCrossAxisAlignmentStretch()) {
                         c.setCol(flexGroup.getCol());
                     }
-                    setLayout(c, frameMargin);
+                    setLayout(c);
                 });
             }
             
         } else if (group instanceof TabController) {
             ((TabController) group).getTabs().stream().forEach(t -> {
-                t.getElement().setCol(group.getCol());
-                t.getElement().setRow(group.getRow() - ((TabController) group).getControllerRow());
-                setLayout(t.getElement(), frameMargin);
+//                t.getElement().setCol(group.getCol());
+//                t.getElement().setRow(group.getRow() - ((TabController) group).getControllerRow());
+                setLayout(t.getElement());
             });
         }
     }
 
-    private static void addSpacersForVeritcalCrossStartEndCenter(Flex flexGroup, double sumOfRowsOfGrow, double remain, double frameMargin) {
+    private static void addSpacersForVeritcalCrossStartEndCenter(Flex flexGroup, double sumOfRowsOfGrow, double remainingRows) {
         Flex inner = newFlexBuilder()
                 .withName(flexGroup.getName())
                 .withDirection(Axis.VERTICAL)
@@ -427,14 +408,14 @@ public class UiUtils {
         while (childIterator.hasNext()) {
             VisualElement child = childIterator.next();
             
-            if (child.isVerticalGrow() && remain > 0.01) {
-                double newRow = child.getRow() * (1 + remain / sumOfRowsOfGrow);
+            if (child.isVerticalGrow() && remainingRows > 0.01) {
+                double newRow = child.getRow() * (1 + remainingRows / sumOfRowsOfGrow);
                 child.setRow(newRow);
             }
             
             if (child.getCol() < flexGroup.getCol() && !child.isHorizontalGrow()) {
                 
-                double row = (child instanceof Flex && ((Flex) child).isFrame()) ? child.getRow() + 2*frameMargin : child.getRow();
+                double row = getExtendedRow(child);
                 
                 Flex wrapper = newFlexBuilder().withName(child.getName())
                         .withDirection(Axis.HORIZONTAL)
@@ -467,13 +448,13 @@ public class UiUtils {
                 childIterator.remove();
                 inner.getChildren().add(child);
             }
-            setLayout(child, frameMargin);
+            setLayout(child);
             
         }
         flexGroup.getChildren().add(inner);
     }
 
-    private static void addSpacersForHorizontalMainSpaceAroundSpaceBetween(Flex flexGroup, double remain) {
+    private static void addSpacersForHorizontalMainSpaceAroundSpaceBetween(Flex flexGroup, double remainingCols) {
         int spacers = flexGroup.getChildren().size();
         
         double row = flexGroup.getRow();
@@ -481,37 +462,37 @@ public class UiUtils {
             Spacer spacer = newSpacerBuilder().withName("Spacer" + String.valueOf(i) + flexGroup.getName())
                     .withRow(row).withStretch(Stretch.NONE).build();
             if (flexGroup.getIsMainAxisAlignmentSpaceBetween()) {
-                spacer.setCol(remain / (spacers - 1));
+                spacer.setCol(remainingCols / (spacers - 1));
             } else {
-                spacer.setCol(remain / spacers);
+                spacer.setCol(remainingCols / spacers);
             }
             flexGroup.getChildren().add(i, spacer);
         }
         
         if (flexGroup.getIsMainAxisAlignmentSpaceAround() || spacers == 1) {
             Spacer spacer1 = newSpacerBuilder().withName("SpacerFirst" + flexGroup.getName())
-                    .withRow(row).withCol(remain / spacers / 2).withStretch(Stretch.NONE).build();
+                    .withRow(row).withCol(remainingCols / spacers / 2).withStretch(Stretch.NONE).build();
             Spacer spacer2 = newSpacerBuilder().withName("SpacerLast" + flexGroup.getName())
-                    .withRow(row).withCol(remain / spacers / 2).withStretch(Stretch.NONE).build();
+                    .withRow(row).withCol(remainingCols / spacers / 2).withStretch(Stretch.NONE).build();
             flexGroup.getChildren().add(0, spacer1);
             flexGroup.getChildren().add(spacer2);
         }
     }
 
-    private static void addSpacersForHorizontalMainStartEndCenter(Flex flexGroup, double remain) {
+    private static void addSpacersForHorizontalMainStartEndCenter(Flex flexGroup, double remainingCols) {
         double row = flexGroup.getRow();
         Spacer spacer = newSpacerBuilder().withName("Spacer" + flexGroup.getName())
-                .withRow(row).withCol(remain).withStretch(Stretch.NONE).build();
+                .withRow(row).withCol(remainingCols).withStretch(Stretch.NONE).build();
         
         if (flexGroup.getIsMainAxisAlignmentStart()) {
             flexGroup.getChildren().add(spacer);
         } else if (flexGroup.getIsMainAxisAlignmentEnd()) {
             flexGroup.getChildren().add(0, spacer);
         } else {
-            spacer.setCol(remain / 2);
+            spacer.setCol(remainingCols / 2);
             flexGroup.getChildren().add(0, spacer);
             Spacer otherSpacer = newSpacerBuilder().withName("Spacer2" + flexGroup.getName())
-                    .withRow(row).withCol(remain / 2).withStretch(Stretch.NONE).build();
+                    .withRow(row).withCol(remainingCols / 2).withStretch(Stretch.NONE).build();
             flexGroup.getChildren().add(otherSpacer);
         }
     }

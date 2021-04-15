@@ -80,11 +80,11 @@ public class UiUtilTest {
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	UiUtils.organizeElements(pageContainer, layoutType.getCols(), 1/14d);
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
     	
-    	UiUtils.organizeApplication(app, "mobile", 4, 1/14d);
-    	UiUtils.organizeApplication(app, "tablet", 8, 1/14d);
-    	UiUtils.organizeApplication(app, "desktop", 12, 1/14d);
+    	UiUtils.organizeApplication(app, "mobile", 4);
+    	UiUtils.organizeApplication(app, "tablet", 8);
+    	UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
@@ -139,11 +139,11 @@ public class UiUtilTest {
 
     	logger.debug("Test organized model {} before second organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize organized parent (second run)
-    	UiUtils.organizeElements(pageContainer, layoutType.getCols(), 1/14d);
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
 
-		UiUtils.organizeApplication(app, "mobile", 4, 1/14d);
-		UiUtils.organizeApplication(app, "tablet", 8, 1/14d);
-		UiUtils.organizeApplication(app, "desktop", 12, 1/14d);
+		UiUtils.organizeApplication(app, "mobile", 4);
+		UiUtils.organizeApplication(app, "tablet", 8);
+		UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test organized model {} after second organizing {}",uiModel.getName(),printElement(pageContainer));
 
@@ -249,11 +249,11 @@ public class UiUtilTest {
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	UiUtils.organizeElements(pageContainer, layoutType.getCols(), 1/14d);
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
 
-		UiUtils.organizeApplication(app, "mobile", 4, 1/14d);
-		UiUtils.organizeApplication(app, "tablet", 8, 1/14d);
-		UiUtils.organizeApplication(app, "desktop", 12, 1/14d);
+		UiUtils.organizeApplication(app, "mobile", 4);
+		UiUtils.organizeApplication(app, "tablet", 8);
+		UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
@@ -345,9 +345,9 @@ public class UiUtilTest {
     	//organize organized parent (second run)
     	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
 
-		UiUtils.organizeApplication(app, "mobile", 4, 1/14d);
-		UiUtils.organizeApplication(app, "tablet", 8, 1/14d);
-		UiUtils.organizeApplication(app, "desktop", 12, 1/14d);
+		UiUtils.organizeApplication(app, "mobile", 4);
+		UiUtils.organizeApplication(app, "tablet", 8);
+		UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
@@ -536,11 +536,11 @@ public class UiUtilTest {
     	
     	logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
     	//organize invalid parent (first run)
-    	UiUtils.organizeElements(pageContainer, layoutType.getCols(), 1/14d);
+    	UiUtils.organizeElements(pageContainer, layoutType.getCols());
 
-		UiUtils.organizeApplication(app, "mobile", 4, 1/14d);
-		UiUtils.organizeApplication(app, "tablet", 8, 1/14d);
-		UiUtils.organizeApplication(app, "desktop", 12, 1/14d);
+		UiUtils.organizeApplication(app, "mobile", 4);
+		UiUtils.organizeApplication(app, "tablet", 8);
+		UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
@@ -576,9 +576,9 @@ public class UiUtilTest {
     	//organize organized parent (second run)
     	//UiUtils.organizeElements(pageContainer, layoutType.getCols());
 
-		UiUtils.organizeApplication(app, "mobile", 4, 1/14d);
-		UiUtils.organizeApplication(app, "tablet", 8, 1/14d);
-		UiUtils.organizeApplication(app, "desktop", 12, 1/14d);
+		UiUtils.organizeApplication(app, "mobile", 4);
+		UiUtils.organizeApplication(app, "tablet", 8);
+		UiUtils.organizeApplication(app, "desktop", 12);
     	
     	logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
     	
