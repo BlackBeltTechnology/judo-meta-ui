@@ -98,7 +98,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/crossAxisAlignment"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/mainAxisSize"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Flex/dataElement"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/frame"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Flex/frame"/>
       <genOperations ecoreOperation="ui.ecore#//Flex/getIsDirectionHorizontal" body="return hu.blackbelt.judo.meta.ui.Axis.HORIZONTAL.equals(this.getDirection());"/>
       <genOperations ecoreOperation="ui.ecore#//Flex/getIsDirectionVertical" body="return hu.blackbelt.judo.meta.ui.Axis.VERTICAL.equals(this.getDirection());"/>
       <genOperations ecoreOperation="ui.ecore#//Flex/getIsMainAxisSizeMin" body="return hu.blackbelt.judo.meta.ui.MainAxisSize.MIN.equals(this.getMainAxisSize());"/>
@@ -123,6 +123,7 @@
           body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.START.equals(this.getCrossAxisAlignment());"/>
       <genOperations ecoreOperation="ui.ecore#//Flex/getIsCrossAxisAlignmentStretch"
           body="return hu.blackbelt.judo.meta.ui.CrossAxisAlignment.STRETCH.equals(this.getCrossAxisAlignment());"/>
+      <genOperations ecoreOperation="ui.ecore#//Flex/isCard" body="return this.getFrame() != null;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Spacer"/>
     <genClasses ecoreClass="ui.ecore#//List"/>
@@ -153,7 +154,6 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TabController/controllerRow"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Tab">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Tab/icon"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Tab/element"/>
     </genClasses>
     <genClasses image="false" ecoreClass="ui.ecore#//SizeConstraint">
@@ -181,13 +181,14 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Table/detail"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/columns"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/rowActions"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/icon"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/filters"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Input">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Input/attributeType"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//Text"/>
+    <genClasses ecoreClass="ui.ecore#//Text">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Text/text"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//Divider"/>
     <genClasses ecoreClass="ui.ecore#//EnumerationRadio">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//EnumerationRadio/options"/>
@@ -254,7 +255,6 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationController/items"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationItem">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/icon"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/items"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/target"/>
     </genClasses>
@@ -264,12 +264,6 @@
     <genClasses ecoreClass="ui.ecore#//DateInput"/>
     <genClasses ecoreClass="ui.ecore#//DateTimeInput">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//DateTimeInput/baseUnit"/>
-    </genClasses>
-    <genClasses ecoreClass="ui.ecore#//InputWithLeadingIcon">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//InputWithLeadingIcon/leadingIcon"/>
-    </genClasses>
-    <genClasses image="false" ecoreClass="ui.ecore#//InputWithTrailingIcon">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//InputWithTrailingIcon/trailingIcon"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Formatted">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Formatted/format"/>
@@ -281,7 +275,6 @@
       <genOperations ecoreOperation="ui.ecore#//Button/isBackButton" body="return this.getAction() != null &amp;&amp; hu.blackbelt.judo.meta.ui.BackAction.class.equals(this.getAction().eClass().getInstanceClass());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Action">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Action/icon"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/isNested"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/dataElement"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/confirmationCondition"/>
@@ -328,6 +321,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/original"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/menuCollapsed"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/default"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/rowHeight"/>
       <genOperations ecoreOperation="ui.ecore#//LayoutType/getTables" body="        return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.Table>&#xA;                (((hu.blackbelt.judo.meta.ui.Application) this.eContainer()).getTables()).stream()&#xA;                .filter(t -> t.getPageContainer().getLayoutType().equals(this))&#xA;                .collect(java.util.stream.Collectors.toList()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//LayoutType/getPageContainers" body="            return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.PageContainer>&#xA;                    (((hu.blackbelt.judo.meta.ui.Application) this.eContainer()).getPageContainers()).stream()&#xA;                    .filter(c -> c.getLayoutType().equals(this))&#xA;                    .collect(java.util.stream.Collectors.toList()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//LayoutType/getLinks" body="        return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.Link>&#xD;&#xA;                (((hu.blackbelt.judo.meta.ui.Application) this.eContainer()).getLinks()).stream()&#xD;&#xA;                .filter(t -> t.getPageContainer().getLayoutType().equals(this))&#xD;&#xA;                .collect(java.util.stream.Collectors.toList()));"/>
@@ -361,16 +355,14 @@
     <genClasses ecoreClass="ui.ecore#//EnumerationCombo">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//EnumerationCombo/options"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//IconImage">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//IconImage/icon"/>
-    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//IconImage"/>
     <genClasses ecoreClass="ui.ecore#//Label">
-      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Label/icon"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Label/iconMargin"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Label/labelMargin"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Link">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/actions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/parts"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Link/icon"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/filters"/>
       <genOperations ecoreOperation="ui.ecore#//Link/getColumns" body="return this.getParts();"/>
     </genClasses>
@@ -381,6 +373,17 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//LabeledElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/label"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/showLabel"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/showIcon"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//LabeledElement/icon"/>
+      <genOperations ecoreOperation="ui.ecore#//LabeledElement/getIsLabelVisible"
+          body="return this.isShowLabel() &amp;&amp; this.getLabel() != null &amp;&amp; this.getLabel().trim().length() > 0;"/>
+      <genOperations ecoreOperation="ui.ecore#//LabeledElement/getIsIconVisible" body="return this.isShowIcon() &amp;&amp; this.getIcon() != null;"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Frame">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Frame/elevation"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Frame/radius"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Frame/margin"/>
     </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
