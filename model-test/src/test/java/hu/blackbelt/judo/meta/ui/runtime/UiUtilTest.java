@@ -10,7 +10,8 @@ import java.util.Optional;
 
 import hu.blackbelt.judo.meta.ui.*;
 import hu.blackbelt.judo.meta.ui.data.ClassType;
-import hu.blackbelt.judo.meta.ui.data.util.builder.DataBuilders;
+
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -616,8 +617,60 @@ public class UiUtilTest {
     	tabc2Container = UiUtils.getAllContents(page, Container.class).filter(c -> c.getChildren().contains(tabc22.get())).findAny();
     	assertTrue(tabc2Container.isPresent());
     	assertTrue(tabc22.get().getRow() <= tabc2Container.get().getRow());
+    }
+    
+    @Test
+    void testGetTables() throws Exception {
 
+        //2*12 horizontal in 1*8 page
+        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).build();
 
+        PageDefinition page = newPageDefinitionBuilder().withName("page").withPageType(PageType.VIEW).build();
+
+        PageContainer pageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+
+        usePageDefinition(page).withContainers(pageContainer).build();
+        
+        Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
+        Flex pageFlexCh2 = newFlexBuilder().withName("pageFlexCh2").withCol(2).withRow(2).withDirection(Axis.VERTICAL).build();
+        Flex pageFlexCh3 = newFlexBuilder().withName("pageFlexCh3").withCol(8).withRow(4).withDirection(Axis.HORIZONTAL).build();
+        
+        useFlex(pageContainer).withChildren(pageFlexCh1).build();
+        useFlex(pageFlexCh1).withChildren(pageFlexCh2).build();
+        useFlex(pageFlexCh2).withChildren(pageFlexCh3).build();
+        
+        Table table1 = newTableBuilder().withName("table").withColumns(
+                newFormattedBuilder().withName("col").withFormat("%s").build()
+                ).build();
+        Table table2 = newTableBuilder().withName("table").withColumns(
+                newFormattedBuilder().withName("col").withFormat("%s").build()
+                ).build();
+        Table table3 = newTableBuilder().withName("table").withColumns(
+                newFormattedBuilder().withName("col").withFormat("%s").build()
+                ).build();
+        useFlex(pageContainer).withChildren(table1).build();
+        useFlex(pageFlexCh1).withChildren(table2).build();
+        useFlex(pageFlexCh3).withChildren(table3).build();
+        
+
+        ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
+        Application app = newApplicationBuilder().
+                withName("APP")
+                .withLayoutTypes(layoutType)
+                .withDataElements(actor)
+                .withActor(actor)
+                .withPages(page)
+                .withDashboard(page)
+                .build();
+        
+        uiModel.addContent(app);
+
+        validateModel();
+        
+        EList<Table> tablesOfLayout = layoutType.getTables();
+        assertEquals(3, tablesOfLayout.size());
+        EList<Table> tablesOfPageContainer = pageContainer.getTables();
+        assertEquals(3, tablesOfPageContainer.size());
     }
     
     private static String printElement(VisualElement element) {
