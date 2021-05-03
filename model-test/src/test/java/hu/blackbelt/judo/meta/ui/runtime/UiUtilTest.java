@@ -115,7 +115,7 @@ public class UiUtilTest {
     	
     	assertEquals(1, pageContainer.getChildren().size());
     	
-    	Optional<Flex> innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "Inner")).findAny();
+    	Optional<Flex> innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "#Inner")).findAny();
     	assertTrue(innerFlex.isPresent());
     	assertEquals(2, innerFlex.get().getChildren().size());
     	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
@@ -126,8 +126,8 @@ public class UiUtilTest {
     	assertTrue(maxCol <= innerFlex.get().getCol());
     	assertTrue(sumOfRows <= innerFlex.get().getRow());
     	
-    	assertEquals(innerFlex.get().getName() + "Group1", innerFlex.get().getChildren().get(0).getName());
-    	assertEquals(innerFlex.get().getName() + "Group2", innerFlex.get().getChildren().get(1).getName());
+    	assertEquals(pageContainer.getName() + "#Group/1", innerFlex.get().getChildren().get(0).getName());
+    	assertEquals(pageContainer.getName() + "#Group/2", innerFlex.get().getChildren().get(1).getName());
     	
     	Flex group1 = (Flex) innerFlex.get().getChildren().get(0);
     	Flex group2 = (Flex) innerFlex.get().getChildren().get(1);
@@ -170,7 +170,7 @@ public class UiUtilTest {
     	
     	assertEquals(1, pageContainer.getChildren().size());
     	
-    	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "Inner")).findAny();
+    	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "#Inner")).findAny();
     	assertTrue(innerFlex.isPresent());
     	
     	sumOfRows = innerFlex.get().getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
@@ -182,8 +182,8 @@ public class UiUtilTest {
     	assertTrue(sumOfCols <= innerFlex.get().getCol());
     	assertTrue(sumOfRows <= innerFlex.get().getRow());
     	
-    	assertEquals(innerFlex.get().getName() + "Group1", innerFlex.get().getChildren().get(0).getName());
-    	assertEquals(innerFlex.get().getName() + "Group2", innerFlex.get().getChildren().get(1).getName());
+    	assertEquals(pageContainer.getName() + "#Group/1", innerFlex.get().getChildren().get(0).getName());
+    	assertEquals(pageContainer.getName() + "#Group/2", innerFlex.get().getChildren().get(1).getName());
     	
     	group1 = (Flex) innerFlex.get().getChildren().get(0);
     	group2 = (Flex) innerFlex.get().getChildren().get(1);
@@ -284,7 +284,7 @@ public class UiUtilTest {
     	
     	assertEquals(1, pageContainer.getChildren().size());
     	
-    	Optional<Flex> innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "Inner")).findAny();
+    	Optional<Flex> innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "#Inner")).findAny();
     	assertTrue(innerFlex.isPresent());
     	assertEquals(2, innerFlex.get().getChildren().size());
     	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
@@ -295,8 +295,8 @@ public class UiUtilTest {
     	assertTrue(maxCol <= innerFlex.get().getCol());
     	assertTrue(sumOfRows <= innerFlex.get().getRow());
     	
-    	assertEquals(innerFlex.get().getName() + "Group1", innerFlex.get().getChildren().get(0).getName());
-    	assertEquals(innerFlex.get().getName() + "Group2", innerFlex.get().getChildren().get(1).getName());
+    	assertEquals(pageContainer.getName() + "#Group/1", innerFlex.get().getChildren().get(0).getName());
+    	assertEquals(pageContainer.getName() + "#Group/2", innerFlex.get().getChildren().get(1).getName());
     	
     	Flex group1 = (Flex) innerFlex.get().getChildren().get(0);
     	Flex group2 = (Flex) innerFlex.get().getChildren().get(1);
@@ -304,7 +304,7 @@ public class UiUtilTest {
     	assertEquals(2, group1.getChildren().size());
     	assertEquals(1, group2.getChildren().size());
     	
-    	Optional<Flex> innerFlex2 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh1.getName() + "Inner")).findAny();
+    	Optional<Flex> innerFlex2 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh1.getName() + "#Inner")).findAny();
     	assertTrue(innerFlex2.isPresent());
     	assertEquals(3, innerFlex2.get().getChildren().size());
     	assertEquals(innerFlex2.get().getDirection(), Axis.VERTICAL);
@@ -325,7 +325,7 @@ public class UiUtilTest {
     	sumOfRows = pageFlexCh2.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
     	assertTrue(sumOfRows <= pageFlexCh2.getRow());
     	
-    	Optional<Flex> innerFlex3 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh3.getName() + "Inner")).findAny();
+    	Optional<Flex> innerFlex3 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh3.getName() + "#Inner")).findAny();
     	assertTrue(innerFlex3.isPresent());
     	assertEquals(3, innerFlex3.get().getChildren().size());
     	assertEquals(innerFlex3.get().getDirection(), Axis.VERTICAL);
@@ -372,7 +372,7 @@ public class UiUtilTest {
     	
     	assertEquals(1, pageContainer.getChildren().size());
     	
-    	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "Inner")).findAny();
+    	innerFlex = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageContainer.getName() + "#Inner")).findAny();
     	assertTrue(innerFlex.isPresent());
     	assertEquals(2, innerFlex.get().getChildren().size());
     	assertEquals(innerFlex.get().getDirection(), Axis.VERTICAL);
@@ -383,8 +383,8 @@ public class UiUtilTest {
     	assertTrue(maxCol <= innerFlex.get().getCol());
     	assertTrue(sumOfRows <= innerFlex.get().getRow());
     	
-    	assertEquals(innerFlex.get().getName() + "Group1", innerFlex.get().getChildren().get(0).getName());
-    	assertEquals(innerFlex.get().getName() + "Group2", innerFlex.get().getChildren().get(1).getName());
+    	assertEquals(pageContainer.getName() + "#Group/1", innerFlex.get().getChildren().get(0).getName());
+    	assertEquals(pageContainer.getName() + "#Group/2", innerFlex.get().getChildren().get(1).getName());
     	
     	group1 = (Flex) innerFlex.get().getChildren().get(0);
     	group2 = (Flex) innerFlex.get().getChildren().get(1);
@@ -392,7 +392,7 @@ public class UiUtilTest {
     	assertEquals(2, group1.getChildren().size());
     	assertEquals(1, group2.getChildren().size());
     	
-    	innerFlex2 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh1.getName() + "Inner")).findAny();
+    	innerFlex2 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh1.getName() + "#Inner")).findAny();
     	assertTrue(innerFlex2.isPresent());
     	assertEquals(3, innerFlex2.get().getChildren().size());
     	assertEquals(innerFlex2.get().getDirection(), Axis.VERTICAL);
@@ -413,7 +413,7 @@ public class UiUtilTest {
     	sumOfRows = pageFlexCh2.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
     	assertTrue(sumOfRows <= pageFlexCh2.getRow());
     	
-    	innerFlex3 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh3.getName() + "Inner")).findAny();
+    	innerFlex3 = UiUtils.getAllContents(page, Flex.class).filter(f -> f.getName().equals(pageFlexCh3.getName() + "#Inner")).findAny();
     	assertTrue(innerFlex3.isPresent());
     	assertEquals(3, innerFlex3.get().getChildren().size());
     	assertEquals(innerFlex3.get().getDirection(), Axis.VERTICAL);

@@ -99,6 +99,7 @@
     <eOperations name="getPageContainer" eType="#//PageContainer"/>
     <eOperations name="isHorizontalGrow" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="isVerticalGrow" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsFitTight" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="size" eType="#//Size" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="sizeconstraint" eType="#//SizeConstraint"
         containment="true"/>
@@ -119,6 +120,9 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="stretch" lowerBound="1"
         eType="#//Stretch" defaultValueLiteral="NONE"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="enabledBy" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isInCard" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+        defaultValueLiteral="false"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Icon" eSuperTypes="#//NamedElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="TabController" eSuperTypes="#//VisualElement">
@@ -445,7 +449,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="elevation" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="4"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="radius" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="4"/>
+        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="9.9"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="margin" lowerBound="1"
         eType="#//Margin" containment="true"/>
   </eClassifiers>
