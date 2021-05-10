@@ -449,7 +449,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="elevation" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="4"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="radius" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="9.9"/>
+        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="10.0"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="margin" lowerBound="1"
         eType="#//Margin" containment="true"/>
   </eClassifiers>
