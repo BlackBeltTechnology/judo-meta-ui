@@ -16,8 +16,10 @@ import hu.blackbelt.judo.meta.ui.VisualElement;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 
+import java.util.Arrays;
 import java.util.ListIterator;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
@@ -31,7 +33,13 @@ import org.slf4j.LoggerFactory;
 public class UiUtils {
 
     private static final Logger log = LoggerFactory.getLogger(UiUtils.class);
-    
+    public static final double EPSILON = 0.01;
+    public static final String SPACER = "Spacer";
+    public static final String WRAPPER = "Wrapper";
+    public static final String INNER = "Inner";
+    public static final String VERTICAL_LAYOUT = "VerticalLayout";
+    public static final String GROUP = "Group";
+
     /**
      * Check whether a visual element is a Flex object with vertical direction
      *
@@ -139,13 +147,15 @@ public class UiUtils {
                 element.getRow() + ((Flex)element).getFrame().getMargin().getTop()/rowHeight + ((Flex)element).getFrame().getMargin().getBottom()/rowHeight : element.getRow();
     }
 
-    
-    private static String anchor(String str, String anchor1, String anchor2) {
-        return anchor1 != null && anchor2 != null ? str + "#" + anchor1 + "/" + anchor2 : str;
-    }
-    
-    private static String anchor(String str, String anchor1) {
-        return anchor1 != null ? str + "#" + anchor1 : str;
+    public static String anchor(String str, String... anchor) {
+        String ret = str;
+        if (anchor.length > 0) {
+            ret += "#" + anchor[0];
+            if (anchor.length > 1) {
+                ret += "/" + Arrays.stream(anchor).skip(1).collect(Collectors.joining("/"));
+            }
+        }
+        return ret;
     }
     
     /**
@@ -165,7 +175,7 @@ public class UiUtils {
             
             if (mustOrganizeHorizontally(element)) {
                 Flex inner = newFlexBuilder()
-                        .withName(anchor(element.getName(), "Inner"))
+                        .withName(anchor(element.getName(), INNER))
                         .withDirection(Axis.VERTICAL)
                         .withMainAxisAlignment(MainAxisAlignment.CENTER)
                         .withCrossAxisAlignment(CrossAxisAlignment.CENTER)
@@ -175,7 +185,7 @@ public class UiUtils {
                         .build();
                 int groupCounter = 1;
                 Flex group = newFlexBuilder()
-                        .withName(anchor(element.getName(), "Group", String.valueOf((groupCounter++))))
+                        .withName(anchor(element.getName(), GROUP, String.valueOf((groupCounter++))))
                         .withDirection(Axis.HORIZONTAL)
                         .withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
                         .withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
@@ -192,7 +202,7 @@ public class UiUtils {
                        
                        if (width < columnCounter + child.getCol()) {
                            
-                           group = newFlexBuilder().withName(anchor(element.getName(), "Group", String.valueOf((groupCounter++))))
+                           group = newFlexBuilder().withName(anchor(element.getName(), GROUP, String.valueOf((groupCounter++))))
                                 .withDirection(Axis.HORIZONTAL)
                                 .withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
                                 .withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
@@ -338,7 +348,7 @@ public class UiUtils {
             double sumOfColsOfGrow = flexGroup.getChildren().stream()
                     .filter(c -> c.isHorizontalGrow())
                     .map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
-            if (flexGroup.getChildren().stream().allMatch(c -> !c.isHorizontalGrow()) && remain > 0.01) {
+            if (flexGroup.getChildren().stream().allMatch(c -> !c.isHorizontalGrow()) && remain > EPSILON) {
                 if (flexGroup.getIsMainAxisAlignmentStart() || flexGroup.getIsMainAxisAlignmentEnd() || flexGroup.getIsMainAxisAlignmentCenter()) {
                     addSpacersForHorizontalMainStartEndCenter(flexGroup, remain);
                 } else if (flexGroup.getIsMainAxisAlignmentSpaceBetween() || flexGroup.getIsMainAxisAlignmentSpaceAround()) {
@@ -347,7 +357,7 @@ public class UiUtils {
             }
             
             flexGroup.getChildren().stream().forEach(c -> {
-                if (c.isHorizontalGrow() && remain > 0.01 && sumOfColsOfGrow > 0) {
+                if (c.isHorizontalGrow() && remain > EPSILON && sumOfColsOfGrow > 0) {
                     double newCol = c.getCol() * (1 + remain / sumOfColsOfGrow);
                     c.setCol(newCol);
                 }
@@ -382,7 +392,7 @@ public class UiUtils {
                 addSpacersForVeritcalCrossStartEndCenter(flexGroup, sumOfRowsOfGrow, remain, rowHeight);
             } else {
                 flexGroup.getChildren().stream().forEach(c -> {
-                    if (c.isVerticalGrow() && remain > 0.01 && sumOfRowsOfGrow > 0) {
+                    if (c.isVerticalGrow() && remain > EPSILON && sumOfRowsOfGrow > 0) {
                         double newRow = c.getRow() * (1 + remain / sumOfRowsOfGrow);
                         c.setRow(newRow);
                     }
@@ -405,7 +415,7 @@ public class UiUtils {
     private static void addSpacersForVeritcalCrossStartEndCenter(Flex flexGroup, double sumOfRowsOfGrow, double remainingRows, int rowHeight) {
         if (flexGroup.getChildren().stream().anyMatch(child -> child.getCol() < flexGroup.getCol() && !child.isHorizontalGrow())) {
             
-            Flex inner = newFlexBuilder().withName(anchor(flexGroup.getName(), "Inner", "VerticalLayout"))
+            Flex inner = newFlexBuilder().withName(anchor(flexGroup.getName(), INNER, VERTICAL_LAYOUT))
                     .withDirection(Axis.VERTICAL)
                     .withMainAxisAlignment(flexGroup.getMainAxisAlignment())
                     .withCrossAxisAlignment(flexGroup.getCrossAxisAlignment()).withStretch(Stretch.BOTH)
@@ -413,16 +423,16 @@ public class UiUtils {
             ListIterator<VisualElement> childIterator = flexGroup.getChildren().listIterator();
             while (childIterator.hasNext()) {
                 VisualElement child = childIterator.next();
-                if (child.isVerticalGrow() && remainingRows > 0.01) {
+                if (child.isVerticalGrow() && remainingRows > EPSILON) {
                     double newRow = child.getRow() * (1 + remainingRows / sumOfRowsOfGrow);
                     child.setRow(newRow);
                 }
                 if (child.getCol() < flexGroup.getCol() && !child.isHorizontalGrow()) {
                     double row = getExtendedRow(child, rowHeight);
-                    Flex wrapper = newFlexBuilder().withName(anchor(child.getName(), "Wrapper")).withDirection(Axis.HORIZONTAL)
+                    Flex wrapper = newFlexBuilder().withName(anchor(child.getName(), WRAPPER)).withDirection(Axis.HORIZONTAL)
                             .withStretch(Stretch.BOTH).withCol(flexGroup.getCol()).withRow(row).build();
                     childIterator.remove();
-                    Spacer spacer = newSpacerBuilder().withName(anchor(child.getName(), "Spacer", "1")).withRow(row)
+                    Spacer spacer = newSpacerBuilder().withName(anchor(child.getName(), SPACER, "1")).withRow(row)
                             .withCol(flexGroup.getCol() - child.getCol()).build();
                     if (flexGroup.getIsCrossAxisAlignmentStart()) {
                         wrapper.getChildren().add(child);
@@ -434,7 +444,7 @@ public class UiUtils {
                         spacer.setCol((flexGroup.getCol() - child.getCol()) / 2);
                         wrapper.getChildren().add(spacer);
                         wrapper.getChildren().add(child);
-                        Spacer otherSpacer = newSpacerBuilder().withName(anchor(child.getName(), "Spacer", "2")).withRow(row)
+                        Spacer otherSpacer = newSpacerBuilder().withName(anchor(child.getName(), SPACER, "2")).withRow(row)
                                 .withCol((flexGroup.getCol() - child.getCol()) / 2).build();
                         wrapper.getChildren().add(otherSpacer);
                     }
@@ -453,7 +463,7 @@ public class UiUtils {
             flexGroup.getChildren().add(inner);
         } else {
             flexGroup.getChildren().stream().forEach(child -> {
-                if (child.isVerticalGrow() && remainingRows > 0.01) {
+                if (child.isVerticalGrow() && remainingRows > EPSILON) {
                     double newRow = child.getRow() * (1 + remainingRows / sumOfRowsOfGrow);
                     child.setRow(newRow);
                 }
@@ -473,7 +483,7 @@ public class UiUtils {
         
         double row = flexGroup.getRow();
         for (int i = 1; i < (spacers * 2 - 1); i+=2) {
-            Spacer spacer = newSpacerBuilder().withName(anchor(flexGroup.getName(), "Spacer", String.valueOf(i)))
+            Spacer spacer = newSpacerBuilder().withName(anchor(flexGroup.getName(), SPACER, String.valueOf(i)))
                     .withRow(row).withStretch(Stretch.NONE).build();
             if (flexGroup.getIsMainAxisAlignmentSpaceBetween()) {
                 spacer.setCol(remainingCols / (spacers - 1));
@@ -484,9 +494,9 @@ public class UiUtils {
         }
         
         if (flexGroup.getIsMainAxisAlignmentSpaceAround() || spacers == 1) {
-            Spacer spacer1 = newSpacerBuilder().withName(anchor(flexGroup.getName(), "Spacer", "First"))
+            Spacer spacer1 = newSpacerBuilder().withName(anchor(flexGroup.getName(), SPACER, "First"))
                     .withRow(row).withCol(remainingCols / spacers / 2).withStretch(Stretch.NONE).build();
-            Spacer spacer2 = newSpacerBuilder().withName(anchor(flexGroup.getName(), "Spacer", "Last"))
+            Spacer spacer2 = newSpacerBuilder().withName(anchor(flexGroup.getName(), SPACER, "Last"))
                     .withRow(row).withCol(remainingCols / spacers / 2).withStretch(Stretch.NONE).build();
             flexGroup.getChildren().add(0, spacer1);
             flexGroup.getChildren().add(spacer2);
@@ -495,7 +505,7 @@ public class UiUtils {
 
     private static void addSpacersForHorizontalMainStartEndCenter(Flex flexGroup, double remainingCols) {
         double row = flexGroup.getRow();
-        Spacer spacer = newSpacerBuilder().withName(anchor(flexGroup.getName(), "Spacer", "1"))
+        Spacer spacer = newSpacerBuilder().withName(anchor(flexGroup.getName(), SPACER, "1"))
                 .withRow(row).withCol(remainingCols).withStretch(Stretch.NONE).build();
         
         if (flexGroup.getIsMainAxisAlignmentStart()) {
@@ -505,7 +515,7 @@ public class UiUtils {
         } else {
             spacer.setCol(remainingCols / 2);
             flexGroup.getChildren().add(0, spacer);
-            Spacer otherSpacer = newSpacerBuilder().withName(anchor(flexGroup.getName(), "Spacer", "2"))
+            Spacer otherSpacer = newSpacerBuilder().withName(anchor(flexGroup.getName(), SPACER, "2"))
                     .withRow(row).withCol(remainingCols / 2).withStretch(Stretch.NONE).build();
             flexGroup.getChildren().add(otherSpacer);
         }
