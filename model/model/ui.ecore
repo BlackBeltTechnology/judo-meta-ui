@@ -365,6 +365,11 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageContainer" eSuperTypes="#//Flex">
     <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
+    <eOperations name="getLinks">
+      <eGenericType eClassifier="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList">
+        <eTypeArguments/>
+      </eGenericType>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="layoutType" lowerBound="1"
         eType="#//LayoutType"/>
   </eClassifiers>
