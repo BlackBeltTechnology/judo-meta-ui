@@ -331,6 +331,7 @@
     <genClasses ecoreClass="ui.ecore#//PageContainer">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageContainer/layoutType"/>
       <genOperations ecoreOperation="ui.ecore#//PageContainer/getTables" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.Table>&#xA;        ((this.getLayoutType()).getTables()).stream()&#xA;        .filter(t -> t.getPageContainer().equals(this))&#xA;        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
+      <genOperations ecoreOperation="ui.ecore#//PageContainer/getLinks" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.Link>&#xA;        ((this.getLayoutType()).getLinks()).stream()&#xA;        .filter(t -> t.getPageContainer().equals(this))&#xA;        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//CallOperationAction">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/inputParameterPage"/>
