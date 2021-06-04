@@ -444,6 +444,8 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/transferObjectTypeName"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isOptional"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isForCreateOrUpdateType"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/simpleName"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/packageNameTokens"/>
         <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeRefreshable"
             body="return this.getBehaviours().contains(ClassBehaviourType.REFRESH);"/>
         <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeUpdatable"
@@ -509,6 +511,10 @@
             body="return this.getBehaviours().contains(RelationBehaviourType.DELETE);"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeTemplateable"
             body="return this.getBehaviours().contains(RelationBehaviourType.TEMPLATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getOwnerSimpleName"
+            body="return ((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getSimpleName();"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getOwnerPackageNameTokens"
+            body="org.eclipse.emf.common.util.BasicEList&lt;java.lang.String> result = new org.eclipse.emf.common.util.BasicEList&lt;>();&#xA;result.addAll(((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getPackageNameTokens());&#xA;&#xA;return result;"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
@@ -527,6 +533,10 @@
             body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.DERIVED;"/>
         <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getIsMemberTypeAccess"
             body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getOwnerSimpleName"
+            body="return ((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getSimpleName();"/>
+        <genOperations ecoreOperation="ui.ecore#//data/AttributeType/getOwnerPackageNameTokens"
+            body="org.eclipse.emf.common.util.BasicEList&lt;java.lang.String> result = new org.eclipse.emf.common.util.BasicEList&lt;>();&#xA;result.addAll(((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getPackageNameTokens());&#xA;&#xA;return result;"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/EnumerationType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/EnumerationType/members"/>
@@ -544,6 +554,10 @@
             body="return this.getOperationType() == hu.blackbelt.judo.meta.ui.data.OperationTypeEnum.STATIC;"/>
         <genOperations ecoreOperation="ui.ecore#//data/OperationType/getIsMapped"
             body="return this.getOperationType() == hu.blackbelt.judo.meta.ui.data.OperationTypeEnum.MAPPED;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/OperationType/getOwnerSimpleName"
+            body="return ((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getSimpleName();"/>
+        <genOperations ecoreOperation="ui.ecore#//data/OperationType/getOwnerPackageNameTokens"
+            body="org.eclipse.emf.common.util.BasicEList&lt;java.lang.String> result = new org.eclipse.emf.common.util.BasicEList&lt;>();&#xA;result.addAll(((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getPackageNameTokens());&#xA;&#xA;return result;"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/OperationParameterType"/>
       <genClasses ecoreClass="ui.ecore#//data/TimestampType"/>
