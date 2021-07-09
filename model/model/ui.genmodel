@@ -70,6 +70,7 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_INPUT"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_OUTPUT"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/DASHBOARD"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_FAULT"/>
     </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Stretch">
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/NONE"/>
@@ -337,6 +338,7 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/inputParameterPage"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/outputParameterPage"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/operation"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationAction/faultParameterPages"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//DeleteAction"/>
     <genClasses ecoreClass="ui.ecore#//SetAction"/>
@@ -550,6 +552,7 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/OperationType/output"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/OperationType/operationType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/OperationType/isStateful"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/OperationType/faults"/>
         <genOperations ecoreOperation="ui.ecore#//data/OperationType/getIsStatic"
             body="return this.getOperationType() == hu.blackbelt.judo.meta.ui.data.OperationTypeEnum.STATIC;"/>
         <genOperations ecoreOperation="ui.ecore#//data/OperationType/getIsMapped"
