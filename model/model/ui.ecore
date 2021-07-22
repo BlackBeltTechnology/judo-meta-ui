@@ -323,9 +323,6 @@
     <eOperations name="getIsConfirmationTypeMandatory" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsRefreshAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsFilterAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isNested" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
-        defaultValueLiteral="false"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="confirmationCondition"
         eType="#//data/AttributeType"/>

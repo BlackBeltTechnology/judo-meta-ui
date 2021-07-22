@@ -2007,7 +2007,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="d83bc93f-b416-4ee0-beae-e268219ccd92">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="2e603c68-05b4-4412-824d-c28764e076f2">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -8071,10 +8071,6 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_jkgrcYskEeuB069h1AKNcA" fontName="Ubuntu" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_jkgrcoskEeuB069h1AKNcA"/>
             </children>
-            <children xmi:type="notation:Node" xmi:id="_oLcqEBXjEeu2qpCtQoRehw" type="3010" element="_oK4CURXjEeu2qpCtQoRehw">
-              <styles xmi:type="notation:FontStyle" xmi:id="_oLcqERXjEeu2qpCtQoRehw" fontName="Ubuntu" fontHeight="8" bold="true"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_oLcqEhXjEeu2qpCtQoRehw"/>
-            </children>
             <children xmi:type="notation:Node" xmi:id="_XstZ4GCZEeufEL5xkJRl-w" type="3010" element="_XsA2U2CZEeufEL5xkJRl-w">
               <styles xmi:type="notation:FontStyle" xmi:id="_XstZ4WCZEeufEL5xkJRl-w" fontName="Ubuntu" fontHeight="8" bold="true"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_XstZ4mCZEeufEL5xkJRl-w"/>
@@ -10281,14 +10277,6 @@
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_oK4CURXjEeu2qpCtQoRehw" name="isNested : Boolean = false" tooltipText="">
-        <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//Action/isNested"/>
-        <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//Action/isNested"/>
-        <ownedStyle xmi:type="diagram:BundledImage" uid="_oK4pYBXjEeu2qpCtQoRehw" labelAlignment="LEFT" description="_Fo5YJ6AbEeqUmqALEBtWCw">
-          <labelFormat>bold</labelFormat>
-        </ownedStyle>
-        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
       </ownedElements>
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_XsA2U2CZEeufEL5xkJRl-w" name="confirmationType : ConfirmationType = NONE" tooltipText="">
         <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//Action/confirmationType"/>
@@ -14030,8 +14018,6 @@
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
       </ownedElements>
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_nlonQRXjEeu2qpCtQoRehw" name="isNested : Boolean = false" tooltipText="">
-        <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//Action/isNested"/>
-        <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//Action/isNested"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_nlp1YBXjEeu2qpCtQoRehw" labelAlignment="LEFT" description="_VgMb-KWBEeqyPrmXNKuNQA">
           <labelFormat>bold</labelFormat>
         </ownedStyle>
@@ -19800,8 +19786,6 @@
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
       </ownedElements>
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_P1Do0BOEEeuDvf4oeHM4jA" name="isNested : Boolean = false" tooltipText="">
-        <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//Action/isNested"/>
-        <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//Action/isNested"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_V6Z2cROEEeuDvf4oeHM4jA" labelAlignment="LEFT" description="_V6ZPYROEEeuDvf4oeHM4jA">
           <labelFormat>bold</labelFormat>
         </ownedStyle>
