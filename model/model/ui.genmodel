@@ -220,6 +220,7 @@
     <genClasses ecoreClass="ui.ecore#//PageDefinition">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/containers"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/pageType"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/pageActions"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCreate"
           body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeUpdate"
@@ -279,7 +280,6 @@
       <genOperations ecoreOperation="ui.ecore#//Button/isBackButton" body="return this.getAction() != null &amp;&amp; hu.blackbelt.judo.meta.ui.BackAction.class.equals(this.getAction().eClass().getInstanceClass());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Action">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/isNested"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/dataElement"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/confirmationCondition"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/confirmationType"/>
