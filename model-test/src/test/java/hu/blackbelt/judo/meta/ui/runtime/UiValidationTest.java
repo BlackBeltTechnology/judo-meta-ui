@@ -1,18 +1,31 @@
 package hu.blackbelt.judo.meta.ui.runtime;
 
+import com.google.common.collect.ImmutableList;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.ui.*;
+import hu.blackbelt.judo.meta.ui.data.ClassType;
+import hu.blackbelt.judo.meta.ui.data.OperationType;
+import hu.blackbelt.judo.meta.ui.data.RelationType;
 import hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport;
 
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
 
 import java.util.Collection;
+import java.util.Collections;
+import java.util.Optional;
 
+import static hu.blackbelt.judo.meta.ui.data.util.builder.DataBuilders.*;
 import static hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport.uiModelResourceSupportBuilder;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
+import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newApplicationBuilder;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 public class UiValidationTest {
@@ -37,7 +50,6 @@ public class UiValidationTest {
                 .build();
     }
 
-
     private void runEpsilon (Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
             UiEpsilonValidator.validateUi(log,
@@ -55,5 +67,59 @@ public class UiValidationTest {
             logger.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
             throw ex;
         }
+    }
+
+    @Test
+    void testOrganizeElementsThreeLevels() throws Exception {
+
+        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).build();
+        PageDefinition page = newPageDefinitionBuilder().withName("page").withPageType(PageType.VIEW).build();
+        PageContainer pageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        usePageDefinition(page).withContainers(pageContainer).build();
+
+        Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
+        Button button1 = newButtonBuilder().withName("button1").withAction(newPopupActionBuilder().build()).build();
+        Button button2 = newButtonBuilder().withName("button2")
+                    .withAction(newPopupActionBuilder()
+                        .withItems(newPopupActionBuilder().build()).build()).build();
+
+        Button button3 = newButtonBuilder().withName("button3")
+                .withAction(newPopupActionBuilder()
+                        .withItems(newCallOperationActionBuilder().build(),
+                                newCallOperationActionBuilder().build()).build()).build();
+
+        useFlex(pageContainer).withChildren(pageFlexCh1).build();
+        useFlex(pageFlexCh1).withChildren(button1, button2, button3).build();
+
+        ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
+        ClassType type = newClassTypeBuilder().withName("Type").withIsActor(true).build();
+
+        RelationType access = newRelationTypeBuilder().withName("access").withTarget(type).withIsAccess(true).withIsCollection(true).build();
+        useClassType(actor).withRelations(access).build();
+
+        OperationType op1 = newOperationTypeBuilder().withName("op1").build();
+        OperationType op2 = newOperationTypeBuilder().withName("op2").build();
+
+        useClassType(type).withOperations(op1, op2).build();
+
+        useCallOperationAction((CallOperationAction)((PopupAction)button3.getAction()).getItems().get(0))
+                .withOperation(op1).build();
+        useCallOperationAction((CallOperationAction)((PopupAction)button3.getAction()).getItems().get(1))
+                .withOperation(op2).build();
+
+        Application app = newApplicationBuilder().
+                withName("APP")
+                .withLayoutTypes(layoutType)
+                .withDataElements(actor)
+                .withActor(actor)
+                .withPages(page)
+                .withDashboard(page)
+                .build();
+
+        uiModel.addContent(app);
+
+        runEpsilon(ImmutableList.of("PopupActionItemsAreValid|PopupAction of APP::page::pageFlex::pageFlexCh1::button2 cannot have PopupActions as items."),
+                ImmutableList.of("PopupActionHasItems|PopupAction of APP::page::pageFlex::pageFlexCh1::button1 has no items."));
+
     }
 }
