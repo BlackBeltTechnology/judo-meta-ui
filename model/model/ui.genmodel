@@ -307,6 +307,7 @@
           body="return this.getConfirmationType() == hu.blackbelt.judo.meta.ui.ConfirmationType.MANDATORY;"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsRefreshAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.RefreshAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsFilterAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.FilterAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsPopupAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.PopupAction);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//PageAction">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageAction/target"/>
@@ -390,6 +391,9 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Frame/elevation"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Frame/radius"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Frame/margin"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//PopupAction">
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PopupAction/items"/>
     </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
