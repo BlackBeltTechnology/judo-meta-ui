@@ -227,6 +227,7 @@ public class UiUtilTest {
     	Button button2 = newButtonBuilder().withName("cancel").withAction(newBackActionBuilder().build()).withRow(2).withCol(6).build();
     	
     	useFlex(pageFlexCh2).withChildren(text3,button1,button2).build();
+    	usePageDefinition(page).withActions(button1.getAction(), button2.getAction()).build();
     	
     	//child 3
     	Formatted formatted1 = newFormattedBuilder().withName("formatted1").withFormat("format").withRow(5).withCol(10).build();
@@ -522,7 +523,18 @@ public class UiUtilTest {
     	Formatted formatted2 = newFormattedBuilder().withName("formatted2").withFormat("format").withRow(5).withCol(10).build();
     	
     	useFlex(pageFlexCh3).withChildren(formatted1,spacer,formatted2).build();
-
+    	
+    	usePageDefinition(page).withActions(
+    			button211.getAction(),
+    			button212.getAction(),
+    			button221.getAction(),
+    			button222.getAction(),
+    			button231.getAction(),
+    			button232.getAction(),
+    			button1.getAction(),
+    			button2.getAction()
+    			).build();
+    	
 		ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
 		Application app = newApplicationBuilder()
 				.withName("APP")
