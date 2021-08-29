@@ -20,7 +20,7 @@ context UI!ui::Link {
     }
     
     critique PopupActionItemsAreDefined {
-        guard: self.action.isKindOf(UI!ui::PopupAction)
+        guard: self.actions.isKindOf(UI!ui::PopupAction)
         check: self.actions.filter(a | a.isKindOf(UI!ui::PopupAction)).forAll(a | not a.items.isEmpty())
         message: "Link popup action " + self.getFQName() + " should have at least one item"
     }
