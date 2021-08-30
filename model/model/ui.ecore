@@ -247,6 +247,11 @@
         <eTypeArguments/>
       </eGenericType>
     </eOperations>
+    <eOperations name="getPageActions">
+      <eGenericType eClassifier="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList">
+        <eTypeArguments/>
+      </eGenericType>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="containers" lowerBound="1"
         upperBound="-1" eType="#//PageContainer" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="pageType" lowerBound="1"
