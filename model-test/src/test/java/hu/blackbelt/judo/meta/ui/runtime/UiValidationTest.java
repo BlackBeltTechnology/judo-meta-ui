@@ -78,16 +78,16 @@ public class UiValidationTest {
         usePageDefinition(page).withContainers(pageContainer).build();
 
         Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
-        Button button1 = newButtonBuilder().withName("button1").withAction(newPopupActionBuilder().build()).build();
-        PopupAction popupAction = newPopupActionBuilder().build();
+        Button button1 = newButtonBuilder().withName("button1").withAction(newPopupActionBuilder().withName("popup0").build()).build();
+        PopupAction popupAction = newPopupActionBuilder().withName("popup1").build();
         Button button2 = newButtonBuilder().withName("button2")
-                    .withAction(newPopupActionBuilder()
+                    .withAction(newPopupActionBuilder().withName("popup2")
                         .withItems(popupAction).build()).build();
 
         Button button3 = newButtonBuilder().withName("button3")
-                .withAction(newPopupActionBuilder()
-                        .withItems(newCallOperationActionBuilder().build(),
-                                newCallOperationActionBuilder().build()).build()).build();
+                .withAction(newPopupActionBuilder().withName("popup3")
+                        .withItems(newCallOperationActionBuilder().withName("callop1").build(),
+                                newCallOperationActionBuilder().withName("callop2").build()).build()).build();
         usePageDefinition(page).withActions(button1.getAction(), button2.getAction(), button3.getAction(), popupAction).build();
 
         useFlex(pageContainer).withChildren(pageFlexCh1).build();

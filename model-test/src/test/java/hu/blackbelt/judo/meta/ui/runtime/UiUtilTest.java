@@ -223,8 +223,8 @@ public class UiUtilTest {
     	
     	//child 2
     	Text text3 = newTextBuilder().withName("text3").withRow(5).withCol(8).build();
-    	Button button1 = newButtonBuilder().withName("ok").withAction(newSaveActionBuilder().build()).withRow(2).withCol(6).build();
-    	Button button2 = newButtonBuilder().withName("cancel").withAction(newBackActionBuilder().build()).withRow(2).withCol(6).build();
+    	Button button1 = newButtonBuilder().withName("ok").withAction(newSaveActionBuilder().withName("save").build()).withRow(2).withCol(6).build();
+    	Button button2 = newButtonBuilder().withName("cancel").withAction(newBackActionBuilder().withName("back").build()).withRow(2).withCol(6).build();
     	
     	useFlex(pageFlexCh2).withChildren(text3,button1,button2).build();
     	usePageDefinition(page).withActions(button1.getAction(), button2.getAction()).build();
@@ -494,14 +494,14 @@ public class UiUtilTest {
     	Flex flexForTab23 = newFlexBuilder().withName("flexForTab23").withCol(1).withRow(3).withDirection(Axis.VERTICAL).build();
     	Tab tab23 = newTabBuilder().withName("tab23").withElement(flexForTab23).build();
 
-    	Button button211 = newButtonBuilder().withName("button211").withAction(newBackActionBuilder().build()).withRow(5).withCol(8).build();
-    	Button button212 = newButtonBuilder().withName("button212").withAction(newBackActionBuilder().build()).withRow(50).withCol(8).build();
+    	Button button211 = newButtonBuilder().withName("button211").withAction(newBackActionBuilder().withName("button211").build()).withRow(5).withCol(8).build();
+    	Button button212 = newButtonBuilder().withName("button212").withAction(newBackActionBuilder().withName("button212").build()).withRow(50).withCol(8).build();
     	
-    	Button button221 = newButtonBuilder().withName("button221").withAction(newBackActionBuilder().build()).withRow(8).withCol(2).build();
-    	Button button222 = newButtonBuilder().withName("button222").withAction(newBackActionBuilder().build()).withRow(5).withCol(8).build();
+    	Button button221 = newButtonBuilder().withName("button221").withAction(newBackActionBuilder().withName("button221").build()).withRow(8).withCol(2).build();
+    	Button button222 = newButtonBuilder().withName("button222").withAction(newBackActionBuilder().withName("button222").build()).withRow(5).withCol(8).build();
     	
-    	Button button231 = newButtonBuilder().withName("button231").withAction(newBackActionBuilder().build()).withRow(5).withCol(8).build();
-    	Button button232 = newButtonBuilder().withName("button232").withAction(newBackActionBuilder().build()).withRow(5).withCol(9).build();
+    	Button button231 = newButtonBuilder().withName("button231").withAction(newBackActionBuilder().withName("button231").build()).withRow(5).withCol(8).build();
+    	Button button232 = newButtonBuilder().withName("button232").withAction(newBackActionBuilder().withName("button232").build()).withRow(5).withCol(9).build();
     	
     	useFlex(flexForTab21).withChildren(button211,button212).build();
     	useFlex(flexForTab22).withChildren(button221,button222).build();
@@ -512,8 +512,8 @@ public class UiUtilTest {
     	
     	//child 2
     	Text text3 = newTextBuilder().withName("text3").withRow(5).withCol(8).build();
-    	Button button1 = newButtonBuilder().withName("ok").withAction(newSaveActionBuilder().build()).withRow(2).withCol(6).build();
-    	Button button2 = newButtonBuilder().withName("cancel").withAction(newBackActionBuilder().build()).withRow(2).withCol(6).build();
+    	Button button1 = newButtonBuilder().withName("ok").withAction(newSaveActionBuilder().withName("save").build()).withRow(2).withCol(6).build();
+    	Button button2 = newButtonBuilder().withName("cancel").withAction(newBackActionBuilder().withName("back").build()).withRow(2).withCol(6).build();
     	
     	useFlex(pageFlexCh2).withChildren(text3,button1,button2).build();
     	
