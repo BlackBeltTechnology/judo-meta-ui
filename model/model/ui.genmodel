@@ -409,6 +409,9 @@
     <genClasses ecoreClass="ui.ecore#//PopupAction">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PopupAction/items"/>
     </genClasses>
+    <genClasses ecoreClass="ui.ecore#//SaveCreateAction"/>
+    <genClasses ecoreClass="ui.ecore#//SaveEditAction"/>
+    <genClasses ecoreClass="ui.ecore#//SaveInputAction"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">

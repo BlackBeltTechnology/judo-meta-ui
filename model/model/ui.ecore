@@ -342,7 +342,8 @@
     <eOperations name="getIsRefreshAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsFilterAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPopupAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" lowerBound="1"
+        eType="#//data/DataElement"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="confirmationCondition"
         eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="confirmationType" lowerBound="1"
@@ -360,7 +361,7 @@
         eType="#//PageDefinition"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="BackAction" eSuperTypes="#//Action"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SaveAction" eSuperTypes="#//Action"/>
+  <eClassifiers xsi:type="ecore:EClass" name="SaveAction" abstract="true" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="RemoveAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="AddAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="CreateAction" eSuperTypes="#//PageAction"/>
@@ -493,6 +494,9 @@
     <eLiterals name="LINK" value="3"/>
     <eLiterals name="BUTTON" value="4"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SaveCreateAction" eSuperTypes="#//SaveAction"/>
+  <eClassifiers xsi:type="ecore:EClass" name="SaveEditAction" eSuperTypes="#//SaveAction"/>
+  <eClassifiers xsi:type="ecore:EClass" name="SaveInputAction" eSuperTypes="#//SaveAction"/>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
