@@ -186,6 +186,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/columns"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/rowActions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/filters"/>
+      <genOperations ecoreOperation="ui.ecore#//Table/getFormattedMask" body="return hu.blackbelt.judo.meta.ui.runtime.UiUtils.getFormattedStringForTable(this);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Input">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Input/attributeType"/>
@@ -221,6 +222,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/containers"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/pageType"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/pageActions"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/mask"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCreate"
           body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeUpdate"
@@ -237,6 +239,7 @@
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeDashboard"
           body="return hu.blackbelt.judo.meta.ui.PageType.DASHBOARD.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getFormattedMask" body="return hu.blackbelt.judo.meta.ui.runtime.UiUtils.getFormattedStringForPageDefinition(this);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Application">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/navigationController"/>
@@ -372,6 +375,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/parts"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/filters"/>
       <genOperations ecoreOperation="ui.ecore#//Link/getColumns" body="return this.getParts();"/>
+      <genOperations ecoreOperation="ui.ecore#//Link/getFormattedMask" body="return hu.blackbelt.judo.meta.ui.runtime.UiUtils.getFormattedStringForLink(this);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RefreshAction"/>
     <genClasses ecoreClass="ui.ecore#//FilterAction"/>
@@ -394,6 +398,14 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//PopupAction">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PopupAction/items"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Mask">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Mask/attributeTypes"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Mask/maskRelations"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//MaskRelation">
+      <genFeatures notify="false" createChild="false" ecoreFeature="ecore:EReference ui.ecore#//MaskRelation/attributeTypes"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//MaskRelation/relationType"/>
     </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"

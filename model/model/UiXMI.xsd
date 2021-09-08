@@ -1,405 +1,537 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <xsd:schema xmlns:data="http://blackbelt.hu/judo/meta/ui/data" xmlns:ui="http://blackbelt.hu/judo/meta/ui" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://blackbelt.hu/judo/meta/ui">
-      
+        
+  
   
   <xsd:import namespace="http://blackbelt.hu/judo/meta/ui/data" schemaLocation="data.xsd"/>
-      
+        
+  
   
   <xsd:import namespace="http://www.omg.org/XMI" schemaLocation="platform:/plugin/org.eclipse.emf.ecore/model/XMI.xsd"/>
-      
+        
+  
   
   <xsd:simpleType name="CrossAxisAlignment">
-            
+                
+    
     
     <xsd:restriction base="xsd:NCName">
-                  
+                        
+      
       
       <xsd:enumeration value="BASELINE"/>
-                  
+                        
+      
       
       <xsd:enumeration value="CENTER"/>
-                  
+                        
+      
       
       <xsd:enumeration value="END"/>
-                  
+                        
+      
       
       <xsd:enumeration value="START"/>
-                  
+                        
+      
       
       <xsd:enumeration value="STRETCH"/>
-                
+                      
+    
     
     </xsd:restriction>
-          
+              
+  
   
   </xsd:simpleType>
-      
+        
+  
   
   <xsd:simpleType name="MainAxisAlignment">
-            
+                
+    
     
     <xsd:restriction base="xsd:NCName">
-                  
+                        
+      
       
       <xsd:enumeration value="CENTER"/>
-                  
+                        
+      
       
       <xsd:enumeration value="END"/>
-                  
+                        
+      
       
       <xsd:enumeration value="SPACEAROUND"/>
-                  
+                        
+      
       
       <xsd:enumeration value="SPACEBETWEEN"/>
-                  
+                        
+      
       
       <xsd:enumeration value="SPACEEVENLY"/>
-                  
+                        
+      
       
       <xsd:enumeration value="START"/>
-                
+                      
+    
     
     </xsd:restriction>
-          
+              
+  
   
   </xsd:simpleType>
-      
+        
+  
   
   <xsd:simpleType name="Axis">
-            
-    
-    <xsd:restriction base="xsd:NCName">
-                  
-      
-      <xsd:enumeration value="HORIZONTAL"/>
-                  
-      
-      <xsd:enumeration value="VERTICAL"/>
                 
     
+    
+    <xsd:restriction base="xsd:NCName">
+                        
+      
+      
+      <xsd:enumeration value="HORIZONTAL"/>
+                        
+      
+      
+      <xsd:enumeration value="VERTICAL"/>
+                      
+    
+    
     </xsd:restriction>
-          
+              
+  
   
   </xsd:simpleType>
-      
+        
+  
   
   <xsd:simpleType name="MainAxisSize">
-            
+                
+    
     
     <xsd:annotation>
-                  
+                        
+      
       
       <xsd:documentation>How much space should be occupied in the main axis.
 
 During a flex layout, available space along the main axis is allocated to children. After allocating space, there might be some remaining free space. This value controls whether to maximize or minimize the amount of free space, subject to the incoming layout constraints.</xsd:documentation>
-                
+                      
+    
     
     </xsd:annotation>
-            
+                
+    
     
     <xsd:restriction base="xsd:NCName">
-                  
+                        
+      
       
       <xsd:enumeration value="MIN"/>
-                  
+                        
+      
       
       <xsd:enumeration value="MAX"/>
-                
+                      
+    
     
     </xsd:restriction>
-          
+              
+  
   
   </xsd:simpleType>
-      
+        
+  
   
   <xsd:simpleType name="Fit">
-            
-    
-    <xsd:annotation>
-                  
-      
-      <xsd:documentation>How the child is inscribed into the available space.</xsd:documentation>
                 
     
+    
+    <xsd:annotation>
+                        
+      
+      
+      <xsd:documentation>How the child is inscribed into the available space.</xsd:documentation>
+                      
+    
+    
     </xsd:annotation>
-            
+                
+    
     
     <xsd:restriction base="xsd:NCName">
-                  
+                        
+      
       
       <xsd:enumeration value="LOOSE">
-                        
+                                
+        
         
         <xsd:annotation>
-                              
+                                        
+          
           
           <xsd:documentation>The child can be at most as large as the available space (but is allowed to be smaller).
 
 The Flexible widget assigns this kind of FlexFit to its child.</xsd:documentation>
-                            
+                                      
+        
         
         </xsd:annotation>
-                      
+                              
+      
       
       </xsd:enumeration>
-                  
+                        
+      
       
       <xsd:enumeration value="TIGHT">
-                        
+                                
+        
         
         <xsd:annotation>
-                              
+                                        
+          
           
           <xsd:documentation>The child is forced to fill the available space.
 
 The Expanded widget assigns this kind of FlexFit to its child.</xsd:documentation>
-                            
+                                      
+        
         
         </xsd:annotation>
-                      
+                              
+      
       
       </xsd:enumeration>
-                  
+                        
+      
       
       <xsd:enumeration value="NONE"/>
-                
+                      
+    
     
     </xsd:restriction>
-          
+              
+  
   
   </xsd:simpleType>
-      
+        
+  
   
   <xsd:simpleType name="Alignment">
-            
+                
+    
     
     <xsd:restriction base="xsd:NCName">
-                  
+                        
+      
       
       <xsd:enumeration value="TOP_LEFT"/>
-                  
+                        
+      
       
       <xsd:enumeration value="TOP_CENTER"/>
-                  
+                        
+      
       
       <xsd:enumeration value="TOP_RIGHT"/>
-                  
+                        
+      
       
       <xsd:enumeration value="CENTER_LEFT"/>
-                  
+                        
+      
       
       <xsd:enumeration value="CENTER"/>
-                  
+                        
+      
       
       <xsd:enumeration value="CENTER_RIGHT"/>
-                  
+                        
+      
       
       <xsd:enumeration value="BOTTOM_LEFT"/>
-                  
+                        
+      
       
       <xsd:enumeration value="BOTTOM_CENTER"/>
-                  
+                        
+      
       
       <xsd:enumeration value="BOTTOM_RIGHT"/>
-                
+                      
+    
     
     </xsd:restriction>
-          
+              
+  
   
   </xsd:simpleType>
-      
+        
+  
   
   <xsd:simpleType name="DurationUnit">
-            
+                
+    
     
     <xsd:restriction base="xsd:NCName">
-                  
+                        
+      
       
       <xsd:enumeration value="NANOSECOND"/>
-                  
+                        
+      
       
       <xsd:enumeration value="MICROSECOND"/>
-                  
+                        
+      
       
       <xsd:enumeration value="MILLISECOND"/>
-                  
+                        
+      
       
       <xsd:enumeration value="SECOND"/>
-                  
+                        
+      
       
       <xsd:enumeration value="MINUTE"/>
-                  
+                        
+      
       
       <xsd:enumeration value="HOUR"/>
-                  
+                        
+      
       
       <xsd:enumeration value="DAY"/>
-                  
+                        
+      
       
       <xsd:enumeration value="WEEK"/>
-                  
+                        
+      
       
       <xsd:enumeration value="MONTH"/>
-                  
+                        
+      
       
       <xsd:enumeration value="YEAR"/>
-                
+                      
+    
     
     </xsd:restriction>
-          
+              
+  
   
   </xsd:simpleType>
-      
+        
+  
   
   <xsd:simpleType name="PageType">
-            
+                
+    
     
     <xsd:restriction base="xsd:NCName">
-                  
+                        
+      
       
       <xsd:enumeration value="CREATE"/>
-                  
+                        
+      
       
       <xsd:enumeration value="UPDATE"/>
-                  
+                        
+      
       
       <xsd:enumeration value="VIEW"/>
-                  
+                        
+      
       
       <xsd:enumeration value="TABLE"/>
-                  
+                        
+      
       
       <xsd:enumeration value="CUSTOM"/>
-                  
+                        
+      
       
       <xsd:enumeration value="OPERATION_INPUT"/>
-                  
+                        
+      
       
       <xsd:enumeration value="OPERATION_OUTPUT"/>
-                  
+                        
+      
       
       <xsd:enumeration value="DASHBOARD"/>
-                  
+                        
+      
       
       <xsd:enumeration value="OPERATION_FAULT"/>
-                
+                      
+    
     
     </xsd:restriction>
-          
+              
+  
   
   </xsd:simpleType>
-      
+        
+  
   
   <xsd:simpleType name="Stretch">
-            
+                
+    
     
     <xsd:restriction base="xsd:NCName">
-                  
+                        
+      
       
       <xsd:enumeration value="NONE"/>
-                  
+                        
+      
       
       <xsd:enumeration value="HORIZONTAL"/>
-                  
+                        
+      
       
       <xsd:enumeration value="VERTICAL"/>
-                  
+                        
+      
       
       <xsd:enumeration value="BOTH"/>
-                
+                      
+    
     
     </xsd:restriction>
-          
+              
+  
   
   </xsd:simpleType>
-      
+        
+  
   
   <xsd:simpleType name="ConfirmationType">
-            
+                
+    
     
     <xsd:restriction base="xsd:NCName">
-                  
+                        
+      
       
       <xsd:enumeration value="NONE"/>
-                  
+                        
+      
       
       <xsd:enumeration value="CONDITIONAL"/>
-                  
+                        
+      
       
       <xsd:enumeration value="MANDATORY"/>
-                
+                      
+    
     
     </xsd:restriction>
-          
+              
+  
   
   </xsd:simpleType>
-      
+        
+  
   
   <xsd:complexType abstract="true" name="NamedElement">
-            
-    
-    <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                  
-      
-      <xsd:element ref="xmi:Extension"/>
                 
     
+    
+    <xsd:choice maxOccurs="unbounded" minOccurs="0">
+                        
+      
+      
+      <xsd:element ref="xmi:Extension"/>
+                      
+    
+    
     </xsd:choice>
-            
+                
+    
     
     <xsd:attribute ref="xmi:id"/>
-            
+                
+    
     
     <xsd:attributeGroup ref="xmi:ObjectAttribs"/>
-            
+                
+    
     
     <xsd:attribute name="name" type="xsd:string" use="required"/>
-            
+                
+    
     
     <xsd:attribute name="sourceId" type="xsd:string"/>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="NamedElement" type="ui:NamedElement"/>
-      
+        
+  
   
   <xsd:complexType name="Container">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:VisualElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="children" type="ui:VisualElement"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Container" type="ui:Container"/>
-      
+        
+  
   
   <xsd:complexType name="Flex">
-            
+                
+    
     
     <xsd:annotation>
-                  
+                        
+      
       
       <xsd:documentation>Layout for a Flex proceeds in six steps:
 
@@ -410,58 +542,76 @@ The cross axis extent of the Flex is the maximum cross axis extent of the childr
 The main axis extent of the Flex is determined by the mainAxisSize property. If the mainAxisSize property is MainAxisSize.max, then the main axis extent of the Flex is the max extent of the incoming main axis constraints. If the mainAxisSize property is MainAxisSize.min, then the main axis extent of the Flex is the sum of the main axis extents of the children (subject to the incoming constraints).
 Determine the position for each child according to the mainAxisAlignment and the crossAxisAlignment. For example, if the mainAxisAlignment is MainAxisAlignment.spaceBetween, any main axis space that has not been allocated to children is divided evenly and placed between the children.
 </xsd:documentation>
-                
+                      
+    
     
     </xsd:annotation>
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Container">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="dataElement" type="data:DataElement"/>
-                              
+                                        
+          
           
           <xsd:element name="frame" type="ui:Frame"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="direction" type="ui:Axis" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="mainAxisAlignment" type="ui:MainAxisAlignment" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="crossAxisAlignment" type="ui:CrossAxisAlignment" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="mainAxisSize" type="ui:MainAxisSize" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="dataElement" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Flex" type="ui:Flex">
-            
+                
+    
     
     <xsd:annotation>
-                  
+                        
+      
       
       <xsd:documentation>Layout for a Flex proceeds in six steps:
 
@@ -472,1716 +622,2287 @@ The cross axis extent of the Flex is the maximum cross axis extent of the childr
 The main axis extent of the Flex is determined by the mainAxisSize property. If the mainAxisSize property is MainAxisSize.max, then the main axis extent of the Flex is the max extent of the incoming main axis constraints. If the mainAxisSize property is MainAxisSize.min, then the main axis extent of the Flex is the sum of the main axis extents of the children (subject to the incoming constraints).
 Determine the position for each child according to the mainAxisAlignment and the crossAxisAlignment. For example, if the mainAxisAlignment is MainAxisAlignment.spaceBetween, any main axis space that has not been allocated to children is divided evenly and placed between the children.
 </xsd:documentation>
-                
+                      
+    
     
     </xsd:annotation>
-          
+              
+  
   
   </xsd:element>
-      
+        
+  
   
   <xsd:complexType name="Spacer">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:VisualElement"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:VisualElement"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Spacer" type="ui:Spacer"/>
-      
+        
+  
   
   <xsd:complexType name="List">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Container"/>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="List" type="ui:List"/>
-      
+        
+  
   
   <xsd:complexType name="Size">
-            
-    
-    <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                  
-      
-      <xsd:element ref="xmi:Extension"/>
                 
     
+    
+    <xsd:choice maxOccurs="unbounded" minOccurs="0">
+                        
+      
+      
+      <xsd:element ref="xmi:Extension"/>
+                      
+    
+    
     </xsd:choice>
-            
+                
+    
     
     <xsd:attribute ref="xmi:id"/>
-            
+                
+    
     
     <xsd:attributeGroup ref="xmi:ObjectAttribs"/>
-            
+                
+    
     
     <xsd:attribute name="width" type="xsd:string"/>
-            
+                
+    
     
     <xsd:attribute name="height" type="xsd:string"/>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Size" type="ui:Size"/>
-      
+        
+  
   
   <xsd:complexType name="VisualElement">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:NamedElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="icon" type="ui:Icon"/>
-                              
+                                        
+          
           
           <xsd:element name="size" type="ui:Size"/>
-                              
+                                        
+          
           
           <xsd:element name="sizeconstraint" type="ui:SizeConstraint"/>
-                              
+                                        
+          
           
           <xsd:element name="align" type="ui:Align"/>
-                              
+                                        
+          
           
           <xsd:element name="padding" type="ui:Padding"/>
-                              
+                                        
+          
           
           <xsd:element name="margin" type="ui:Margin"/>
-                              
+                                        
+          
           
           <xsd:element name="enabledBy" type="data:AttributeType"/>
-                              
+                                        
+          
           
           <xsd:element name="hideBy" type="data:AttributeType"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="label" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="showLabel" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="showIcon" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="fit" type="ui:Fit"/>
-                        
+                                
+        
         
         <xsd:attribute name="col" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="row" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="disabled" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="stretch" type="ui:Stretch" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="isInCard" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="enabledBy" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="hideBy" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="VisualElement" type="ui:VisualElement"/>
-      
+        
+  
   
   <xsd:complexType name="Icon">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:NamedElement"/>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Icon" type="ui:Icon"/>
-      
+        
+  
   
   <xsd:complexType name="TabController">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:VisualElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="tabs" type="ui:Tab"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="controllerRow" type="xsd:string" use="required"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="TabController" type="ui:TabController"/>
-      
+        
+  
   
   <xsd:complexType name="Tab">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:NamedElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="element" type="ui:VisualElement"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Tab" type="ui:Tab"/>
-      
+        
+  
   
   <xsd:complexType name="SizeConstraint">
-            
-    
-    <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                  
-      
-      <xsd:element ref="xmi:Extension"/>
                 
     
+    
+    <xsd:choice maxOccurs="unbounded" minOccurs="0">
+                        
+      
+      
+      <xsd:element ref="xmi:Extension"/>
+                      
+    
+    
     </xsd:choice>
-            
+                
+    
     
     <xsd:attribute ref="xmi:id"/>
-            
+                
+    
     
     <xsd:attributeGroup ref="xmi:ObjectAttribs"/>
-            
+                
+    
     
     <xsd:attribute name="minWidth" type="xsd:string"/>
-            
+                
+    
     
     <xsd:attribute name="minHeight" type="xsd:string"/>
-            
+                
+    
     
     <xsd:attribute name="maxWidth" type="xsd:string"/>
-            
+                
+    
     
     <xsd:attribute name="maxHeight" type="xsd:string"/>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="SizeConstraint" type="ui:SizeConstraint"/>
-      
+        
+  
   
   <xsd:complexType name="Align">
-            
-    
-    <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                  
-      
-      <xsd:element ref="xmi:Extension"/>
                 
     
+    
+    <xsd:choice maxOccurs="unbounded" minOccurs="0">
+                        
+      
+      
+      <xsd:element ref="xmi:Extension"/>
+                      
+    
+    
     </xsd:choice>
-            
+                
+    
     
     <xsd:attribute ref="xmi:id"/>
-            
+                
+    
     
     <xsd:attributeGroup ref="xmi:ObjectAttribs"/>
-            
+                
+    
     
     <xsd:attribute name="alignment" type="ui:Alignment" use="required"/>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Align" type="ui:Align"/>
-      
+        
+  
   
   <xsd:complexType name="Padding">
-            
-    
-    <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                  
-      
-      <xsd:element ref="xmi:Extension"/>
                 
     
+    
+    <xsd:choice maxOccurs="unbounded" minOccurs="0">
+                        
+      
+      
+      <xsd:element ref="xmi:Extension"/>
+                      
+    
+    
     </xsd:choice>
-            
+                
+    
     
     <xsd:attribute ref="xmi:id"/>
-            
+                
+    
     
     <xsd:attributeGroup ref="xmi:ObjectAttribs"/>
-            
+                
+    
     
     <xsd:attribute name="left" type="xsd:string" use="required"/>
-            
+                
+    
     
     <xsd:attribute name="top" type="xsd:string" use="required"/>
-            
+                
+    
     
     <xsd:attribute name="right" type="xsd:string" use="required"/>
-            
+                
+    
     
     <xsd:attribute name="bottom" type="xsd:string" use="required"/>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Padding" type="ui:Padding"/>
-      
+        
+  
   
   <xsd:complexType name="Margin">
-            
-    
-    <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                  
-      
-      <xsd:element ref="xmi:Extension"/>
                 
     
+    
+    <xsd:choice maxOccurs="unbounded" minOccurs="0">
+                        
+      
+      
+      <xsd:element ref="xmi:Extension"/>
+                      
+    
+    
     </xsd:choice>
-            
+                
+    
     
     <xsd:attribute ref="xmi:id"/>
-            
+                
+    
     
     <xsd:attributeGroup ref="xmi:ObjectAttribs"/>
-            
+                
+    
     
     <xsd:attribute name="left" type="xsd:string" use="required"/>
-            
+                
+    
     
     <xsd:attribute name="top" type="xsd:string" use="required"/>
-            
+                
+    
     
     <xsd:attribute name="right" type="xsd:string" use="required"/>
-            
+                
+    
     
     <xsd:attribute name="bottom" type="xsd:string" use="required"/>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Margin" type="ui:Margin"/>
-      
+        
+  
   
   <xsd:complexType name="Table">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:VisualElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="dataElement" type="data:DataElement"/>
-                              
+                                        
+          
           
           <xsd:element name="detail" type="ui:PageDefinition"/>
-                              
+                                        
+          
           
           <xsd:element name="columns" type="ui:VisualElement"/>
-                              
+                                        
+          
           
           <xsd:element name="rowActions" type="ui:Action"/>
-                              
+                                        
+          
           
           <xsd:element name="filters" type="ui:Filter"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="dataElement" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="detail" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Table" type="ui:Table"/>
-      
+        
+  
   
   <xsd:complexType abstract="true" name="Input">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:VisualElement">
-                        
-        
-        <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
-          
-          <xsd:element name="attributeType" type="data:AttributeType"/>
-                            
-        
-        </xsd:choice>
-                        
-        
-        <xsd:attribute name="attributeType" type="xsd:string"/>
-                      
-      
-      </xsd:extension>
                 
     
-    </xsd:complexContent>
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:VisualElement">
+                                
+        
+        
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+                                        
           
+          
+          <xsd:element name="attributeType" type="data:AttributeType"/>
+                                      
+        
+        
+        </xsd:choice>
+                                
+        
+        
+        <xsd:attribute name="attributeType" type="xsd:string"/>
+                              
+      
+      
+      </xsd:extension>
+                      
+    
+    
+    </xsd:complexContent>
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Input" type="ui:Input"/>
-      
+        
+  
   
   <xsd:complexType name="Text">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:VisualElement">
-                        
+                                
+        
         
         <xsd:attribute name="text" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Text" type="ui:Text"/>
-      
+        
+  
   
   <xsd:complexType name="Divider">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:VisualElement"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:VisualElement"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Divider" type="ui:Divider"/>
-      
+        
+  
   
   <xsd:complexType name="EnumerationRadio">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:Input">
-                        
-        
-        <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
-          
-          <xsd:element name="options" type="ui:Option"/>
-                            
-        
-        </xsd:choice>
-                      
-      
-      </xsd:extension>
                 
     
-    </xsd:complexContent>
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:Input">
+                                
+        
+        
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+                                        
           
+          
+          <xsd:element name="options" type="ui:Option"/>
+                                      
+        
+        
+        </xsd:choice>
+                              
+      
+      
+      </xsd:extension>
+                      
+    
+    
+    </xsd:complexContent>
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="EnumerationRadio" type="ui:EnumerationRadio"/>
-      
+        
+  
   
   <xsd:complexType name="Option">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:NamedElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="enumerationMember" type="data:EnumerationMember"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="selected" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="enumerationMember" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Option" type="ui:Option"/>
-      
+        
+  
   
   <xsd:complexType name="TextInput">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Input">
-                        
+                                
+        
         
         <xsd:attribute name="mask" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="regexp" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="maxLength" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="TextInput" type="ui:TextInput"/>
-      
+        
+  
   
   <xsd:complexType name="TextArea">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Input">
-                        
+                                
+        
         
         <xsd:attribute name="maxLength" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="lines" type="xsd:string" use="required"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="TextArea" type="ui:TextArea"/>
-      
+        
+  
   
   <xsd:complexType name="NumericInput">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:Input"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:Input"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="NumericInput" type="ui:NumericInput"/>
-      
+        
+  
   
   <xsd:complexType name="Checkbox">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Input">
-                        
+                                
+        
         
         <xsd:attribute name="checked" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Checkbox" type="ui:Checkbox"/>
-      
+        
+  
   
   <xsd:complexType name="Switch">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Input">
-                        
+                                
+        
         
         <xsd:attribute name="switched" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Switch" type="ui:Switch"/>
-      
+        
+  
   
   <xsd:complexType name="PageDefinition">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:NamedElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="dataElement" type="data:DataElement"/>
-                              
+                                        
+          
           
           <xsd:element name="icon" type="ui:Icon"/>
-                              
+                                        
+          
           
           <xsd:element name="containers" type="ui:PageContainer"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="dataElement" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="label" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="showLabel" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="showIcon" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="pageType" type="ui:PageType" use="required"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="PageDefinition" type="ui:PageDefinition"/>
-      
+        
+  
   
   <xsd:complexType name="Application">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:NamedElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="navigationController" type="ui:NavigationController"/>
-                              
+                                        
+          
           
           <xsd:element name="dashboard" type="ui:PageDefinition"/>
-                              
+                                        
+          
           
           <xsd:element name="pages" type="ui:PageDefinition"/>
-                              
+                                        
+          
           
           <xsd:element name="dataElements" type="data:DataElement"/>
-                              
+                                        
+          
           
           <xsd:element name="dataTypes" type="data:DataType"/>
-                              
+                                        
+          
           
           <xsd:element name="layoutTypes" type="ui:LayoutType"/>
-                              
+                                        
+          
           
           <xsd:element name="actor" type="data:ClassType"/>
-                              
+                                        
+          
           
           <xsd:element name="principal" type="data:ClassType"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="dashboard" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="actor" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="principal" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Application" type="ui:Application"/>
-      
+        
+  
   
   <xsd:complexType name="NavigationController">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:NamedElement">
-                        
-        
-        <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
-          
-          <xsd:element name="items" type="ui:NavigationItem"/>
-                            
-        
-        </xsd:choice>
-                      
-      
-      </xsd:extension>
                 
     
-    </xsd:complexContent>
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:NamedElement">
+                                
+        
+        
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+                                        
           
+          
+          <xsd:element name="items" type="ui:NavigationItem"/>
+                                      
+        
+        
+        </xsd:choice>
+                              
+      
+      
+      </xsd:extension>
+                      
+    
+    
+    </xsd:complexContent>
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="NavigationController" type="ui:NavigationController"/>
-      
+        
+  
   
   <xsd:complexType name="NavigationItem">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:NamedElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="icon" type="ui:Icon"/>
-                              
+                                        
+          
           
           <xsd:element name="items" type="ui:NavigationItem"/>
-                              
+                                        
+          
           
           <xsd:element name="target" type="ui:PageDefinition"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="label" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="showLabel" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="showIcon" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="target" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="NavigationItem" type="ui:NavigationItem"/>
-      
+        
+  
   
   <xsd:complexType name="PasswordInput">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Input">
-                        
+                                
+        
         
         <xsd:attribute name="maxLength" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="PasswordInput" type="ui:PasswordInput"/>
-      
+        
+  
   
   <xsd:complexType name="DateInput">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Input"/>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="DateInput" type="ui:DateInput"/>
-      
+        
+  
   
   <xsd:complexType name="DateTimeInput">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Input">
-                        
+                                
+        
         
         <xsd:attribute name="baseUnit" type="ui:DurationUnit"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="DateTimeInput" type="ui:DateTimeInput"/>
-      
+        
+  
   
   <xsd:complexType name="Formatted">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:VisualElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="attributeType" type="data:AttributeType"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="format" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="attributeType" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Formatted" type="ui:Formatted"/>
-      
+        
+  
   
   <xsd:complexType name="Button">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:VisualElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="dataElement" type="data:DataElement"/>
-                              
+                                        
+          
           
           <xsd:element name="action" type="ui:Action"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="dataElement" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Button" type="ui:Button"/>
-      
+        
+  
   
   <xsd:complexType abstract="true" name="Action">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:LabeledElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="dataElement" type="data:DataElement"/>
-                              
+                                        
+          
           
           <xsd:element name="confirmationCondition" type="data:AttributeType"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="isNested" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="confirmationType" type="ui:ConfirmationType" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="confirmationMessage" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="isTransient" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="dataElement" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="confirmationCondition" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Action" type="ui:Action"/>
-      
+        
+  
   
   <xsd:complexType abstract="true" name="PageAction">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Action">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="target" type="ui:PageDefinition"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="target" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="PageAction" type="ui:PageAction"/>
-      
+        
+  
   
   <xsd:complexType name="BackAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:Action"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:Action"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="BackAction" type="ui:BackAction"/>
-      
+        
+  
   
   <xsd:complexType name="SaveAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:Action"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:Action"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="SaveAction" type="ui:SaveAction"/>
-      
+        
+  
   
   <xsd:complexType name="RemoveAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:Action"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:Action"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="RemoveAction" type="ui:RemoveAction"/>
-      
+        
+  
   
   <xsd:complexType name="AddAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:Action"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:Action"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="AddAction" type="ui:AddAction"/>
-      
+        
+  
   
   <xsd:complexType name="CreateAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:PageAction"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:PageAction"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="CreateAction" type="ui:CreateAction"/>
-      
+        
+  
   
   <xsd:complexType name="EditAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:PageAction"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:PageAction"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="EditAction" type="ui:EditAction"/>
-      
+        
+  
   
   <xsd:complexType name="ViewAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:PageAction"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:PageAction"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="ViewAction" type="ui:ViewAction"/>
-      
+        
+  
   
   <xsd:complexType name="LayoutType">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:NamedElement">
-                        
+                                
+        
         
         <xsd:attribute name="cols" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="minimumResolution" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="maximumResolution" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="original" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="menuCollapsed" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="default" type="xsd:string" use="required"/>
-                        
+                                
+        
         
         <xsd:attribute name="rowHeight" type="xsd:string" use="required"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="LayoutType" type="ui:LayoutType"/>
-      
+        
+  
   
   <xsd:complexType name="PageContainer">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Flex">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="layoutType" type="ui:LayoutType"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="layoutType" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="PageContainer" type="ui:PageContainer"/>
-      
+        
+  
   
   <xsd:complexType name="CallOperationAction">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Action">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="inputParameterPage" type="ui:PageDefinition"/>
-                              
+                                        
+          
           
           <xsd:element name="outputParameterPage" type="ui:PageDefinition"/>
-                              
+                                        
+          
           
           <xsd:element name="operation" type="data:OperationType"/>
-                              
+                                        
+          
           
           <xsd:element name="faultParameterPages" type="ui:PageDefinition"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="inputParameterPage" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="outputParameterPage" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="operation" type="xsd:string"/>
-                        
+                                
+        
         
         <xsd:attribute name="faultParameterPages" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="CallOperationAction" type="ui:CallOperationAction"/>
-      
+        
+  
   
   <xsd:complexType name="DeleteAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:Action"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:Action"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="DeleteAction" type="ui:DeleteAction"/>
-      
+        
+  
   
   <xsd:complexType name="SetAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:Action"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:Action"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="SetAction" type="ui:SetAction"/>
-      
+        
+  
   
   <xsd:complexType name="UnsetAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:Action"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:Action"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="UnsetAction" type="ui:UnsetAction"/>
-      
+        
+  
   
   <xsd:complexType abstract="true" name="OperationParameterOrRelationDataElement">
-            
+                
+    
     
     <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                  
+                        
+      
       
       <xsd:element name="dataElement" type="data:DataElement"/>
-                  
+                        
+      
       
       <xsd:element ref="xmi:Extension"/>
-                
+                      
+    
     
     </xsd:choice>
-            
+                
+    
     
     <xsd:attribute ref="xmi:id"/>
-            
+                
+    
     
     <xsd:attributeGroup ref="xmi:ObjectAttribs"/>
-            
+                
+    
     
     <xsd:attribute name="dataElement" type="xsd:string"/>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="OperationParameterOrRelationDataElement" type="ui:OperationParameterOrRelationDataElement"/>
-      
+        
+  
   
   <xsd:complexType name="NavigationToPageAction">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:PageAction"/>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="NavigationToPageAction" type="ui:NavigationToPageAction"/>
-      
+        
+  
   
   <xsd:complexType name="EnumerationCombo">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Input">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="options" type="ui:Option"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="EnumerationCombo" type="ui:EnumerationCombo"/>
-      
+        
+  
   
   <xsd:complexType name="IconImage">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:VisualElement"/>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="IconImage" type="ui:IconImage"/>
-      
+        
+  
   
   <xsd:complexType name="Label">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:VisualElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="iconMargin" type="ui:Margin"/>
-                              
+                                        
+          
           
           <xsd:element name="labelMargin" type="ui:Margin"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Label" type="ui:Label"/>
-      
+        
+  
   
   <xsd:complexType name="Link">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:VisualElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="dataElement" type="data:DataElement"/>
-                              
+                                        
+          
           
           <xsd:element name="actions" type="ui:Action"/>
-                              
+                                        
+          
           
           <xsd:element name="parts" type="ui:VisualElement"/>
-                              
+                                        
+          
           
           <xsd:element name="filters" type="ui:Filter"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="dataElement" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Link" type="ui:Link"/>
-      
+        
+  
   
   <xsd:complexType name="RefreshAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:Action"/>
                 
     
+    
+    <xsd:complexContent>
+                        
+      
+      
+      <xsd:extension base="ui:Action"/>
+                      
+    
+    
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="RefreshAction" type="ui:RefreshAction"/>
-      
+        
+  
   
   <xsd:complexType name="FilterAction">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:Action"/>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="FilterAction" type="ui:FilterAction"/>
-      
+        
+  
   
   <xsd:complexType name="Filter">
-            
+                
+    
     
     <xsd:complexContent>
-                  
+                        
+      
       
       <xsd:extension base="ui:VisualElement">
-                        
+                                
+        
         
         <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                              
+                                        
+          
           
           <xsd:element name="attributeType" type="data:AttributeType"/>
-                            
+                                      
+        
         
         </xsd:choice>
-                        
+                                
+        
         
         <xsd:attribute name="attributeType" type="xsd:string"/>
-                      
+                              
+      
       
       </xsd:extension>
-                
+                      
+    
     
     </xsd:complexContent>
-          
+              
+  
   
   </xsd:complexType>
-      
+        
+  
   
   <xsd:element name="Filter" type="ui:Filter"/>
-      
+        
+  
   
   <xsd:complexType abstract="true" name="LabeledElement">
-            
+                
+    
     
     <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                  
+                        
+      
       
       <xsd:element name="icon" type="ui:Icon"/>
-                  
+                        
+      
       
       <xsd:element ref="xmi:Extension"/>
-                
+                      
+    
     
     </xsd:choice>
-            
+                
+    
     
     <xsd:attribute ref="xmi:id"/>
-            
+                
+    
     
     <xsd:attributeGroup ref="xmi:ObjectAttribs"/>
-            
+                
+    
     
     <xsd:attribute name="label" type="xsd:string"/>
-            
-    
-    <xsd:attribute name="showLabel" type="xsd:string" use="required"/>
-            
-    
-    <xsd:attribute name="showIcon" type="xsd:string" use="required"/>
-          
-  
-  </xsd:complexType>
-      
-  
-  <xsd:element name="LabeledElement" type="ui:LabeledElement"/>
-      
-  
-  <xsd:complexType name="Frame">
-            
-    
-    <xsd:choice maxOccurs="unbounded" minOccurs="0">
-                  
-      
-      <xsd:element name="margin" type="ui:Margin"/>
-                  
-      
-      <xsd:element ref="xmi:Extension"/>
                 
     
-    </xsd:choice>
-            
     
-    <xsd:attribute ref="xmi:id"/>
-            
+    <xsd:attribute name="showLabel" type="xsd:string" use="required"/>
+                
     
-    <xsd:attributeGroup ref="xmi:ObjectAttribs"/>
-            
     
-    <xsd:attribute name="elevation" type="xsd:string" use="required"/>
-            
-    
-    <xsd:attribute name="radius" type="xsd:string" use="required"/>
-          
+    <xsd:attribute name="showIcon" type="xsd:string" use="required"/>
+              
+  
   
   </xsd:complexType>
+        
+  
+  
+  <xsd:element name="LabeledElement" type="ui:LabeledElement"/>
+        
+  
+  
+  <xsd:complexType name="Frame">
+                
+    
+    
+    <xsd:choice maxOccurs="unbounded" minOccurs="0">
+                        
       
+      
+      <xsd:element name="margin" type="ui:Margin"/>
+                        
+      
+      
+      <xsd:element ref="xmi:Extension"/>
+                      
+    
+    
+    </xsd:choice>
+                
+    
+    
+    <xsd:attribute ref="xmi:id"/>
+                
+    
+    
+    <xsd:attributeGroup ref="xmi:ObjectAttribs"/>
+                
+    
+    
+    <xsd:attribute name="elevation" type="xsd:string" use="required"/>
+                
+    
+    
+    <xsd:attribute name="radius" type="xsd:string" use="required"/>
+              
+  
+  
+  </xsd:complexType>
+        
+  
   
   <xsd:element name="Frame" type="ui:Frame"/>
-    
+      
+
 
 </xsd:schema>

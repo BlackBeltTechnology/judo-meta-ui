@@ -7,16 +7,23 @@ import hu.blackbelt.judo.meta.ui.Container;
 import hu.blackbelt.judo.meta.ui.CrossAxisAlignment;
 import hu.blackbelt.judo.meta.ui.Flex;
 import hu.blackbelt.judo.meta.ui.LayoutType;
+import hu.blackbelt.judo.meta.ui.Link;
 import hu.blackbelt.judo.meta.ui.MainAxisAlignment;
+import hu.blackbelt.judo.meta.ui.MaskRelation;
 import hu.blackbelt.judo.meta.ui.PageContainer;
 import hu.blackbelt.judo.meta.ui.PageDefinition;
 import hu.blackbelt.judo.meta.ui.Spacer;
 import hu.blackbelt.judo.meta.ui.TabController;
+import hu.blackbelt.judo.meta.ui.Table;
 import hu.blackbelt.judo.meta.ui.VisualElement;
+import hu.blackbelt.judo.meta.ui.data.AttributeType;
+import hu.blackbelt.judo.meta.ui.data.DataElement;
+import hu.blackbelt.judo.meta.ui.data.RelationType;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -34,6 +41,8 @@ public class UiUtils {
 
     private static final Logger log = LoggerFactory.getLogger(UiUtils.class);
     public static final double EPSILON = 0.01;
+    public static final String MASK = "Mask";
+    public static final String MASK_RELATION = "MaskRelation";
     public static final String SPACER = "Spacer";
     public static final String WRAPPER = "Wrapper";
     public static final String INNER = "Inner";
@@ -540,5 +549,143 @@ public class UiUtils {
         final Iterable<Notifier> uiContents = resourceSet::getAllContents;
         return StreamSupport.stream(uiContents.spliterator(), true).filter(e -> clazz.isAssignableFrom(e.getClass()))
                 .map(e -> (T) e);
+    }
+    
+    public static void addAttributeToPageMask(PageDefinition page, AttributeType attribute) {
+    	if (page == null) return;
+    	
+    	if (page.getMask() == null) {
+    		page.setMask(
+				newMaskBuilder()
+					.withName(anchor(page.getName(), MASK))
+					.withAttributeTypes(attribute)
+					.build()
+			);
+    		return;
+    	}
+    	
+    	if (!page.getMask().getAttributeTypes().contains(attribute)) {
+        	page.getMask().getAttributeTypes().add(attribute);
+    	}
+    }
+    
+    public static void addAttributeToPageMaskRelation(final PageDefinition page, final RelationType relation, final List<AttributeType> attributes) {
+    	if (page == null || relation == null) return;
+    	
+    	if (page.getMask() == null) {
+    		
+    		page.setMask(
+				newMaskBuilder()
+					.withName(anchor(page.getName(), MASK))
+					.withMaskRelations(
+						newMaskRelationBuilder()
+							.withName(anchor(relation.getName(), MASK_RELATION))
+		    				.withRelationType(relation)
+		    				.withAttributeTypes(attributes)
+		    				.build()
+					)
+					.build()
+			);
+    		return;
+    	}
+    	
+    	MaskRelation targetMaskRelation =
+    			page.getMask().getMaskRelations().stream()
+	    			.filter(maskRelation -> relation.equals(maskRelation.getRelationType()))
+	    			.findFirst()
+	    			.orElse(null);
+    	
+    	if (targetMaskRelation == null) {
+        	
+    		targetMaskRelation = newMaskRelationBuilder()
+    				.withName(anchor(relation.getName(), MASK_RELATION))
+    				.withRelationType(relation)
+    				.withAttributeTypes(attributes)
+    				.build();
+    		
+        	page.getMask().getMaskRelations().add(targetMaskRelation);
+    	}
+    	
+    }
+    
+    public static String getFormattedStringForPageDefinition(final PageDefinition page) {
+    	if (page.getMask() == null) return null;
+    	
+    	String formattedMask = "{";
+    	
+    	formattedMask += getFormattedMaskAttributes(page.getMask().getAttributeTypes());
+    	
+    	if (page.getMask().getMaskRelations().isEmpty()) {
+    		formattedMask += "}";
+    		return formattedMask;
+    	} else {
+    		formattedMask += ",";
+    	}
+    	
+    	for(int i=0; i < page.getMask().getMaskRelations().size(); i++) {
+    		formattedMask += page.getMask().getMaskRelations().get(i).getRelationType().getName();
+    		
+    		formattedMask += "{";
+    		formattedMask += getFormattedMaskAttributes(page.getMask().getMaskRelations().get(i).getAttributeTypes());
+    		formattedMask += "}";
+    		
+    		if (i != page.getMask().getMaskRelations().size()) {
+    			formattedMask += ",";
+    		}
+    	}
+    	
+    	formattedMask += "}";
+    	return formattedMask;
+    }
+    
+    public static String getFormattedStringForTable(final Table table) {
+    	if (table.getPageDefinition().getMask() == null) return null;
+    	
+    	MaskRelation targetMaskRelation =
+    			table.getPageDefinition().getMask().getMaskRelations().stream()
+	    			.filter(maskRelation -> ((RelationType) table.getDataElement()).equals(maskRelation.getRelationType()))
+	    			.findFirst()
+	    			.orElse(null);
+    	
+    	if (targetMaskRelation == null) return null;
+    	
+    	String formattedMask = "{";
+    	
+    	formattedMask += getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+    	
+    	formattedMask += "}";
+    	return formattedMask;
+    }
+    
+    public static String getFormattedStringForLink(final Link link) {
+    	if (link.getPageDefinition().getMask() == null) return null;
+    	
+    	MaskRelation targetMaskRelation =
+    			link.getPageDefinition().getMask().getMaskRelations().stream()
+	    			.filter(maskRelation -> ((RelationType) link.getDataElement()).equals(maskRelation.getRelationType()))
+	    			.findFirst()
+	    			.orElse(null);
+    	
+    	if (targetMaskRelation == null) return null;
+    	
+    	String formattedMask = "{";
+    	
+    	formattedMask += getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+    	
+    	formattedMask += "}";
+    	return formattedMask;
+    }
+    
+    private static String getFormattedMaskAttributes(final List<AttributeType> attributes) {
+    	String formattedAttributes = "";
+    	
+    	for(int i=0; i < attributes.size(); i++) {
+    		formattedAttributes += attributes.get(i).getName();
+    		if (i != attributes.size()) {
+    			formattedAttributes += ",";
+    		}
+    	}
+    	
+    	return formattedAttributes;
     }
 }
