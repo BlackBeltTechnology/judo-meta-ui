@@ -1,0 +1,27 @@
+context UI!ui::Button {
+	
+	guard: self.getPage().isDefined()
+	
+    constraint ActionIsValid {
+        check: self.getPage().actions.contains(self.action)
+        message: "Action of button " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
+    }
+    
+    constraint PopupActionItemsAreValid {
+        guard: self.action.isKindOf(UI!ui::PopupAction)
+        check: self.action.items.forAll(i | self.getPage().actions.contains(i))
+        message: "Actions of popup action button " + self.getFQName() + " must belong to " + self.getPage().getFQName()
+    }
+    
+    constraint PopupActionItemsAreValidKind {
+        guard: self.action.isKindOf(UI!ui::PopupAction)
+        check: not self.action.items.exists(a | a.isKindOf(UI!ui::PopupAction))
+        message: "Actions of popup action button " + self.getFQName() + " cannot have popup actions as items."
+    }
+    
+    critique PopupActionItemsAreDefined {
+        guard: self.action.isKindOf(UI!ui::PopupAction)
+        check: not self.action.items.isEmpty()
+        message: "Popup action of button " + self.getFQName() + " should have at least one item"
+    }
+}

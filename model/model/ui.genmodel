@@ -83,6 +83,13 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ConfirmationType/CONDITIONAL"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ConfirmationType/MANDATORY"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//ActionType">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ActionType/PAGE"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ActionType/TABLE"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ActionType/ROW"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ActionType/LINK"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ActionType/BUTTON"/>
+    </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/sourceId"/>
@@ -185,6 +192,7 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Table/detail"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/columns"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/rowActions"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/actions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/filters"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Input">
@@ -220,7 +228,7 @@
     <genClasses ecoreClass="ui.ecore#//PageDefinition">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/containers"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/pageType"/>
-      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/pageActions"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/actions"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCreate"
           body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeUpdate"
@@ -237,6 +245,10 @@
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeDashboard"
           body="return hu.blackbelt.judo.meta.ui.PageType.DASHBOARD.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getTables" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(this.eAllContents(), java.util.Spliterator.ORDERED), false)&#xD;&#xA;    .filter(o -> hu.blackbelt.judo.meta.ui.Table.class.equals(o.eClass().getInstanceClass()))&#xD;&#xA;    .map(d -> (hu.blackbelt.judo.meta.ui.Table) d) &#xD;&#xA;    .collect(java.util.stream.Collectors.toList()));"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getLinks" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(this.eAllContents(), java.util.Spliterator.ORDERED), false)&#xD;&#xA;    .filter(o -> hu.blackbelt.judo.meta.ui.Link.class.equals(o.eClass().getInstanceClass()))&#xD;&#xA;    .map(d -> (hu.blackbelt.judo.meta.ui.Link) d) &#xD;&#xA;    .collect(java.util.stream.Collectors.toList()));"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getButtons" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(this.eAllContents(), java.util.Spliterator.ORDERED), false)&#xD;&#xA;    .filter(o -> hu.blackbelt.judo.meta.ui.Button.class.equals(o.eClass().getInstanceClass()))&#xD;&#xA;    .map(d -> (hu.blackbelt.judo.meta.ui.Button) d) &#xD;&#xA;    .collect(java.util.stream.Collectors.toList()));"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getPageActions" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(this.getActions().stream()&#xA;&#x9;.filter(a -> hu.blackbelt.judo.meta.ui.ActionType.PAGE.equals(a.getType()))&#xA;&#x9;.collect(java.util.stream.Collectors.toList())&#xA;);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Application">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/navigationController"/>
@@ -285,6 +297,8 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/confirmationType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/confirmationMessage"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/isTransient"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/placement"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/type"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsBackAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.BackAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsAddAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.AddAction);"/>
@@ -308,6 +322,9 @@
       <genOperations ecoreOperation="ui.ecore#//Action/getIsRefreshAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.RefreshAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsFilterAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.FilterAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsPopupAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.PopupAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveCreateAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveCreateAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveEditAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveEditAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveInputAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveInputAction);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//PageAction">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageAction/target"/>
@@ -345,17 +362,17 @@
     <genClasses ecoreClass="ui.ecore#//DeleteAction"/>
     <genClasses ecoreClass="ui.ecore#//SetAction"/>
     <genClasses ecoreClass="ui.ecore#//UnsetAction"/>
-    <genClasses ecoreClass="ui.ecore#//OperationParameterOrRelationDataElement">
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//OperationParameterOrRelationDataElement/dataElement"/>
-      <genOperations ecoreOperation="ui.ecore#//OperationParameterOrRelationDataElement/getRelationType"
+    <genClasses ecoreClass="ui.ecore#//ReferenceTypedVisualElement">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ReferenceTypedVisualElement/dataElement"/>
+      <genOperations ecoreOperation="ui.ecore#//ReferenceTypedVisualElement/getRelationType"
           body="if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.RelationType) {&#xA;&#x9;return (hu.blackbelt.judo.meta.ui.data.RelationType) this.getDataElement();&#xA;} else {&#xA;&#x9;return null;&#xA;}"/>
-      <genOperations ecoreOperation="ui.ecore#//OperationParameterOrRelationDataElement/getIsRelationType"
+      <genOperations ecoreOperation="ui.ecore#//ReferenceTypedVisualElement/getIsRelationType"
           body="return (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.RelationType);"/>
-      <genOperations ecoreOperation="ui.ecore#//OperationParameterOrRelationDataElement/getTargetClassType"
+      <genOperations ecoreOperation="ui.ecore#//ReferenceTypedVisualElement/getTargetClassType"
           body="if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.ClassType) {&#xA;&#x9;return (hu.blackbelt.judo.meta.ui.data.ClassType) this.getDataElement();&#xA;} else if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.OperationParameterType) {&#xA;&#x9;return ((hu.blackbelt.judo.meta.ui.data.OperationParameterType) this.getDataElement()).getTarget();&#xA;} else if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.RelationType) {&#xA;&#x9;return ((hu.blackbelt.judo.meta.ui.data.RelationType) this.getDataElement()).getTarget();&#xA;}&#xA;return null;&#xA;"/>
-      <genOperations ecoreOperation="ui.ecore#//OperationParameterOrRelationDataElement/getOperationParameterType"
+      <genOperations ecoreOperation="ui.ecore#//ReferenceTypedVisualElement/getOperationParameterType"
           body="if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.OperationParameterType) {&#xA;&#x9;return (hu.blackbelt.judo.meta.ui.data.OperationParameterType) this.getDataElement();&#xA;} else {&#xA;&#x9;return null;&#xA;}"/>
-      <genOperations ecoreOperation="ui.ecore#//OperationParameterOrRelationDataElement/getIsOperationParameterType"
+      <genOperations ecoreOperation="ui.ecore#//ReferenceTypedVisualElement/getIsOperationParameterType"
           body="return (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.OperationParameterType);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NavigationToPageAction"/>
@@ -395,6 +412,9 @@
     <genClasses ecoreClass="ui.ecore#//PopupAction">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PopupAction/items"/>
     </genClasses>
+    <genClasses ecoreClass="ui.ecore#//SaveCreateAction"/>
+    <genClasses ecoreClass="ui.ecore#//SaveEditAction"/>
+    <genClasses ecoreClass="ui.ecore#//SaveInputAction"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
