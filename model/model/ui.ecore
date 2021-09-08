@@ -470,13 +470,13 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
         eType="#//Action" containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Mask" eSuperTypes="#//NamedElement">
+  <eClassifiers xsi:type="ecore:EClass" name="Mask">
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeTypes" upperBound="-1"
         eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="maskRelations" upperBound="-1"
         eType="#//MaskRelation" containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="MaskRelation" eSuperTypes="#//NamedElement">
+  <eClassifiers xsi:type="ecore:EClass" name="MaskRelation">
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeTypes" upperBound="-1"
         eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="relationType" lowerBound="1"

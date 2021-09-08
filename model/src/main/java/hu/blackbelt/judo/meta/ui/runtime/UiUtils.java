@@ -549,66 +549,9 @@ public class UiUtils {
         final Iterable<Notifier> uiContents = resourceSet::getAllContents;
         return StreamSupport.stream(uiContents.spliterator(), true).filter(e -> clazz.isAssignableFrom(e.getClass()))
                 .map(e -> (T) e);
-    }
+    }   
     
-    public static void addAttributeToPageMask(PageDefinition page, AttributeType attribute) {
-    	if (page == null) return;
-    	
-    	if (page.getMask() == null) {
-    		page.setMask(
-				newMaskBuilder()
-					.withName(anchor(page.getName(), MASK))
-					.withAttributeTypes(attribute)
-					.build()
-			);
-    		return;
-    	}
-    	
-    	if (!page.getMask().getAttributeTypes().contains(attribute)) {
-        	page.getMask().getAttributeTypes().add(attribute);
-    	}
-    }
-    
-    public static void addAttributeToPageMaskRelation(final PageDefinition page, final RelationType relation, final List<AttributeType> attributes) {
-    	if (page == null || relation == null) return;
-    	
-    	if (page.getMask() == null) {
-    		
-    		page.setMask(
-				newMaskBuilder()
-					.withName(anchor(page.getName(), MASK))
-					.withMaskRelations(
-						newMaskRelationBuilder()
-							.withName(anchor(relation.getName(), MASK_RELATION))
-		    				.withRelationType(relation)
-		    				.withAttributeTypes(attributes)
-		    				.build()
-					)
-					.build()
-			);
-    		return;
-    	}
-    	
-    	MaskRelation targetMaskRelation =
-    			page.getMask().getMaskRelations().stream()
-	    			.filter(maskRelation -> relation.equals(maskRelation.getRelationType()))
-	    			.findFirst()
-	    			.orElse(null);
-    	
-    	if (targetMaskRelation == null) {
-        	
-    		targetMaskRelation = newMaskRelationBuilder()
-    				.withName(anchor(relation.getName(), MASK_RELATION))
-    				.withRelationType(relation)
-    				.withAttributeTypes(attributes)
-    				.build();
-    		
-        	page.getMask().getMaskRelations().add(targetMaskRelation);
-    	}
-    	
-    }
-    
-    public static String getFormattedStringForPageDefinition(final PageDefinition page) {
+    public static String getFormattedMaskStringForPageDefinition(final PageDefinition page) {
     	if (page.getMask() == null) return null;
     	
     	String formattedMask = "{";
@@ -629,7 +572,7 @@ public class UiUtils {
     		formattedMask += getFormattedMaskAttributes(page.getMask().getMaskRelations().get(i).getAttributeTypes());
     		formattedMask += "}";
     		
-    		if (i != page.getMask().getMaskRelations().size()) {
+    		if (i != page.getMask().getMaskRelations().size() - 1) {
     			formattedMask += ",";
     		}
     	}
@@ -638,7 +581,7 @@ public class UiUtils {
     	return formattedMask;
     }
     
-    public static String getFormattedStringForTable(final Table table) {
+    public static String getFormattedMaskStringForTable(final Table table) {
     	if (table.getPageDefinition().getMask() == null) return null;
     	
     	MaskRelation targetMaskRelation =
@@ -657,7 +600,7 @@ public class UiUtils {
     	return formattedMask;
     }
     
-    public static String getFormattedStringForLink(final Link link) {
+    public static String getFormattedMaskStringForLink(final Link link) {
     	if (link.getPageDefinition().getMask() == null) return null;
     	
     	MaskRelation targetMaskRelation =
@@ -681,7 +624,7 @@ public class UiUtils {
     	
     	for(int i=0; i < attributes.size(); i++) {
     		formattedAttributes += attributes.get(i).getName();
-    		if (i != attributes.size()) {
+    		if (i != attributes.size() - 1) {
     			formattedAttributes += ",";
     		}
     	}
