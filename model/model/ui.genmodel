@@ -415,6 +415,7 @@
     <genClasses ecoreClass="ui.ecore#//SaveCreateAction"/>
     <genClasses ecoreClass="ui.ecore#//SaveEditAction"/>
     <genClasses ecoreClass="ui.ecore#//SaveInputAction"/>
+    <genClasses ecoreClass="ui.ecore#//BinaryTypeInput"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
@@ -614,6 +615,7 @@
             ecoreFeature="ecore:EReference ui.ecore#//data/ReferenceType/target"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ReferenceType/isOptional"/>
       </genClasses>
+      <genClasses ecoreClass="ui.ecore#//data/BinaryType"/>
     </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>

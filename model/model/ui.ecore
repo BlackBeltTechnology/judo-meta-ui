@@ -500,6 +500,7 @@
   <eClassifiers xsi:type="ecore:EClass" name="SaveCreateAction" eSuperTypes="#//SaveAction"/>
   <eClassifiers xsi:type="ecore:EClass" name="SaveEditAction" eSuperTypes="#//SaveAction"/>
   <eClassifiers xsi:type="ecore:EClass" name="SaveInputAction" eSuperTypes="#//SaveAction"/>
+  <eClassifiers xsi:type="ecore:EClass" name="BinaryTypeInput" eSuperTypes="#//Input"/>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
@@ -700,5 +701,6 @@
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="true"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="BinaryType" eSuperTypes="#//data/DataType"/>
   </eSubpackages>
 </ecore:EPackage>
