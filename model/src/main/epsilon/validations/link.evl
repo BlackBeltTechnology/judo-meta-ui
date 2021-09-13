@@ -1,0 +1,28 @@
+context UI!ui::Link {
+	
+	guard: self.getPage().isDefined()
+	
+    constraint ActionsAreValid {
+        check: self.actions.forAll(a | self.getPage().actions.contains(a))
+        message: "Actions of link " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
+    }
+    
+    constraint PopupActionItemsAreValid {
+        guard: self.actions.exists(a | a.isKindOf(UI!ui::PopupAction))
+        check: self.actions.filter(a | a.isKindOf(UI!ui::PopupAction)).forAll(a | a.items.forAll(i | self.getPage().actions.contains(i)))
+        message: "Actions of link popup action" + self.getFQName() + " must belong to " + self.getPage().getFQName()
+    }
+    
+    constraint PopupActionItemsAreValidKind {
+        guard: self.actions.exists(a | a.isKindOf(UI!ui::PopupAction))
+        check: self.actions.filter(a | a.isKindOf(UI!ui::PopupAction)).forAll(a | not a.items.exists(i | i.isKindOf(UI!ui::PopupAction)))
+        message: "Actions of link popup action " + self.getFQName() + " cannot have popup actions as items."
+    }
+    
+    critique PopupActionItemsAreDefined {
+        guard: self.actions.isKindOf(UI!ui::PopupAction)
+        check: self.actions.filter(a | a.isKindOf(UI!ui::PopupAction)).forAll(a | not a.items.isEmpty())
+        message: "Link popup action " + self.getFQName() + " should have at least one item"
+    }
+    
+}

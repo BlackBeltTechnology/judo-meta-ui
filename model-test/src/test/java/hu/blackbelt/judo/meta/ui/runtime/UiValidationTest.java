@@ -70,7 +70,7 @@ public class UiValidationTest {
     }
 
     @Test
-    void testOrganizeElementsThreeLevels() throws Exception {
+    void testPopupActions() throws Exception {
 
         LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).build();
         PageDefinition page = newPageDefinitionBuilder().withName("page").withPageType(PageType.VIEW).build();
@@ -78,15 +78,17 @@ public class UiValidationTest {
         usePageDefinition(page).withContainers(pageContainer).build();
 
         Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
-        Button button1 = newButtonBuilder().withName("button1").withAction(newPopupActionBuilder().build()).build();
+        Button button1 = newButtonBuilder().withName("button1").withAction(newPopupActionBuilder().withName("popup0").build()).build();
+        PopupAction popupAction = newPopupActionBuilder().withName("popup1").build();
         Button button2 = newButtonBuilder().withName("button2")
-                    .withAction(newPopupActionBuilder()
-                        .withItems(newPopupActionBuilder().build()).build()).build();
+                    .withAction(newPopupActionBuilder().withName("popup2")
+                        .withItems(popupAction).build()).build();
 
         Button button3 = newButtonBuilder().withName("button3")
-                .withAction(newPopupActionBuilder()
-                        .withItems(newCallOperationActionBuilder().build(),
-                                newCallOperationActionBuilder().build()).build()).build();
+                .withAction(newPopupActionBuilder().withName("popup3")
+                        .withItems(newCallOperationActionBuilder().withName("callop1").build(),
+                                newCallOperationActionBuilder().withName("callop2").build()).build()).build();
+        usePageDefinition(page).withActions(button1.getAction(), button2.getAction(), button3.getAction(), popupAction).build();
 
         useFlex(pageContainer).withChildren(pageFlexCh1).build();
         useFlex(pageFlexCh1).withChildren(button1, button2, button3).build();
@@ -118,8 +120,10 @@ public class UiValidationTest {
 
         uiModel.addContent(app);
 
-        runEpsilon(ImmutableList.of("PopupActionItemsAreValid|PopupAction of APP::page::pageFlex::pageFlexCh1::button2 cannot have PopupActions as items."),
-                ImmutableList.of("PopupActionHasItems|PopupAction of APP::page::pageFlex::pageFlexCh1::button1 has no items."));
+        runEpsilon(ImmutableList.of(
+        		"PopupActionItemsAreValid|Actions of popup action button APP::page::pageFlex::pageFlexCh1::button3 must belong to APP::page",
+        		"PopupActionItemsAreValidKind|Actions of popup action button APP::page::pageFlex::pageFlexCh1::button2 cannot have popup actions as items."),
+                ImmutableList.of("PopupActionItemsAreDefined|Popup action of button APP::page::pageFlex::pageFlexCh1::button1 should have at least one item"));
 
     }
 }
