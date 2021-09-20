@@ -1,0 +1,32 @@
+context UI!ui::Mask {
+	guard: self.eContainer.dataElement.isDefined() and self.eContainer.dataElement.target.isDefined()
+	
+	constraint MaskAttributesAreValid {
+		check: self.attributeTypes.forAll(attribute | self.eContainer.dataElement.target.attributes.includes(attribute))
+		message: "Mask of " + self.eContainer.name + " contains invalid attributes."
+	}
+
+}
+
+context UI!ui::MaskRelation {
+	guard: self.eContainer.eContainer.dataElement.isDefined() and self.eContainer.eContainer.dataElement.target.isDefined()
+	
+	constraint MaskRelationIsValid {
+		guard: not self.eContainer.eContainer.getIsPageTypeTable()
+		check: self.eContainer.eContainer.dataElement.target.relations.includes(self.relationType)
+		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid relation."
+	}
+	
+	constraint TablePageMaskRelationIsValid {
+		guard: self.eContainer.eContainer.getIsPageTypeTable()
+		check: self.eContainer.eContainer.dataElement == self.relationType
+		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid relation."
+	}
+	
+	constraint MaskRelationAttributeTypesAreValid {
+		guard: self.satisfies("TablePageMaskRelationIsValid") or self.satisfies("MaskRelationIsValid") 
+		check: self.attributeTypes.forAll(attribute | self.relationType.target.attributes.includes(attribute))
+		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid attributes."
+	}
+
+}
