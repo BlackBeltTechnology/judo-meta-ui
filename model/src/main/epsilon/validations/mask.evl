@@ -3,7 +3,10 @@ context UI!ui::Mask {
 	
 	constraint MaskAttributesAreValid {
 		check: self.attributeTypes.forAll(attribute | self.eContainer.dataElement.target.attributes.includes(attribute))
-		message: "Mask of " + self.eContainer.name + " contains invalid attributes."
+		message: "Mask of " + self.eContainer.name + " contains invalid attributes: "
+			+ self.attributeTypes.select(
+				attribute | not self.eContainer.dataElement.target.attributes.includes(attribute)
+			).collect(attribute | attribute.name).concat(",") + "."
 	}
 
 }
@@ -14,19 +17,22 @@ context UI!ui::MaskRelation {
 	constraint MaskRelationIsValid {
 		guard: not self.eContainer.eContainer.getIsPageTypeTable()
 		check: self.eContainer.eContainer.dataElement.target.relations.includes(self.relationType)
-		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid relation."
+		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid relation: " + self.relationType.name + "."
 	}
 	
 	constraint TablePageMaskRelationIsValid {
 		guard: self.eContainer.eContainer.getIsPageTypeTable()
 		check: self.eContainer.eContainer.dataElement == self.relationType
-		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid relation."
+		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid relation: " + self.relationType.name + "."
 	}
 	
 	constraint MaskRelationAttributeTypesAreValid {
 		guard: self.satisfies("TablePageMaskRelationIsValid") or self.satisfies("MaskRelationIsValid") 
 		check: self.attributeTypes.forAll(attribute | self.relationType.target.attributes.includes(attribute))
-		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid attributes."
+		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid attributes: "
+			+ self.attributeTypes.select(
+				attribute | not self.relationType.target.attributes.includes(attribute)
+			).collect(attribute | attribute.name).concat(",") + "."
 	}
 
 }

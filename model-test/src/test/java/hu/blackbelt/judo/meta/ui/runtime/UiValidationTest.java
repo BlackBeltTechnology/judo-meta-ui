@@ -185,11 +185,11 @@ public class UiValidationTest {
     	uiModel.addContent(app);
     	
     	runEpsilon(ImmutableList.of(
-        		"MaskAttributesAreValid|Mask of page1 contains invalid attributes.",
-        		"MaskAttributesAreValid|Mask of table page contains invalid attributes.",
-        		"MaskRelationIsValid|Mask relation of page1 contains invalid relation.",
-    			"TablePageMaskRelationIsValid|Mask relation of table page contains invalid relation.",
-    			"MaskRelationAttributeTypesAreValid|Mask relation of page2 contains invalid attributes."),
+        		"MaskAttributesAreValid|Mask of page1 contains invalid attributes: atr4.",
+        		"MaskAttributesAreValid|Mask of table page contains invalid attributes: atr4.",
+        		"MaskRelationIsValid|Mask relation of page1 contains invalid relation: access.",
+    			"TablePageMaskRelationIsValid|Mask relation of table page contains invalid relation: relation.",
+    			"MaskRelationAttributeTypesAreValid|Mask relation of page2 contains invalid attributes: atr3."),
                 ImmutableList.of());
     }
 }
