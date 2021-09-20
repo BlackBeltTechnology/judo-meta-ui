@@ -15,15 +15,15 @@ context UI!ui::MaskRelation {
 	guard: self.eContainer.eContainer.dataElement.isDefined() and self.eContainer.eContainer.dataElement.target.isDefined()
 	
 	constraint MaskRelationIsValid {
-		guard: not self.eContainer.eContainer.getIsPageTypeTable()
+		guard: not ((self.eContainer.eContainer.getIsPageTypeDashboard() and self.eContainer.eContainer.dataElement.isCollection) or self.eContainer.eContainer.getIsPageTypeTable())
 		check: self.eContainer.eContainer.dataElement.target.relations.includes(self.relationType)
 		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid relation: " + self.relationType.name + "."
 	}
 	
 	constraint TablePageMaskRelationIsValid {
-		guard: self.eContainer.eContainer.getIsPageTypeTable()
+		guard: (self.eContainer.eContainer.getIsPageTypeDashboard() and self.eContainer.eContainer.dataElement.isCollection) or self.eContainer.eContainer.getIsPageTypeTable()
 		check: self.eContainer.eContainer.dataElement == self.relationType
-		message: "Mask relation of " + self.eContainer.eContainer.name + " contains invalid relation: " + self.relationType.name + "."
+		message: "Table mask relation of " + self.eContainer.eContainer.name + " contains invalid relation: " + self.relationType.name + "."
 	}
 	
 	constraint MaskRelationAttributeTypesAreValid {

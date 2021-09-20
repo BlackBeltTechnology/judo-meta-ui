@@ -188,7 +188,7 @@ public class UiValidationTest {
         		"MaskAttributesAreValid|Mask of page1 contains invalid attributes: atr4.",
         		"MaskAttributesAreValid|Mask of table page contains invalid attributes: atr4.",
         		"MaskRelationIsValid|Mask relation of page1 contains invalid relation: access.",
-    			"TablePageMaskRelationIsValid|Mask relation of table page contains invalid relation: relation.",
+    			"TablePageMaskRelationIsValid|Table mask relation of table page contains invalid relation: relation.",
     			"MaskRelationAttributeTypesAreValid|Mask relation of page2 contains invalid attributes: atr3."),
                 ImmutableList.of());
     }
