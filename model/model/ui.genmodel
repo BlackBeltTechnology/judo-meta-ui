@@ -619,6 +619,7 @@
       <genClasses ecoreClass="ui.ecore#//data/BinaryType">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/BinaryType/mimeTypes"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/BinaryType/maxFileSize"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/MimeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/MimeType/type"/>
