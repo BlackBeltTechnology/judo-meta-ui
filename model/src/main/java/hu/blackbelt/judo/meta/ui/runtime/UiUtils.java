@@ -552,7 +552,7 @@ public class UiUtils {
     }   
     
     public static String getFormattedMaskStringForPageDefinition(final PageDefinition page) {
-    	if (page.getMask() == null) return null;
+    	if (page.getMask() == null) return "{}";
     	
     	String formattedMask = "{";
     	
