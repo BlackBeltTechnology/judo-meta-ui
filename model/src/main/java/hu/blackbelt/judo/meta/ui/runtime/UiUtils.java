@@ -582,7 +582,7 @@ public class UiUtils {
     }
     
     public static String getFormattedMaskStringForTable(final Table table) {
-    	if (table.getPageDefinition().getMask() == null) return null;
+    	if (table.getPageDefinition().getMask() == null) return "{}";
     	
     	MaskRelation targetMaskRelation =
     			table.getPageDefinition().getMask().getMaskRelations().stream()
@@ -590,7 +590,7 @@ public class UiUtils {
 	    			.findFirst()
 	    			.orElse(null);
     	
-    	if (targetMaskRelation == null) return null;
+    	if (targetMaskRelation == null) return "{}";
     	
     	String formattedMask = "{";
     	
@@ -601,7 +601,7 @@ public class UiUtils {
     }
     
     public static String getFormattedMaskStringForLink(final Link link) {
-    	if (link.getPageDefinition().getMask() == null) return null;
+    	if (link.getPageDefinition().getMask() == null) return "{}";
     	
     	MaskRelation targetMaskRelation =
     			link.getPageDefinition().getMask().getMaskRelations().stream()
@@ -609,7 +609,7 @@ public class UiUtils {
 	    			.findFirst()
 	    			.orElse(null);
     	
-    	if (targetMaskRelation == null) return null;
+    	if (targetMaskRelation == null) return "{}";
     	
     	String formattedMask = "{";
     	
