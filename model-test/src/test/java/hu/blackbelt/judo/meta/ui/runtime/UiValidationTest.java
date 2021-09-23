@@ -5,9 +5,12 @@ import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.ui.*;
+import hu.blackbelt.judo.meta.ui.data.AttributeType;
 import hu.blackbelt.judo.meta.ui.data.ClassType;
+import hu.blackbelt.judo.meta.ui.data.MemberType;
 import hu.blackbelt.judo.meta.ui.data.OperationType;
 import hu.blackbelt.judo.meta.ui.data.RelationType;
+import hu.blackbelt.judo.meta.ui.data.StringType;
 import hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport;
 
 import org.eclipse.emf.common.util.URI;
@@ -125,5 +128,68 @@ public class UiValidationTest {
         		"PopupActionItemsAreValidKind|Actions of popup action button APP::page::pageFlex::pageFlexCh1::button2 cannot have popup actions as items."),
                 ImmutableList.of("PopupActionItemsAreDefined|Popup action of button APP::page::pageFlex::pageFlexCh1::button1 should have at least one item"));
 
+    }
+    
+    @Test
+    void testMasks() throws Exception {
+    	StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
+    	AttributeType atr1 = newAttributeTypeBuilder().withName("atr1")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .build();
+    	AttributeType atr2 = newAttributeTypeBuilder().withName("atr2")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .build();
+    	AttributeType atr3 = newAttributeTypeBuilder().withName("atr3")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .build();
+    	AttributeType atr4 = newAttributeTypeBuilder().withName("atr4")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .build();
+    	
+        PageDefinition viewPage1 = newPageDefinitionBuilder().withName("page1").withPageType(PageType.VIEW).build();
+        PageDefinition viewPage2 = newPageDefinitionBuilder().withName("page2").withPageType(PageType.VIEW).build();
+        PageDefinition tablePage = newPageDefinitionBuilder().withName("table page").withPageType(PageType.TABLE).build();
+        
+        ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
+        ClassType class1 = newClassTypeBuilder().withName("class1").withAttributes(atr1).build();
+        ClassType class2 = newClassTypeBuilder().withName("class2").withAttributes(atr2).build();
+
+        RelationType access = newRelationTypeBuilder().withName("access").withTarget(class1).withIsAccess(true).withIsCollection(true).build();
+        RelationType relation = newRelationTypeBuilder().withName("relation").withTarget(class2).withIsCollection(true).build();
+        
+        useClassType(actor).withRelations(access).build();
+        useClassType(class1).withRelations(relation).build();
+        
+        MaskRelation maskRelation1 = newMaskRelationBuilder().withRelationType(access).withAttributeTypes(atr3).build();
+        Mask mask1 = newMaskBuilder().withAttributeTypes(atr4).withMaskRelations(maskRelation1).build();
+        MaskRelation maskRelation2 = newMaskRelationBuilder().withRelationType(relation).withAttributeTypes(atr3).build();
+        Mask mask2 = newMaskBuilder().withAttributeTypes(atr4).withMaskRelations(maskRelation2).build();
+        MaskRelation maskRelation3 = newMaskRelationBuilder().withRelationType(relation).withAttributeTypes(atr3).build();
+        Mask mask3 = newMaskBuilder().withAttributeTypes(atr1).withMaskRelations(maskRelation3).build();
+        
+        usePageDefinition(viewPage1).withMask(mask1).withDataElement(access).build();
+        usePageDefinition(tablePage).withMask(mask2).withDataElement(access).build();
+        usePageDefinition(viewPage2).withMask(mask3).withDataElement(access).build();
+    	
+    	Application app = newApplicationBuilder().
+                withName("APP")
+                .withDataElements(actor)
+                .withActor(actor)
+                .withPages(viewPage1, tablePage, viewPage2)
+                .build();
+    	
+    	uiModel.addContent(app);
+    	
+    	runEpsilon(ImmutableList.of(
+        		"MaskAttributesAreValid|Mask of page1 contains invalid attributes: atr4.",
+        		"MaskAttributesAreValid|Mask of table page contains invalid attributes: atr4.",
+        		"MaskRelationIsValid|Mask relation of page1 contains invalid relation: access.",
+    			"TablePageMaskRelationIsValid|Table mask relation of table page contains invalid relation: relation.",
+    			"MaskRelationAttributeTypesAreValid|Mask relation of page2 contains invalid attributes: atr3."),
+                ImmutableList.of());
     }
 }
