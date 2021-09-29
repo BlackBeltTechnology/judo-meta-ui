@@ -71,6 +71,7 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_OUTPUT"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/DASHBOARD"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_FAULT"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_OUTPUT_UPDATE"/>
     </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Stretch">
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/NONE"/>
@@ -252,6 +253,8 @@
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getButtons" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(this.eAllContents(), java.util.Spliterator.ORDERED), false)&#xD;&#xA;    .filter(o -> hu.blackbelt.judo.meta.ui.Button.class.equals(o.eClass().getInstanceClass()))&#xD;&#xA;    .map(d -> (hu.blackbelt.judo.meta.ui.Button) d) &#xD;&#xA;    .collect(java.util.stream.Collectors.toList()));"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getPageActions" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(this.getActions().stream()&#xA;&#x9;.filter(a -> hu.blackbelt.judo.meta.ui.ActionType.PAGE.equals(a.getType()))&#xA;&#x9;.collect(java.util.stream.Collectors.toList())&#xA;);"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getFormattedMask" body="return hu.blackbelt.judo.meta.ui.runtime.UiUtils.getFormattedMaskStringForPageDefinition(this);"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationOutputUpdate"
+          body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT_UPDATE.equals(this.getPageType());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Application">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/navigationController"/>
@@ -471,6 +474,11 @@
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/OperationTypeEnum/MAPPED"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/OperationTypeEnum/STATIC"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/OperationTargetBehaviourType">
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/OperationTargetBehaviourType/REFRESH"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/OperationTargetBehaviourType/UPDATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/OperationTargetBehaviourType/DELETE"/>
+      </genEnums>
       <genClasses image="false" ecoreClass="ui.ecore#//data/DataElement"/>
       <genClasses ecoreClass="ui.ecore#//data/ClassType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//data/ClassType/operations"/>
@@ -601,7 +609,15 @@
         <genOperations ecoreOperation="ui.ecore#//data/OperationType/getOwnerPackageNameTokens"
             body="org.eclipse.emf.common.util.BasicEList&lt;java.lang.String> result = new org.eclipse.emf.common.util.BasicEList&lt;>();&#xA;result.addAll(((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getPackageNameTokens());&#xA;&#xA;return result;"/>
       </genClasses>
-      <genClasses ecoreClass="ui.ecore#//data/OperationParameterType"/>
+      <genClasses ecoreClass="ui.ecore#//data/OperationParameterType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/OperationParameterType/behaviours"/>
+        <genOperations ecoreOperation="ui.ecore#//data/OperationParameterType/getIsOperationTargetBehaviourTypeUpdatable"
+            body="return this.getBehaviours().contains(OperationTargetBehaviourType.UPDATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/OperationParameterType/getIsOperationTargetBehaviourTypeRefreshable"
+            body="return this.getBehaviours().contains(OperationTargetBehaviourType.REFRESH);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/OperationParameterType/getIsOperationTargetBehaviourTypeDeletable"
+            body="return this.getBehaviours().contains(OperationTargetBehaviourType.DELETE);"/>
+      </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/TimestampType"/>
       <genClasses image="false" ecoreClass="ui.ecore#//data/DataType">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"

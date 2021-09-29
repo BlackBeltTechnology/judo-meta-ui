@@ -182,7 +182,7 @@
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="4"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Table" eSuperTypes="#//VisualElement #//ReferenceTypedVisualElement">
-  	<eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="detail" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="columns" lowerBound="1"
         upperBound="-1" eType="#//VisualElement" containment="true"/>
@@ -254,6 +254,7 @@
       </eGenericType>
     </eOperations>
     <eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eOperations name="getIsPageTypeOperationOutputUpdate" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="containers" lowerBound="1"
         upperBound="-1" eType="#//PageContainer" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="pageType" lowerBound="1"
@@ -422,6 +423,7 @@
     <eLiterals name="OPERATION_OUTPUT" value="6"/>
     <eLiterals name="DASHBOARD" value="7"/>
     <eLiterals name="OPERATION_FAULT" value="8"/>
+    <eLiterals name="OPERATION_OUTPUT_UPDATE" value="9" literal="OPERATION_OUTPUT_UPDATE"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="DeleteAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="SetAction" eSuperTypes="#//Action"/>
@@ -646,7 +648,13 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="faults" upperBound="-1"
           eType="#//data/OperationParameterType" containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="OperationParameterType" eSuperTypes="#//data/ReferenceType"/>
+    <eClassifiers xsi:type="ecore:EClass" name="OperationParameterType" eSuperTypes="#//data/ReferenceType">
+      <eOperations name="getIsOperationTargetBehaviourTypeUpdatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsOperationTargetBehaviourTypeRefreshable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsOperationTargetBehaviourTypeDeletable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="behaviours" upperBound="-1"
+          eType="#//data/OperationTargetBehaviourType" defaultValueLiteral=""/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationKind">
       <eLiterals name="ASSOCIATION"/>
       <eLiterals name="COMPOSITION" value="1"/>
@@ -730,6 +738,11 @@
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="subType" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="OperationTargetBehaviourType">
+      <eLiterals name="REFRESH"/>
+      <eLiterals name="UPDATE" value="1"/>
+      <eLiterals name="DELETE" value="2"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
