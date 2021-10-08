@@ -495,15 +495,13 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/isForCreateOrUpdateType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/simpleName"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ClassType/packageNameTokens"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeRefreshable"
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsRefreshable"
             body="return this.getBehaviours().contains(ClassBehaviourType.REFRESH);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeUpdatable"
-            body="return this.getBehaviours().contains(ClassBehaviourType.UPDATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeDeletable"
-            body="return this.getBehaviours().contains(ClassBehaviourType.DELETE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeTemplateable"
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsUpdatable" body="return this.getBehaviours().contains(ClassBehaviourType.UPDATE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsDeletable" body="return this.getBehaviours().contains(ClassBehaviourType.DELETE);"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsTemplateable"
             body="return this.getBehaviours().contains(ClassBehaviourType.TEMPLATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsClassBehaviourTypeUpdateValidatable"
+        <genOperations ecoreOperation="ui.ecore#//data/ClassType/getIsUpdateValidatable"
             body="return this.getBehaviours().contains(ClassBehaviourType.VALIDATE_UPDATE);"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/RelationType">
@@ -516,21 +514,21 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isFilterable"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationEmbedded"
             body="return this.getRelationKind() != hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeListable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsListable"
             body="return this.getBehaviours().contains(RelationBehaviourType.LIST);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeCreatable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsCreatable"
             body="return this.getBehaviours().contains(RelationBehaviourType.CREATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeSetable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsSetable"
             body="return this.getBehaviours().contains(RelationBehaviourType.SET);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeUnsetable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsUnsetable"
             body="return this.getBehaviours().contains(RelationBehaviourType.UNSET);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeAddable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsAddable"
             body="return this.getBehaviours().contains(RelationBehaviourType.ADD);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeRemovable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRemovable"
             body="return this.getBehaviours().contains(RelationBehaviourType.REMOVE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeRangeable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRangeable"
             body="return this.getBehaviours().contains(RelationBehaviourType.RANGE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeCreateValidatable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsCreateValidatable"
             body="return this.getBehaviours().contains(RelationBehaviourType.VALIDATE_CREATE);"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationKindAssociation"
             body="return this.getRelationKind() == hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION;"/>
@@ -550,15 +548,15 @@
             body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.TRANSIENT;"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsMemberTypeAccess"
             body="return this.getMemberType() == hu.blackbelt.judo.meta.ui.data.MemberType.ACCESS;"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeRefreshable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRefreshable"
             body="return this.getBehaviours().contains(RelationBehaviourType.REFRESH);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeUpdatable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsUpdatable"
             body="return this.getBehaviours().contains(RelationBehaviourType.UPDATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeUpdateValidatable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsUpdateValidatable"
             body="return this.getBehaviours().contains(RelationBehaviourType.VALIDATE_UPDATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeDeletable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsDeletable"
             body="return this.getBehaviours().contains(RelationBehaviourType.DELETE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationBehaviourTypeTemplateable"
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsTemplateable"
             body="return this.getBehaviours().contains(RelationBehaviourType.TEMPLATE);"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getOwnerSimpleName"
             body="return ((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getSimpleName();"/>
@@ -611,11 +609,11 @@
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/OperationParameterType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/OperationParameterType/behaviours"/>
-        <genOperations ecoreOperation="ui.ecore#//data/OperationParameterType/getIsOperationTargetBehaviourTypeUpdatable"
+        <genOperations ecoreOperation="ui.ecore#//data/OperationParameterType/getIsUpdatable"
             body="return this.getBehaviours().contains(OperationTargetBehaviourType.UPDATE);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/OperationParameterType/getIsOperationTargetBehaviourTypeRefreshable"
+        <genOperations ecoreOperation="ui.ecore#//data/OperationParameterType/getIsRefreshable"
             body="return this.getBehaviours().contains(OperationTargetBehaviourType.REFRESH);"/>
-        <genOperations ecoreOperation="ui.ecore#//data/OperationParameterType/getIsOperationTargetBehaviourTypeDeletable"
+        <genOperations ecoreOperation="ui.ecore#//data/OperationParameterType/getIsDeletable"
             body="return this.getBehaviours().contains(OperationTargetBehaviourType.DELETE);"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/TimestampType"/>
@@ -643,6 +641,32 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/ReferenceType/target"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ReferenceType/isOptional"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsListable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsCreatable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsSetable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsUnsetable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsAddable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsRemovable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsRangeable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsCreateValidatable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsRefreshable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsUpdatable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsUpdateValidatable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsDeletable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsTemplateable"
+            body="return false;"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/BinaryType">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
