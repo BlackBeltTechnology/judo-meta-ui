@@ -60,7 +60,7 @@ jobs:
 
   build:
     runs-on: judong
-    timeout-minutes: 15
+    timeout-minutes: 30
     needs: init
     steps:
 
@@ -187,7 +187,7 @@ jobs:
         with:
           skype_username: ${{ secrets.SKYPE_USERNAME }}
           skype_password: ${{ secrets.SKYPE_PASSWORD }}
-          skype_ids: 19:453c1f8dd6f04726b767c37efd80341f@thread.skype
+          skype_ids: 19:0503749da2e44ed9910046678012bdf7@thread.skype
           send_msg_path: build.msg
 
       
