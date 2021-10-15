@@ -51,6 +51,8 @@ jobs:
       - name: Grep config
         run: gpg --version
 
+      - name: Cat config
+        run: cat /root/.gnupg
       - name: Exit
         run: (exit 2)
 
