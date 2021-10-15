@@ -58,16 +58,6 @@ jobs:
       - name: Grep config
         run: gpg --version
 
-      - name: List config
-        run: ls -ltra /root/.gnupg
-
-      - name: Cat config
-        run: cat /root/.gnupg/gpg.conf
-
-      - name: Exit
-        run: (exit 2)
-
-
   build:
     runs-on: judong
     needs: init
