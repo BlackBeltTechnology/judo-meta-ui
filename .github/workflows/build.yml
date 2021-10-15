@@ -58,7 +58,7 @@ jobs:
       - name: Grep config
         run: gpg --version
 
-# Exexute wrapped command with: /usr/bin/xvfb-run 
+# Exexute wrapped command with: /usr/bin/xvfb-run --auto-servernum 
 #      - name: Install xvfb
 #        uses: GabrielBB/xvfb-action@v1
 #        with:
@@ -155,7 +155,7 @@ jobs:
 
       - name: Build with Maven
         run: |-
-          --auto-servernum ./mvnw -B -Dstyle.color=always \
+          ./mvnw -B -Dstyle.color=always \
           -Psign-artifacts,release-judong \
           deploy
 
