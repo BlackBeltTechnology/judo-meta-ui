@@ -48,6 +48,12 @@ jobs:
       - name: List GPG keys
         run: gpg --list-keys
 
+      - name: Grep config
+        run: ~/.gnupg/gpg.conf
+
+      - name Exit
+        run: (exit 2)
+
 
   build:
     runs-on: judong
