@@ -51,7 +51,7 @@ jobs:
       - name: Grep config
         run: ~/.gnupg/gpg.conf
 
-      - name Exit
+      - name: Exit
         run: (exit 2)
 
 
