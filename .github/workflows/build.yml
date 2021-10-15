@@ -177,9 +177,8 @@ jobs:
       - name: Create canceled message
         if: ${{ cancelled() }}
         run: |-
-          echo "::warning:: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > build.msg
+          echo ":warning: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > build.msg
           echo "Commit: ${{ steps.log.outputs.commitMsg }}" >> build.msg
-
 
 
       - name: Send message to skype
