@@ -11,7 +11,7 @@ on:
 jobs:
   init:
     runs-on: judong
-
+    timeout-minutes: 3
     outputs:
       version: ${{ steps.version.outputs.version }}
       msg: ${{ steps.context.outputs.commitMsg }}
@@ -60,6 +60,7 @@ jobs:
 
   build:
     runs-on: judong
+    timeout-minutes: 15
     needs: init
     steps:
 
@@ -161,7 +162,7 @@ jobs:
           deploy
 
       - name: Create success message
-        if: ${{ !failure() }}
+        if: ${{ !failure() && !cancelled() }}
         run: |-
           echo ":check_mark_button: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > build.msg
           echo "Version: ${{ needs.init.outputs.version }}" >> build.msg
@@ -172,6 +173,14 @@ jobs:
         run: |-
           echo ":cross_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > build.msg
           echo "Commit: ${{ steps.log.outputs.commitMsg }}" >> build.msg
+
+      - name: Create canceled message
+        if: ${{ cancelled() }}
+        run: |-
+          echo "::warning:: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > build.msg
+          echo "Commit: ${{ steps.log.outputs.commitMsg }}" >> build.msg
+
+
 
       - name: Send message to skype
         uses: Eloco/docker-action-send-skype@v2
