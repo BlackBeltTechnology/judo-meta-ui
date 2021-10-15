@@ -172,13 +172,13 @@ jobs:
         if: ${{ failure() }}
         run: |-
           echo ":cross_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > build.msg
-          echo "Commit: ${{ steps.log.outputs.commitMsg }}" >> build.msg
+          echo "Commit: ${{ needs.init.outputs.msg }}" >> build.msg
 
       - name: Create canceled message
         if: ${{ cancelled() }}
         run: |-
           echo ":warning: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > build.msg
-          echo "Commit: ${{ steps.log.outputs.commitMsg }}" >> build.msg
+          echo "Commit: ${{ needs.init.outputs.msg }}" >> build.msg
 
 
       - name: Send message to skype
