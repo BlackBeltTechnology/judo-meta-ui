@@ -80,7 +80,7 @@ jobs:
           gpg-passphrase: ${{ secrets.GPG_PASSPHRASE }}
 
       - name: Remove settings.xml
-        run: rm ${{ github.workspace }}/.m2/settings.xml || true
+        run: rm $HOME/.m2/settings.xml || true
           
       - name: Setup maven settings.xml
         uses: whelk-io/maven-settings-xml-action@v20
@@ -110,7 +110,7 @@ jobs:
 
 
       - name: Print settings.xml
-        run: cat ${{ github.workspace }}/.m2/settings.xml
+        run: cat $HOME/.m2/settings.xml
 
       - name: List GPG keys
         run: gpg --list-keys
