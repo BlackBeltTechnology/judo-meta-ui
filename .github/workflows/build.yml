@@ -32,6 +32,8 @@ jobs:
         with:
           java-version: '11'
           distribution: 'zulu'
+          gpg-private-key: ${{ secrets.GPG_SECRET_KEYS }}
+          gpg-passphrase: ${{ secrets.GPG_PASSPHRASE }}
 
       - name: Calculate version number
         id: version
@@ -92,6 +94,9 @@ jobs:
 
       - name: Print settings.xml
         run: cat /root/.m2/settings.xml
+
+      - name: List GPG keys
+        run: gpg --list-keys
 
       - name: Cache Maven packages
         uses: actions/cache@v2
