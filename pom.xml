@@ -54,7 +54,10 @@
 			!lombok,
 			javax.annotation;version="[1.0,2)"
 		</osgi-default-import>
+
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
 		<timestamp>${maven.build.timestamp}</timestamp>
 		<maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
 
@@ -576,7 +579,7 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.12</version>
+            <version>1.18.22</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -654,11 +657,11 @@
 			<distributionManagement>
 				<snapshotRepository>
 					<id>dummy-distribution</id>
-					<url>file:///tmp/maven-snapshot/</url>
+					<url>file:///tmp/${groupId}-${artifactId}-${project.version}/maven-snapshot/</url>
 				</snapshotRepository>
 				<repository>
 					<id>dummy-distribution</id>
-					<url>file:///tmp/maven-release/</url>
+					<url>file:///tmp/${groupId}-${artifactId}-${project.version}/maven-release/</url>
 				</repository>
 			</distributionManagement>
 		</profile>
