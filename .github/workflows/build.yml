@@ -49,7 +49,7 @@ jobs:
         run: gpg --list-keys
 
       - name: Grep config
-        run: ~/.gnupg/gpg.conf
+        run: gpg --version
 
       - name: Exit
         run: (exit 2)
