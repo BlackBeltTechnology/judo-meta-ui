@@ -17,7 +17,7 @@ jobs:
       msg: ${{ steps.context.outputs.commitMsg }}
       shortCommitId: ${{ steps.context.outputs.shortCommitId }}
       branch: ${{ steps.context.outputs.branch }}
-      
+
     steps:
       - uses: actions/checkout@v2
         with:
@@ -146,20 +146,13 @@ jobs:
           -DskipTests=true \
           deploy
 
-      name: Deploy (with deploy profiles)
-      goals: deploy
-      settings: .maven.xml
-      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
-      profiles: ${DEPLOY_PROFILES}
-      cache_repo: true
-
       - name: Create success message
         if: ${{ !failure() }}
         run: |-
           echo ":check_mark_button: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > build.msg
           echo "Version: ${{ needs.init.outputs.version }}" >> build.msg
           echo "Commit: ${{ needs.init.outputs.msg }}" >> build.msg
-          
+
       - name: Create faliure message
         if: ${{ failure() }}
         run: |-
