@@ -58,6 +58,12 @@ jobs:
       - name: Grep config
         run: gpg --version
 
+      - name: Install xvfb
+        uses: GabrielBB/xvfb-action@v1
+        with:
+          run: echo "Installing..."
+            
+
   build:
     runs-on: judong
     timeout-minutes: 30
@@ -147,12 +153,10 @@ jobs:
           tycho-versions:update-eclipse-metadata
 
       - name: Build with Maven
-        uses: GabrielBB/xvfb-action@v1
-        with:
-          run: |-
-            ./mvnw -B -Dstyle.color=always \
-            -Psign-artifacts,release-judong \
-            deploy
+        run: |-
+          /usr/bin/xvfb-run --auto-servernum ./mvnw -B -Dstyle.color=always \
+          -Psign-artifacts,release-judong \
+          deploy
 
       - name: Release P2
         run: |-
