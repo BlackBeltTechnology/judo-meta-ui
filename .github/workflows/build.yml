@@ -52,7 +52,7 @@ jobs:
         run: gpg --version
 
       - name: Cat config
-        run: cat /root/.gnupg
+        run: cat /root/.gnupg/gpg.conf
       - name: Exit
         run: (exit 2)
 
