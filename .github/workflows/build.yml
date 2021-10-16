@@ -21,11 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v2
         with:
-          fetch-depth: 50
+          fetch-depth: 10
         
       - name: Project context
         id: context
         uses: zero88/gh-project-context@v1.1
+        with:
+           dry: true
 
       - name: Import GPG key
         id: import_gpg
