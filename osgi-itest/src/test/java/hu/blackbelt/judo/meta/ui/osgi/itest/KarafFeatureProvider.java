@@ -41,9 +41,6 @@ public class KarafFeatureProvider {
 
     public static int getFreePort() {
         try (ServerSocket serverSocket = new ServerSocket(0)) {
-            if (serverSocket == null) {
-                throw new RuntimeException("Could not allocate port");
-            }
             if (serverSocket.getLocalPort() < 0) {
                 throw new RuntimeException("Could not allocate port");
             }

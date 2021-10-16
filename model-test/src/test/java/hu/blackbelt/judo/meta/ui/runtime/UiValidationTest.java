@@ -20,16 +20,11 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
 
 import java.util.Collection;
-import java.util.Collections;
-import java.util.Optional;
 
 import static hu.blackbelt.judo.meta.ui.data.util.builder.DataBuilders.*;
 import static hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport.uiModelResourceSupportBuilder;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newApplicationBuilder;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 
 public class UiValidationTest {
 
