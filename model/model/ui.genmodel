@@ -4,8 +4,8 @@
     modelName="Ui" editPluginClass="hu.blackbelt.judo.meta.ui.provider.UiEditPlugin"
     editorPluginClass="hu.blackbelt.judo.meta.ui.presentation.UiEditorPlugin" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
     testsDirectory="" testSuiteClass="hu.blackbelt.judo.meta.ui.tests.UiAllTests"
-    importerID="org.eclipse.emf.importer.ecore" featureDelegation="Dynamic" complianceLevel="8.0"
-    copyrightFields="false" operationReflection="true" importOrganizing="true" oSGiCompatible="true">
+    importerID="org.eclipse.emf.importer.ecore" featureDelegation="Dynamic" complianceLevel="11.0"
+    copyrightFields="false" operationReflection="true" importOrganizing="true" oSGiCompatible="true" updateClasspath="false">
   <foreignModel>ui.ecore</foreignModel>
   <genPackages prefix="Ui" basePackage="hu.blackbelt.judo.meta" resource="XMI" disposableProviderFactory="true"
       dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"

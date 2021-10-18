@@ -886,7 +886,8 @@ public class UiUtilTest {
     	assertTrue(tabc22.get().getRow() <= tabc2Container.get().getRow());
     }
     
-    @Test
+    @SuppressWarnings("unchecked")
+	@Test
     void testGetTables() throws Exception {
 
         ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
