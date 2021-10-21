@@ -2007,7 +2007,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="29f4fb29-f70b-4027-a1e5-fe2c67f754a7">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="1183ba27-5cb9-4dbb-ac9e-0303aaf0e302">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -7564,6 +7564,10 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_25iyMSUOEeyBD6d3Uum28g" fontName="Ubuntu" fontHeight="8" bold="true"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_25iyMiUOEeyBD6d3Uum28g"/>
             </children>
+            <children xmi:type="notation:Node" xmi:id="_9fEYADIwEeywFPOdIDOWww" type="3010" element="_9eJK8TIwEeywFPOdIDOWww">
+              <styles xmi:type="notation:FontStyle" xmi:id="_9fEYATIwEeywFPOdIDOWww" fontName="Ubuntu" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_9fEYAjIwEeywFPOdIDOWww"/>
+            </children>
             <children xmi:type="notation:Node" xmi:id="_hl8msPL6Eeq1ktZR_9r-tg" type="3010" element="_hleFkPL6Eeq1ktZR_9r-tg">
               <styles xmi:type="notation:FontStyle" xmi:id="_hl8msfL6Eeq1ktZR_9r-tg" fontName=".AppleSystemUIFont" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_hl8msvL6Eeq1ktZR_9r-tg"/>
@@ -9281,6 +9285,14 @@
         <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//VisualElement/isReadOnly"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_24GnwiUOEeyBD6d3Uum28g" labelAlignment="LEFT" description="_Fo5YJ6AbEeqUmqALEBtWCw">
           <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_9eJK8TIwEeywFPOdIDOWww" name="order : Int" tooltipText="">
+        <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//VisualElement/order"/>
+        <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//VisualElement/order"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_9eKZEDIwEeywFPOdIDOWww" labelAlignment="LEFT">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
       </ownedElements>
