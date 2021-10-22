@@ -17,7 +17,6 @@ import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Table;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 import hu.blackbelt.judo.meta.ui.data.AttributeType;
-import hu.blackbelt.judo.meta.ui.data.DataElement;
 import hu.blackbelt.judo.meta.ui.data.RelationType;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
@@ -34,12 +33,9 @@ import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public class UiUtils {
 
-    private static final Logger log = LoggerFactory.getLogger(UiUtils.class);
     public static final double EPSILON = 0.01;
     public static final String MASK = "Mask";
     public static final String MASK_RELATION = "MaskRelation";
@@ -538,7 +534,8 @@ public class UiUtils {
      * @param <T>     type for filtering
      * @return stream of contents
      */
-    public static <T> Stream<T> getAllContents(final EObject eObject, final Class<T> clazz) {
+    @SuppressWarnings("unchecked")
+	public static <T> Stream<T> getAllContents(final EObject eObject, final Class<T> clazz) {
         if (eObject.eResource() == null) {
             throw new IllegalStateException("No object added to resource - " + eObject.eClass().toString());
         }

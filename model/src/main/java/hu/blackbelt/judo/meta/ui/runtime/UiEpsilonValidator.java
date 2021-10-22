@@ -16,7 +16,6 @@ import org.eclipse.epsilon.common.util.UriUtil;
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.ScriptExecutionException;
-import hu.blackbelt.judo.meta.ui.runtime.UiModel;
 
 public class UiEpsilonValidator {
 	
