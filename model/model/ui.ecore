@@ -185,7 +185,7 @@
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="4"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Table" eSuperTypes="#//VisualElement #//ReferenceTypedVisualElement">
-  	<eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="detail" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="columns" lowerBound="1"
         upperBound="-1" eType="#//VisualElement" containment="true"/>
@@ -412,8 +412,6 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="outputParameterPage" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="operation" lowerBound="1"
         eType="#//data/OperationType"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="faultParameterPages" upperBound="-1"
-        eType="#//PageDefinition"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="PageType">
     <eLiterals name="CREATE"/>
@@ -424,7 +422,6 @@
     <eLiterals name="OPERATION_INPUT" value="5"/>
     <eLiterals name="OPERATION_OUTPUT" value="6"/>
     <eLiterals name="DASHBOARD" value="7"/>
-    <eLiterals name="OPERATION_FAULT" value="8"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="DeleteAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="SetAction" eSuperTypes="#//Action"/>
