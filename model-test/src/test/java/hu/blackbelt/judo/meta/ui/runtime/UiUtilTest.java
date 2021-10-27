@@ -914,15 +914,15 @@ public class UiUtilTest {
         useFlex(pageFlexCh2).withChildren(pageFlexCh3).build();
         
         Table table1 = newTableBuilder().withName("table").withColumns(
-                newFormattedBuilder().withName("col").withFormat("%s").build())
+        		newColumnBuilder().withName("col").withFormat("%s").build())
                 .withDataElement(relation)
                 .build();
         Table table2 = newTableBuilder().withName("table").withColumns(
-                newFormattedBuilder().withName("col").withFormat("%s").build())
+                newColumnBuilder().withName("col").withFormat("%s").build())
                 .withDataElement(relation)
                 .build();
         Table table3 = newTableBuilder().withName("table").withColumns(
-                newFormattedBuilder().withName("col").withFormat("%s").build())
+        		newColumnBuilder().withName("col").withFormat("%s").build())
                 .withDataElement(relation)
                 .build();
         useFlex(pageContainer).withChildren(table1).build();
