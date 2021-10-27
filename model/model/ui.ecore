@@ -186,9 +186,10 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Table" eSuperTypes="#//VisualElement #//ReferenceTypedVisualElement">
     <eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eOperations name="getDefaultSortColumn" eType="#//Column"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="detail" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="columns" lowerBound="1"
-        upperBound="-1" eType="#//VisualElement" containment="true"/>
+        upperBound="-1" eType="#//Column" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="rowActions" upperBound="-1"
         eType="#//Action"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
@@ -455,10 +456,11 @@
   <eClassifiers xsi:type="ecore:EClass" name="Link" eSuperTypes="#//VisualElement #//ReferenceTypedVisualElement">
     <eOperations name="getColumns" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eOperations name="getDefaultSortColumn" eType="#//Column"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
         eType="#//Action"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="parts" lowerBound="1" upperBound="-1"
-        eType="#//VisualElement" containment="true"/>
+        eType="#//Column" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="filters" upperBound="-1"
         eType="#//Filter" containment="true"/>
   </eClassifiers>
@@ -518,6 +520,28 @@
         eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="relationType" lowerBound="1"
         eType="#//data/RelationType"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Column" eSuperTypes="#//VisualElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="format" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="sort" lowerBound="1" eType="#//Sort"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Sort">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value="How the child is inscribed into the available space."/>
+    </eAnnotations>
+    <eLiterals name="ASC" value="1">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="documentation" value="The child can be at most as large as the available space (but is allowed to be smaller).&#xA;&#xA;The Flexible widget assigns this kind of FlexFit to its child."/>
+      </eAnnotations>
+    </eLiterals>
+    <eLiterals name="DESC" value="2">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="documentation" value="The child is forced to fill the available space.&#xA;&#xA;The Expanded widget assigns this kind of FlexFit to its child."/>
+      </eAnnotations>
+    </eLiterals>
+    <eLiterals name="NONE"/>
   </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
