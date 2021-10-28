@@ -123,7 +123,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isInCard" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="hideBy" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="hiddenBy" eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isReadOnly" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
