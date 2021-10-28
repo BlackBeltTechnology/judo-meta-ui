@@ -2,10 +2,12 @@ package hu.blackbelt.judo.meta.ui.runtime;
 
 import hu.blackbelt.judo.meta.ui.Application;
 import hu.blackbelt.judo.meta.ui.Axis;
+import hu.blackbelt.judo.meta.ui.Button;
 import hu.blackbelt.judo.meta.ui.Stretch;
 import hu.blackbelt.judo.meta.ui.Container;
 import hu.blackbelt.judo.meta.ui.CrossAxisAlignment;
 import hu.blackbelt.judo.meta.ui.Flex;
+import hu.blackbelt.judo.meta.ui.Input;
 import hu.blackbelt.judo.meta.ui.LayoutType;
 import hu.blackbelt.judo.meta.ui.Link;
 import hu.blackbelt.judo.meta.ui.MainAxisAlignment;
@@ -25,6 +27,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
@@ -627,5 +630,31 @@ public class UiUtils {
     	}
     	
     	return formattedAttributes;
+    }
+    
+    public static void setOrderForVisualElementOfPage(final PageDefinition page) {
+    	page.getContainers().forEach(container -> setVisualElementOrder(container, new AtomicInteger(0)));
+    }
+    
+    private static void setVisualElementOrder(final VisualElement visualElement, AtomicInteger order) {
+    	if (visualElement instanceof Container) {
+    		((Container) visualElement).getChildren().forEach(child -> setVisualElementOrder(child, order));
+    	} else if (visualElement instanceof TabController) {
+    		order.set(order.intValue() + 1);
+    		visualElement.setOrder(order.intValue());
+    		((TabController) visualElement).getTabs().forEach(tab -> setVisualElementOrder(tab.getElement(), order));
+    	} else if (visualElement instanceof Button) {
+    		order.set(order.intValue() + 1);
+    		visualElement.setOrder(order.intValue());
+    	} else if (visualElement instanceof Input) {
+    		order.set(order.intValue() + 1);
+    		visualElement.setOrder(order.intValue());
+    	} else if (visualElement instanceof Link) {
+    		order.set(order.intValue() + 1);
+    		visualElement.setOrder(order.intValue());
+    	} else if (visualElement instanceof Table) {
+    		order.set(order.intValue() + 1);
+    		visualElement.setOrder(order.intValue());
+    	}
     }
 }
