@@ -15,7 +15,8 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.epsilon.evl.emf.validation,
  org.eclipse.ui.ide,
  hu.blackbelt.epsilon.runtime.execution,
- org.eclipse.epsilon.common
+ org.eclipse.epsilon.common,
+ org.eclipse.emf.common
 Export-Package: hu.blackbelt.judo.meta.ui,
  hu.blackbelt.judo.meta.ui.data,
  hu.blackbelt.judo.meta.ui.data.impl,
