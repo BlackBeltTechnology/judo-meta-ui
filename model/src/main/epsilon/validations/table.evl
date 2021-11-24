@@ -1,50 +1,14 @@
 context UI!ui::Table {
-	
-	guard: self.getPage().isDefined()
-	
+    
+    guard: self.getPage().isDefined()
+    
     constraint ActionsAreValid {
         check: self.actions.forAll(a | self.getPage().actions.contains(a))
         message: "Actions of table " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
     }
-    
-    constraint PopupActionItemsAreValid {
-        guard: self.actions.exists(a | a.isKindOf(UI!ui::PopupAction))
-        check: self.actions.filter(a | a.isKindOf(UI!ui::PopupAction)).forAll(a | a.items.forAll(i | self.getPage().actions.contains(i)))
-        message: "Actions of table popup action" + self.getFQName() + " must belong to " + self.getPage().getFQName()
-    }
-    
-    constraint PopupActionItemsAreValidKind {
-        guard: self.actions.exists(a | a.isKindOf(UI!ui::PopupAction))
-        check: self.actions.filter(a | a.isKindOf(UI!ui::PopupAction)).forAll(a | not a.items.exists(i | i.isKindOf(UI!ui::PopupAction)))
-        message: "Actions of table popup action " + self.getFQName() + " cannot have popup actions as items."
-    }
-    
-    critique PopupActionItemsAreDefined {
-        guard: self.actions.isKindOf(UI!ui::PopupAction)
-        check: self.actions.filter(a | a.isKindOf(UI!ui::PopupAction)).forAll(a | not a.items.isEmpty())
-        message: "Table Popup action " + self.getFQName() + " should have at least one item"
-    }
-    
-    constraint RowActionsAreValid {
-        check: self.rowActions.forAll(a | self.getPage().actions.contains(a))
-        message: "Row actions of table " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
-    }
-    
-    constraint PopupRowActionItemsAreValid {
-        guard: self.rowActions.exists(a | a.isKindOf(UI!ui::PopupAction))
-        check: self.rowActions.filter(a | a.isKindOf(UI!ui::PopupAction)).forAll(a | a.items.forAll(i | self.getPage().actions.contains(i)))
-        message: "Row actions of table popup action" + self.getFQName() + " must belong to " + self.getPage().getFQName()
-    }
-    
-    constraint PopupRowActionItemsAreValidKind {
-        guard: self.rowActions.exists(a | a.isKindOf(UI!ui::PopupAction))
-        check: self.rowActions.filter(a | a.isKindOf(UI!ui::PopupAction)).forAll(a | not a.items.exists(i | i.isKindOf(UI!ui::PopupAction)))
-        message: "Actions of table popup row action " + self.getFQName() + " cannot have popup actions as items."
-    }
-    
-    critique PopupRowActionItemsAreDefined {
-        guard: self.rowActions.isKindOf(UI!ui::PopupAction)
-        check: self.rowActions.filter(a | a.isKindOf(UI!ui::PopupAction)).forAll(a | not a.items.isEmpty())
-        message: "Table Popup row action " + self.getFQName() + " should have at least one item"
-    }
+
+	constraint RowActionsAreValid {
+	    check: self.rowActions.forAll(a | self.getPage().actions.contains(a))
+	    message: "Row actions of table " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
+	}
 }
