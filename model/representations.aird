@@ -2007,7 +2007,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="53a2a9e5-c3f4-4de6-b7c1-a0197bbccd1d">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="4f8e46a2-f07a-4158-9eb2-599477cf36f1">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -9573,9 +9573,9 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EReferenceNode']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_UmgYjkuqEeyyDdTm0zjEDA" name="shownActions : Int" tooltipText="">
-        <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//Table/shownActions"/>
-        <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//Table/shownActions"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_UmgYjkuqEeyyDdTm0zjEDA" name="shownRowActions : Int" tooltipText="">
+        <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//Table/shownRowActions"/>
+        <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//Table/shownRowActions"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_Umg_kEuqEeyyDdTm0zjEDA" labelAlignment="LEFT">
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']/@style"/>
         </ownedStyle>
