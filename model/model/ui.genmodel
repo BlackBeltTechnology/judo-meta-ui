@@ -443,7 +443,7 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//ActionGroup">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ActionGroup/actions"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionGroup/shownActions"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionGroup/featuredActions"/>
     </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"

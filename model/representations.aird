@@ -2007,7 +2007,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="0306aafb-b1ee-4723-8035-0f61b3cd5dbc">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A_x346AbEeqUmqALEBtWCw" name="visual elements diagram" repPath="#_A_wpwKAbEeqUmqALEBtWCw" changeId="44824637-05e7-4e35-aed8-91fcc37ec77d">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -11048,9 +11048,9 @@
         <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@style"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']"/>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_dAOYVklAEeyoOdb35t4ftQ" name="shownActions : Int = 0" tooltipText="">
-        <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//ActionGroup/shownActions"/>
-        <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//ActionGroup/shownActions"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_dAOYVklAEeyoOdb35t4ftQ" name="featuredActions : Int = 0" tooltipText="">
+        <target xmi:type="ecore:EAttribute" href="model/ui.ecore#//ActionGroup/featuredActions"/>
+        <semanticElements xmi:type="ecore:EAttribute" href="model/ui.ecore#//ActionGroup/featuredActions"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_jkBch0lAEeyoOdb35t4ftQ" labelAlignment="LEFT" description="_Fo5YJ6AbEeqUmqALEBtWCw">
           <labelFormat>bold</labelFormat>
         </ownedStyle>
