@@ -68,64 +68,6 @@ public class UiValidationTest {
     }
 
     @Test
-    void testPopupActions() throws Exception {
-
-        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).build();
-        PageDefinition page = newPageDefinitionBuilder().withName("page").withPageType(PageType.VIEW).build();
-        PageContainer pageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
-        usePageDefinition(page).withContainers(pageContainer).build();
-
-        Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
-        Button button1 = newButtonBuilder().withName("button1").withAction(newPopupActionBuilder().withName("popup0").build()).build();
-        PopupAction popupAction = newPopupActionBuilder().withName("popup1").build();
-        Button button2 = newButtonBuilder().withName("button2")
-                    .withAction(newPopupActionBuilder().withName("popup2")
-                        .withItems(popupAction).build()).build();
-
-        Button button3 = newButtonBuilder().withName("button3")
-                .withAction(newPopupActionBuilder().withName("popup3")
-                        .withItems(newCallOperationActionBuilder().withName("callop1").build(),
-                                newCallOperationActionBuilder().withName("callop2").build()).build()).build();
-        usePageDefinition(page).withActions(button1.getAction(), button2.getAction(), button3.getAction(), popupAction).build();
-
-        useFlex(pageContainer).withChildren(pageFlexCh1).build();
-        useFlex(pageFlexCh1).withChildren(button1, button2, button3).build();
-
-        ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
-        ClassType type = newClassTypeBuilder().withName("Type").withIsActor(true).build();
-
-        RelationType access = newRelationTypeBuilder().withName("access").withTarget(type).withIsAccess(true).withIsCollection(true).build();
-        useClassType(actor).withRelations(access).build();
-
-        OperationType op1 = newOperationTypeBuilder().withName("op1").build();
-        OperationType op2 = newOperationTypeBuilder().withName("op2").build();
-
-        useClassType(type).withOperations(op1, op2).build();
-
-        useCallOperationAction((CallOperationAction)((PopupAction)button3.getAction()).getItems().get(0))
-                .withOperation(op1).build();
-        useCallOperationAction((CallOperationAction)((PopupAction)button3.getAction()).getItems().get(1))
-                .withOperation(op2).build();
-
-        Application app = newApplicationBuilder().
-                withName("APP")
-                .withLayoutTypes(layoutType)
-                .withDataElements(actor)
-                .withActor(actor)
-                .withPages(page)
-                .withDashboard(page)
-                .build();
-
-        uiModel.addContent(app);
-
-        runEpsilon(ImmutableList.of(
-        		"PopupActionItemsAreValid|Actions of popup action button APP::page::pageFlex::pageFlexCh1::button3 must belong to APP::page",
-        		"PopupActionItemsAreValidKind|Actions of popup action button APP::page::pageFlex::pageFlexCh1::button2 cannot have popup actions as items."),
-                ImmutableList.of("PopupActionItemsAreDefined|Popup action of button APP::page::pageFlex::pageFlexCh1::button1 should have at least one item"));
-
-    }
-    
-    @Test
     void testMasks() throws Exception {
     	StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
     	AttributeType atr1 = newAttributeTypeBuilder().withName("atr1")
