@@ -1,9 +1,13 @@
 context UI!ui::Button {
     
-    guard: self.getPage().isDefined()
-    
     constraint ActionIsValid {
+        guard: self.getPage().isDefined()
         check: self.getPage().actions.contains(self.action)
         message: "Action of button " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
+    }
+    
+     constraint ButtonHasLabelOrIcon {
+        check: (self.label.isDefined() and self.label.trim().length() > 0) or self.icon.isDefined()
+        message: "Button " + self.getFQName() + " must either have a label or an icon."
     }
 }
