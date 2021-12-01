@@ -478,8 +478,6 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="LabeledElement" abstract="true">
-    <eOperations name="getIsLabelVisible" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsIconVisible" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
   </eClassifiers>

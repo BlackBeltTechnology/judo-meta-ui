@@ -414,9 +414,6 @@
     <genClasses ecoreClass="ui.ecore#//LabeledElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/label"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//LabeledElement/icon"/>
-      <genOperations ecoreOperation="ui.ecore#//LabeledElement/getIsLabelVisible"
-          body="return this.getLabel() != null &amp;&amp; this.getLabel().trim().length() > 0;"/>
-      <genOperations ecoreOperation="ui.ecore#//LabeledElement/getIsIconVisible" body="return this.getIcon() != null;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Frame">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Frame/elevation"/>

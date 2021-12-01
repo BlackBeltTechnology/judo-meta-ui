@@ -2,6 +2,6 @@ context UI!ui::IconImage {
 
     constraint IconImageHasIcon {
         check: self.icon.isDefined()
-        message: "Icon image " + self.getFQName() + " must have an icon."
+        message: "Icon image " + self.getFQName() + " must have an icon defined."
     }
 }

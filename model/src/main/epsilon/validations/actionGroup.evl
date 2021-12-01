@@ -3,6 +3,6 @@ context UI!ui::ActionGroup {
      constraint ActionGroupHasLabelOrIcon {
         guard: self.featuredActions < self.actions.size()
         check: (self.label.isDefined() and self.label.trim().length() > 0) or self.icon.isDefined()
-        message: "Action Group " + self.getFQName() + " has hidden actions, so it must either have a label or an icon."
+        message: "Action Group " + self.getFQName() + " has hidden actions, so it must either have a label or an icon defined."
     }
 }
