@@ -15,13 +15,15 @@ import org.eclipse.epsilon.common.util.UriUtil;
 
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.ScriptExecutionException;
+import hu.blackbelt.judo.meta.ui.runtime.UiModel.UiValidationException;
 
 public class UiEpsilonValidator {
 	
 	public static void validateUi(Log log,
                                    UiModel uiModel,
-                                   URI scriptRoot) throws ScriptExecutionException, URISyntaxException
+                                   URI scriptRoot) throws ScriptExecutionException, URISyntaxException, UiValidationException
 	{
 		validateUi(log, uiModel, scriptRoot, emptyList(), emptyList());
 	}
@@ -30,7 +32,7 @@ public class UiEpsilonValidator {
                                    UiModel uiModel,
                                    URI scriptRoot,
                                    Collection<String> expectedErrors,
-                                   Collection<String> expectedWarnings) throws ScriptExecutionException, URISyntaxException
+                                   Collection<String> expectedWarnings) throws ScriptExecutionException, URISyntaxException, UiValidationException
 	{		
 		ExecutionContext executionContext = executionContextBuilder()
 	            .log(log)
@@ -58,6 +60,13 @@ public class UiEpsilonValidator {
 	                            .expectedWarnings(expectedWarnings)
 	                            .build());
 
+	        } catch (EvlScriptExecutionException ex) {
+	            log.error("EVL validation failed: " + ex.getMessage() +
+	                    "\n  - unexpected errors: " + ex.getUnexpectedErrors() +
+	                    "\n  - unexpected warnings: " + ex.getUnexpectedWarnings() +
+	                    "\n  - missing errors: " + ex.getErrorsNotFound() +
+	                    "\n  - missing warnings: " + ex.getWarningsNotFound());
+	            throw new UiModel.UiValidationException(uiModel);
 	        } finally {
 	            executionContext.commit();
 	            try {

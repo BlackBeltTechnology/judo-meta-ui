@@ -1,0 +1,8 @@
+context UI!ui::Switch {
+
+    constraint SwitchHasLabel {
+        check: self.label.isDefined() and self.label.trim().length() > 0
+        message: "Switch " + self.getFQName() + " must have a label."
+    }
+}
+

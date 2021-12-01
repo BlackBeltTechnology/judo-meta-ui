@@ -1,7 +1,7 @@
 context UI!ui::Label {
 
     constraint LabelHasLabelOrIcon {
-        check: self.getIsLabelVisible() or self.getIsIconVisible()
-        message: "Label " + self.getFQName() + " must have a visible label or visible icon "
+        check: (self.label.isDefined() and self.label.trim().length() > 0) or self.icon.isDefined()
+        message: "Label " + self.getFQName() + " must have a label or an icon defined."
     }
 }
