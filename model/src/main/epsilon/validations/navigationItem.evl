@@ -1,0 +1,7 @@
+context UI!ui::NavigationItem {
+
+    constraint NavigationItemHasLabelOrIcon {
+        check: (self.label.isDefined() and self.label.trim().length() > 0) or self.icon.isDefined()
+        message: "Navigation item " + self.getFQName() + " must either have a label or an icon."
+    }
+}
