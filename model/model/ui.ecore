@@ -119,15 +119,15 @@
         defaultValueLiteral="false"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="stretch" lowerBound="1"
         eType="#//Stretch" defaultValueLiteral="NONE"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="enabledBy" eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isInCard" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="hiddenBy" eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isReadOnly" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="order" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="hiddenBy" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="enabledBy" eType="#//data/AttributeType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Icon" eSuperTypes="#//NamedElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="TabController" eSuperTypes="#//VisualElement">
@@ -369,6 +369,8 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="placement" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="#//ActionType"
         defaultValueLiteral="PAGE"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="hiddenBy" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="enabledBy" eType="#//data/AttributeType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageAction" abstract="true" eSuperTypes="#//Action">
     <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
