@@ -43,7 +43,7 @@ public class UiValidationTest {
                 .build();
         
         uiModel = UiModel.buildUiModel()
-        		.uiModelResourceSupport(uiModelSupport)
+                .uiModelResourceSupport(uiModelSupport)
                 .name("test")
                 .build();
     }
@@ -51,7 +51,7 @@ public class UiValidationTest {
     private void runEpsilon (Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
             UiEpsilonValidator.validateUi(log,
-            		uiModel,
+                    uiModel,
                     UiEpsilonValidator.calculateUiValidationScriptURI(),
                     expectedErrors,
                     expectedWarnings);
@@ -69,24 +69,24 @@ public class UiValidationTest {
 
     @Test
     void testMasks() throws Exception {
-    	StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
-    	AttributeType atr1 = newAttributeTypeBuilder().withName("atr1")
+        StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
+        AttributeType atr1 = newAttributeTypeBuilder().withName("atr1")
                 .withDataType(str)
                 .withMemberType(MemberType.STORED)
                 .build();
-    	AttributeType atr2 = newAttributeTypeBuilder().withName("atr2")
+        AttributeType atr2 = newAttributeTypeBuilder().withName("atr2")
                 .withDataType(str)
                 .withMemberType(MemberType.STORED)
                 .build();
-    	AttributeType atr3 = newAttributeTypeBuilder().withName("atr3")
+        AttributeType atr3 = newAttributeTypeBuilder().withName("atr3")
                 .withDataType(str)
                 .withMemberType(MemberType.STORED)
                 .build();
-    	AttributeType atr4 = newAttributeTypeBuilder().withName("atr4")
+        AttributeType atr4 = newAttributeTypeBuilder().withName("atr4")
                 .withDataType(str)
                 .withMemberType(MemberType.STORED)
                 .build();
-    	
+        
         PageDefinition viewPage1 = newPageDefinitionBuilder().withName("page1").withPageType(PageType.VIEW).build();
         PageDefinition viewPage2 = newPageDefinitionBuilder().withName("page2").withPageType(PageType.VIEW).build();
         PageDefinition tablePage = newPageDefinitionBuilder().withName("table page").withPageType(PageType.TABLE).build();
@@ -111,22 +111,22 @@ public class UiValidationTest {
         usePageDefinition(viewPage1).withMask(mask1).withDataElement(access).build();
         usePageDefinition(tablePage).withMask(mask2).withDataElement(access).build();
         usePageDefinition(viewPage2).withMask(mask3).withDataElement(access).build();
-    	
-    	Application app = newApplicationBuilder().
+        
+        Application app = newApplicationBuilder().
                 withName("APP")
                 .withDataElements(actor)
                 .withActor(actor)
                 .withPages(viewPage1, tablePage, viewPage2)
                 .build();
-    	
-    	uiModel.addContent(app);
-    	
-    	runEpsilon(ImmutableList.of(
-        		"MaskAttributesAreValid|Mask of page1 contains invalid attributes: atr4.",
-        		"MaskAttributesAreValid|Mask of table page contains invalid attributes: atr4.",
-        		"MaskRelationIsValid|Mask relation of page1 contains invalid relation: access.",
-    			"TablePageMaskRelationIsValid|Table mask relation of table page contains invalid relation: relation.",
-    			"MaskRelationAttributeTypesAreValid|Mask relation of page2 contains invalid attributes: atr3."),
+        
+        uiModel.addContent(app);
+        
+        runEpsilon(ImmutableList.of(
+                "MaskAttributesAreValid|Mask of page1 contains invalid attributes: atr4.",
+                "MaskAttributesAreValid|Mask of table page contains invalid attributes: atr4.",
+                "MaskRelationIsValid|Mask relation of page1 contains invalid relation: access.",
+                "TablePageMaskRelationIsValid|Table mask relation of table page contains invalid relation: relation.",
+                "MaskRelationAttributeTypesAreValid|Mask relation of page2 contains invalid attributes: atr3."),
                 ImmutableList.of());
     }
 }
