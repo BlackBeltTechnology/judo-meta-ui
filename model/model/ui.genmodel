@@ -301,6 +301,7 @@
     <genClasses ecoreClass="ui.ecore#//Formatted">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Formatted/format"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Formatted/attributeType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Formatted/isMultiLine"/>
     </genClasses>
     <genClasses image="false" ecoreClass="ui.ecore#//Button">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Button/action"/>
