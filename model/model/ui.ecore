@@ -327,6 +327,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="format" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isMultiLine" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Button" eSuperTypes="#//VisualElement #//ReferenceTypedVisualElement">
     <eOperations name="isSaveButton" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
