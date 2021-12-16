@@ -637,10 +637,11 @@ public class UiUtils {
     	
     	String formattedMask = "{";
     	
-    	formattedMask += getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+		String attributes = getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+    	formattedMask += attributes;
     	
     	if (!((RelationType) table.getDataElement()).isIsOptional()) {
-        	formattedMask += getRequiredRelationsFormattedMask((RelationType) table.getDataElement());
+        	formattedMask += getRequiredRelationsFormattedMask((RelationType) table.getDataElement(), attributes.isEmpty());
     	}
     	
     	formattedMask += "}";
@@ -660,10 +661,11 @@ public class UiUtils {
     	
     	String formattedMask = "{";
     	
-    	formattedMask += getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+    	String attributes = getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+    	formattedMask += attributes;
     	
     	if (!((RelationType) link.getDataElement()).isIsOptional()) {
-        	formattedMask += getRequiredRelationsFormattedMask((RelationType) link.getDataElement());
+        	formattedMask += getRequiredRelationsFormattedMask((RelationType) link.getDataElement(), attributes.isEmpty());
     	}
     	
     	formattedMask += "}";
@@ -674,22 +676,26 @@ public class UiUtils {
     	String formattedMask = relation.getName() + "{";
     	
     	if (relation.getIsRelationKindComposition()) {
-        	formattedMask += getFormattedMaskAttributes(
+        	String attributes = getFormattedMaskAttributes(
         			relation.getTarget().getAttributes().stream().filter(attribute -> attribute.isIsRequired()).collect(Collectors.toList())
         		);
         	
-	    	formattedMask += getRequiredRelationsFormattedMask(relation);
+        	formattedMask += attributes;
+	    	formattedMask += getRequiredRelationsFormattedMask(relation, attributes.isEmpty());
     	}
     	
     	return formattedMask + "}";
     }
     
-    private static String getRequiredRelationsFormattedMask(RelationType relation) {
+    private static String getRequiredRelationsFormattedMask(RelationType relation, boolean isAttributesStringEmpty) {
     	var requiredRelations = relation.getTarget().getRelations().stream().filter(rel -> !rel.isIsOptional()).collect(Collectors.toList());
     	
     	String formattedMask = "";
 		for (int i = 0; i < requiredRelations.size(); i++) {
-			formattedMask += "," + getFormattedMaskRequiredParts(requiredRelations.get(i));
+			if (i != 0 || !isAttributesStringEmpty) {
+				formattedMask += ",";
+			}
+			formattedMask += getFormattedMaskRequiredParts(requiredRelations.get(i));
 		}
 		
 		return formattedMask;
