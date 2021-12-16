@@ -19,6 +19,7 @@ import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Table;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 import hu.blackbelt.judo.meta.ui.data.AttributeType;
+import hu.blackbelt.judo.meta.ui.data.DataElement;
 import hu.blackbelt.judo.meta.ui.data.RelationType;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
@@ -619,17 +620,85 @@ public class UiUtils {
     	return formattedMask;
     }
     
-    private static String getFormattedMaskAttributes(final List<AttributeType> attributes) {
-    	String formattedAttributes = "";
+    private static String getFormattedMaskAttributes(final List<AttributeType> attributes) {    	
+    	return attributes.stream().map(attribute -> attribute.getName()).collect(Collectors.joining(","));
+    }
+    
+    public static String getFormattedMaskStringForTableRange(final Table table) {
+    	if (table.getPageDefinition().getMask() == null) return "{}";
     	
-    	for(int i=0; i < attributes.size(); i++) {
-    		formattedAttributes += attributes.get(i).getName();
-    		if (i != attributes.size() - 1) {
-    			formattedAttributes += ",";
-    		}
+    	MaskRelation targetMaskRelation =
+    			table.getPageDefinition().getMask().getMaskRelations().stream()
+	    			.filter(maskRelation -> ((RelationType) table.getDataElement()).equals(maskRelation.getRelationType()))
+	    			.findFirst()
+	    			.orElse(null);
+    	
+    	if (targetMaskRelation == null) return "{}";
+    	
+    	String formattedMask = "{";
+    	
+		String attributes = getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+    	formattedMask += attributes;
+    	
+    	if (!((RelationType) table.getDataElement()).isIsOptional()) {
+        	formattedMask += getRequiredRelationsFormattedMask((RelationType) table.getDataElement(), attributes.isEmpty());
     	}
     	
-    	return formattedAttributes;
+    	formattedMask += "}";
+    	return formattedMask;
+    }
+    
+    public static String getFormattedMaskStringForLinkRange(final Link link) {
+		if (link.getPageDefinition().getMask() == null) return "{}";
+    	
+    	MaskRelation targetMaskRelation =
+    			link.getPageDefinition().getMask().getMaskRelations().stream()
+	    			.filter(maskRelation -> ((RelationType) link.getDataElement()).equals(maskRelation.getRelationType()))
+	    			.findFirst()
+	    			.orElse(null);
+    	
+    	if (targetMaskRelation == null) return "{}";
+    	
+    	String formattedMask = "{";
+    	
+    	String attributes = getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+    	formattedMask += attributes;
+    	
+    	if (!((RelationType) link.getDataElement()).isIsOptional()) {
+        	formattedMask += getRequiredRelationsFormattedMask((RelationType) link.getDataElement(), attributes.isEmpty());
+    	}
+    	
+    	formattedMask += "}";
+    	return formattedMask;
+    }
+    
+    private static String getFormattedMaskRequiredParts(final RelationType relation) {
+    	String formattedMask = relation.getName() + "{";
+    	
+    	if (relation.getIsRelationKindComposition()) {
+        	String attributes = getFormattedMaskAttributes(
+        			relation.getTarget().getAttributes().stream().filter(attribute -> attribute.isIsRequired()).collect(Collectors.toList())
+        		);
+        	
+        	formattedMask += attributes;
+	    	formattedMask += getRequiredRelationsFormattedMask(relation, attributes.isEmpty());
+    	}
+    	
+    	return formattedMask + "}";
+    }
+    
+    private static String getRequiredRelationsFormattedMask(RelationType relation, boolean isAttributesStringEmpty) {
+    	var requiredRelations = relation.getTarget().getRelations().stream().filter(rel -> !rel.isIsOptional()).collect(Collectors.toList());
+    	
+    	String formattedMask = "";
+		for (int i = 0; i < requiredRelations.size(); i++) {
+			if (i != 0 || !isAttributesStringEmpty) {
+				formattedMask += ",";
+			}
+			formattedMask += getFormattedMaskRequiredParts(requiredRelations.get(i));
+		}
+		
+		return formattedMask;
     }
     
     public static void setOrderForVisualElementOfPage(final PageDefinition page) {
