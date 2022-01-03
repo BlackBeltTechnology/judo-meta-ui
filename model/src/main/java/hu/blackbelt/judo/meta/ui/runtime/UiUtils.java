@@ -19,6 +19,7 @@ import hu.blackbelt.judo.meta.ui.TabController;
 import hu.blackbelt.judo.meta.ui.Table;
 import hu.blackbelt.judo.meta.ui.VisualElement;
 import hu.blackbelt.judo.meta.ui.data.AttributeType;
+import hu.blackbelt.judo.meta.ui.data.DataElement;
 import hu.blackbelt.judo.meta.ui.data.RelationType;
 
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
@@ -566,7 +567,7 @@ public class UiUtils {
     	}
     	
     	for(int i=0; i < page.getMask().getMaskRelations().size(); i++) {
-    		formattedMask += page.getMask().getMaskRelations().get(i).getRelationType().getName();
+			formattedMask += page.getMask().getMaskRelations().get(i).getRelationType().getName();
     		
     		formattedMask += "{";
     		formattedMask += getFormattedMaskAttributes(page.getMask().getMaskRelations().get(i).getAttributeTypes());
@@ -581,14 +582,14 @@ public class UiUtils {
     	return formattedMask;
     }
     
-    public static String getFormattedMaskStringForTable(final Table table) {
-    	if (table.getPageDefinition().getMask() == null) return "{}";
+    public static String getFormattedMaskString(final DataElement relation, final PageDefinition page) {
+    	if (page.getMask() == null) return "{}";
     	
     	MaskRelation targetMaskRelation =
-    			table.getPageDefinition().getMask().getMaskRelations().stream()
-	    			.filter(maskRelation -> ((RelationType) table.getDataElement()).equals(maskRelation.getRelationType()))
-	    			.findFirst()
-	    			.orElse(null);
+		page.getMask().getMaskRelations().stream()
+			.filter(maskRelation -> ((RelationType) relation).equals(maskRelation.getRelationType()))
+			.findFirst()
+			.orElse(null);
     	
     	if (targetMaskRelation == null) return "{}";
     	
@@ -600,36 +601,61 @@ public class UiUtils {
     	return formattedMask;
     }
     
-    public static String getFormattedMaskStringForLink(final Link link) {
-    	if (link.getPageDefinition().getMask() == null) return "{}";
-    	
-    	MaskRelation targetMaskRelation =
-    			link.getPageDefinition().getMask().getMaskRelations().stream()
-	    			.filter(maskRelation -> ((RelationType) link.getDataElement()).equals(maskRelation.getRelationType()))
-	    			.findFirst()
-	    			.orElse(null);
-    	
-    	if (targetMaskRelation == null) return "{}";
-    	
-    	String formattedMask = "{";
-    	
-    	formattedMask += getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
-    	
-    	formattedMask += "}";
-    	return formattedMask;
+    private static String getFormattedMaskAttributes(final List<AttributeType> attributes) {    	
+    	return attributes.stream().map(attribute -> attribute.getName()).collect(Collectors.joining(","));
     }
     
-    private static String getFormattedMaskAttributes(final List<AttributeType> attributes) {
-    	String formattedAttributes = "";
+    public static String getFormattedMaskStringForRange(final DataElement relation, final PageDefinition page) {
+		if (page.getMask() == null) return "{}";
+		
+		MaskRelation targetMaskRelation =
+			page.getMask().getMaskRelations().stream()
+				.filter(maskRelation -> relation.equals(maskRelation.getRelationType()))
+				.findFirst()
+				.orElse(null);
+		
+		if (targetMaskRelation == null) return "{}";
+		
+		String formattedMask = "{";
+		
+		String attributes = getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+		formattedMask += attributes;
+		
+		if (!((RelationType) relation).isIsOptional()) {
+			formattedMask += getRequiredRelationsFormattedMask(((RelationType) relation), attributes.isEmpty());
+		}
+		
+		formattedMask += "}";
+		return formattedMask;
+    }
+    
+    private static String getFormattedMaskRequiredParts(final RelationType relation) {
+    	String formattedMask = relation.getName() + "{";
     	
-    	for(int i=0; i < attributes.size(); i++) {
-    		formattedAttributes += attributes.get(i).getName();
-    		if (i != attributes.size() - 1) {
-    			formattedAttributes += ",";
-    		}
+    	if (relation.getIsRelationKindComposition()) {
+        	String attributes = getFormattedMaskAttributes(
+				relation.getTarget().getAttributes().stream().filter(attribute -> attribute.isIsRequired()).collect(Collectors.toList())
+			);
+        	
+        	formattedMask += attributes;
+	    	formattedMask += getRequiredRelationsFormattedMask(relation, attributes.isEmpty());
     	}
     	
-    	return formattedAttributes;
+    	return formattedMask + "}";
+    }
+    
+    private static String getRequiredRelationsFormattedMask(RelationType relation, boolean isAttributesStringEmpty) {
+		var requiredRelations = relation.getTarget().getRelations().stream().filter(rel -> !rel.isIsOptional()).collect(Collectors.toList());
+		
+		String formattedMask = "";
+		for (int i = 0; i < requiredRelations.size(); i++) {
+			if (i != 0 || !isAttributesStringEmpty) {
+				formattedMask += ",";
+			}
+			formattedMask += getFormattedMaskRequiredParts(requiredRelations.get(i));
+		}
+	
+		return formattedMask;
     }
     
     public static void setOrderForVisualElementOfPage(final PageDefinition page) {
