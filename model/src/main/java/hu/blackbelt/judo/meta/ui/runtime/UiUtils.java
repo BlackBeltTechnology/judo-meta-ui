@@ -567,7 +567,7 @@ public class UiUtils {
     	}
     	
     	for(int i=0; i < page.getMask().getMaskRelations().size(); i++) {
-    		formattedMask += page.getMask().getMaskRelations().get(i).getRelationType().getName();
+			formattedMask += page.getMask().getMaskRelations().get(i).getRelationType().getName();
     		
     		formattedMask += "{";
     		formattedMask += getFormattedMaskAttributes(page.getMask().getMaskRelations().get(i).getAttributeTypes());
@@ -586,10 +586,10 @@ public class UiUtils {
     	if (page.getMask() == null) return "{}";
     	
     	MaskRelation targetMaskRelation =
-			page.getMask().getMaskRelations().stream()
-				.filter(maskRelation -> ((RelationType) relation).equals(maskRelation.getRelationType()))
-				.findFirst()
-				.orElse(null);
+		page.getMask().getMaskRelations().stream()
+			.filter(maskRelation -> ((RelationType) relation).equals(maskRelation.getRelationType()))
+			.findFirst()
+			.orElse(null);
     	
     	if (targetMaskRelation == null) return "{}";
     	
@@ -654,7 +654,7 @@ public class UiUtils {
 			}
 			formattedMask += getFormattedMaskRequiredParts(requiredRelations.get(i));
 		}
-		
+	
 		return formattedMask;
     }
     
