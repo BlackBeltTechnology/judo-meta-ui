@@ -446,6 +446,9 @@
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ActionGroup/actions"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionGroup/featuredActions"/>
     </genClasses>
+    <genClasses ecoreClass="ui.ecore#//TimeInput">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TimeInput/baseUnit"/>
+    </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
@@ -691,6 +694,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/MimeType/type"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/MimeType/subType"/>
       </genClasses>
+      <genClasses ecoreClass="ui.ecore#//data/TimeType"/>
     </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>
