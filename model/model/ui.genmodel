@@ -696,5 +696,125 @@
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/TimeType"/>
     </nestedGenPackages>
+    <nestedGenPackages prefix="Layout" disposableProviderFactory="true" ecorePackage="ui.ecore#//layout">
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//layout/PageType">
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//layout/PageType/TABLE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//layout/PageType/CREATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//layout/PageType/VIEW"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//layout/PageType/UPDATE"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//layout/PageType/OPERATION_INPUT"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//layout/PageType/OPERATION_OUTPUT_VIEW"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//layout/PageType/OPERATION_OUTPUT_EDIT"/>
+      </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//layout/Orientation">
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//layout/Orientation/HORIZONTAL"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//layout/Orientation/VERTICAL"/>
+      </genEnums>
+      <genClasses ecoreClass="ui.ecore#//layout/Application"/>
+      <genClasses ecoreClass="ui.ecore#//layout/RootLayout">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/RootLayout/menu"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/RootLayout/routeroutlet"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/RootLayout/logo"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/RootLayout/userpanel"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Menu">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/Menu/items"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/MenuItem">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/MenuItem/icon"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/MenuItem/label"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/MenuItem/children"/>
+        <genOperations ecoreOperation="ui.ecore#//layout/MenuItem/navigate"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Navigator">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//layout/Navigator/routes"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Route">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Route/name"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//layout/Route/page"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Page">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Page/type"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/Page/appbar"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/Page/pagecontent"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Page/title"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//layout/Page/navigator"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/ActionBar">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/ActionBar/title"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/ActionBar/breadcrumb"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/ActionBar/actions"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/NewEClass10"/>
+      <genClasses ecoreClass="ui.ecore#//layout/Router"/>
+      <genClasses ecoreClass="ui.ecore#//layout/RouterOutlet">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//layout/RouterOutlet/page"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/PageContent">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/PageContent/children"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Breadcrumb">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/Breadcrumb/items"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/BreadcrumbItem">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/BreadcrumbItem/text"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Button">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Button/icon"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Button/label"/>
+        <genOperations ecoreOperation="ui.ecore#//layout/Button/action"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/NavigationButton">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference ui.ecore#//layout/NavigationButton/route"/>
+        <genOperations ecoreOperation="ui.ecore#//layout/NavigationButton/action"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/OperationButton"/>
+      <genClasses ecoreClass="ui.ecore#//layout/UserPanel">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/UserPanel/fullName"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/UserPanel/email"/>
+        <genOperations ecoreOperation="ui.ecore#//layout/UserPanel/logout"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Logo">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Logo/url"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Box">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Box/orientation"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/Box/children"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Box/bordered"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Box/label"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Input">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Input/label"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Input/icon"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Input/type"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Input/disabled"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Input/readonly"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Input/required"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Widget"/>
+      <genClasses ecoreClass="ui.ecore#//layout/Collection"/>
+      <genClasses ecoreClass="ui.ecore#//layout/AssociationCollection"/>
+      <genClasses ecoreClass="ui.ecore#//layout/AggregationCollection"/>
+      <genClasses ecoreClass="ui.ecore#//layout/DataSourceOperationButton">
+        <genOperations ecoreOperation="ui.ecore#//layout/DataSourceOperationButton/action"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/CustomOperationButton">
+        <genOperations ecoreOperation="ui.ecore#//layout/CustomOperationButton/action"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/DataSource"/>
+      <genClasses ecoreClass="ui.ecore#//layout/DataModel">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//layout/DataModel/attributes"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//layout/Attribute">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Attribute/name"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Attribute/type"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//layout/Attribute/isCollection"/>
+      </genClasses>
+    </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>

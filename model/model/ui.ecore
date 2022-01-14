@@ -788,4 +788,152 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TimeType" eSuperTypes="#//data/DataType"/>
   </eSubpackages>
+  <eSubpackages name="layout" nsURI="http://blackbelt.hu/judo/meta/ui/layout" nsPrefix="layout">
+    <eClassifiers xsi:type="ecore:EClass" name="Application"/>
+    <eClassifiers xsi:type="ecore:EClass" name="RootLayout">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="menu" lowerBound="1"
+          eType="#//layout/Menu" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="routeroutlet" lowerBound="1"
+          eType="#//layout/RouterOutlet" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="logo" lowerBound="1"
+          eType="#//layout/Logo" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="userpanel" eType="#//layout/UserPanel"
+          containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Menu">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
+          eType="#//layout/MenuItem" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="MenuItem">
+      <eOperations name="navigate"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="icon" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="children" upperBound="-1"
+          eType="#//layout/MenuItem" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Navigator">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="routes" upperBound="-1"
+          eType="#//layout/Route"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Route">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="page" lowerBound="1"
+          eType="#//layout/Page"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Page">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1"
+          eType="#//layout/PageType"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="appbar" lowerBound="1"
+          eType="#//layout/ActionBar" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="pagecontent" lowerBound="1"
+          eType="#//layout/PageContent" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="title" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="navigator" lowerBound="1"
+          eType="#//layout/Navigator"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ActionBar">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="title" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"
+          defaultValueLiteral=""/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="breadcrumb" lowerBound="1"
+          upperBound="-1" eType="#//layout/Breadcrumb" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
+          eType="#//layout/Button" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="NewEClass10"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Router"/>
+    <eClassifiers xsi:type="ecore:EClass" name="RouterOutlet">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="page" lowerBound="1"
+          eType="#//layout/Page"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="PageContent">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="children" upperBound="-1"
+          eType="#//layout/Widget" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Breadcrumb">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
+          eType="#//layout/BreadcrumbItem" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="BreadcrumbItem">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Button" eSuperTypes="#//layout/Widget">
+      <eOperations name="action"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="icon" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="NavigationButton" eSuperTypes="#//layout/Button">
+      <eOperations name="action"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="route" lowerBound="1"
+          eType="#//layout/Route"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="OperationButton" eSuperTypes="#//layout/Button"/>
+    <eClassifiers xsi:type="ecore:EClass" name="UserPanel">
+      <eOperations name="logout"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="fullName" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="email" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Logo">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="url" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="PageType">
+      <eLiterals name="TABLE"/>
+      <eLiterals name="CREATE" value="1"/>
+      <eLiterals name="VIEW" value="2"/>
+      <eLiterals name="UPDATE" value="3"/>
+      <eLiterals name="OPERATION_INPUT" value="4"/>
+      <eLiterals name="OPERATION_OUTPUT_VIEW" value="5"/>
+      <eLiterals name="OPERATION_OUTPUT_EDIT" value="6"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Box" eSuperTypes="#//layout/Widget">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="orientation" eType="#//layout/Orientation"
+          defaultValueLiteral="VERTICAL"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="children" upperBound="-1"
+          eType="#//layout/Widget" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="bordered" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Orientation">
+      <eLiterals name="HORIZONTAL"/>
+      <eLiterals name="VERTICAL" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Input" eSuperTypes="#//layout/Widget">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="icon" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="disabled" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="readonly" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Widget"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Collection" eSuperTypes="#//layout/Widget"/>
+    <eClassifiers xsi:type="ecore:EClass" name="AssociationCollection" eSuperTypes="#//layout/Collection"/>
+    <eClassifiers xsi:type="ecore:EClass" name="AggregationCollection" eSuperTypes="#//layout/Collection"/>
+    <eClassifiers xsi:type="ecore:EClass" name="DataSourceOperationButton" eSuperTypes="#//layout/OperationButton">
+      <eOperations name="action"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="CustomOperationButton" eSuperTypes="#//layout/OperationButton">
+      <eOperations name="action"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="DataSource"/>
+    <eClassifiers xsi:type="ecore:EClass" name="DataModel">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="attributes" upperBound="-1"
+          eType="#//layout/Attribute" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Attribute">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isCollection" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    </eClassifiers>
+  </eSubpackages>
 </ecore:EPackage>
