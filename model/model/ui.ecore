@@ -359,6 +359,7 @@
     <eOperations name="getIsSaveCreateAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsSaveEditAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsSaveInputAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsClearAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" lowerBound="1"
         eType="#//data/DataElement"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="confirmationCondition"
@@ -550,6 +551,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="baseUnit" eType="#//DurationUnit"
         defaultValueLiteral="SECOND"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ClearAction" eSuperTypes="#//Action"/>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
@@ -614,6 +616,7 @@
       <eOperations name="getIsTemplateable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getOwnerSimpleName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
       <eOperations name="getOwnerPackageNameTokens" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eOperations name="getIsClearable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="relationKind" lowerBound="1"
           eType="#//data/RelationKind" defaultValueLiteral="ASSOCIATION"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
