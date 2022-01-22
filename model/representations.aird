@@ -2019,7 +2019,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_jRRDcdTGEeqL4vnJuIAR0A" name="data diagram" repPath="#_jRPOQNTGEeqL4vnJuIAR0A" changeId="86b90eda-747d-443b-9961-bbcfb8f7c8c5">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_jRRDcdTGEeqL4vnJuIAR0A" name="data diagram" repPath="#_jRPOQNTGEeqL4vnJuIAR0A" changeId="c96f0e0e-78a0-4e7c-8322-0229fe2651c1">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#//data"/>
       </ownedRepresentationDescriptors>
@@ -15444,6 +15444,10 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_yEbPIcSfEeuJSIVAkFn0hg" fontName="Ubuntu" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_yEbPIsSfEeuJSIVAkFn0hg"/>
             </children>
+            <children xmi:type="notation:Node" xmi:id="_3WjCkHsWEeyb8ZCaGpqK9w" type="3010" element="_3WMdQHsWEeyb8ZCaGpqK9w">
+              <styles xmi:type="notation:FontStyle" xmi:id="_3WjCkXsWEeyb8ZCaGpqK9w" fontName="Ubuntu" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_3WjCknsWEeyb8ZCaGpqK9w"/>
+            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_jtjW0tTGEeqL4vnJuIAR0A"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_jtjW09TGEeqL4vnJuIAR0A"/>
           </children>
@@ -16948,6 +16952,14 @@
         <target xmi:type="ecore:EOperation" href="model/ui.ecore#//data/RelationType/getOwnerPackageNameTokens"/>
         <semanticElements xmi:type="ecore:EOperation" href="model/ui.ecore#//data/RelationType/getOwnerPackageNameTokens"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_yEBmgMSfEeuJSIVAkFn0hg" labelAlignment="LEFT">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_3WMdQHsWEeyb8ZCaGpqK9w" name="getIsClearable() : Boolean" tooltipText="getIsClearable() : Boolean">
+        <target xmi:type="ecore:EOperation" href="model/ui.ecore#//data/RelationType/getIsClearable"/>
+        <semanticElements xmi:type="ecore:EOperation" href="model/ui.ecore#//data/RelationType/getIsClearable"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_3WMdQXsWEeyb8ZCaGpqK9w" labelAlignment="LEFT">
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>

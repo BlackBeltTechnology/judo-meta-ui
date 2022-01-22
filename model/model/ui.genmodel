@@ -581,6 +581,8 @@
             body="return ((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getSimpleName();"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getOwnerPackageNameTokens"
             body="org.eclipse.emf.common.util.BasicEList&lt;java.lang.String> result = new org.eclipse.emf.common.util.BasicEList&lt;>();&#xA;result.addAll(((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getPackageNameTokens());&#xA;&#xA;return result;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsClearable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.SET);"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
