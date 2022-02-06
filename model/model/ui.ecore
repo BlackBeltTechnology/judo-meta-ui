@@ -553,6 +553,7 @@
         defaultValueLiteral="SECOND"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ClearAction" eSuperTypes="#//Action"/>
+  <eClassifiers xsi:type="ecore:EClass" name="TrinaryLogicCombo" eSuperTypes="#//Input"/>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
