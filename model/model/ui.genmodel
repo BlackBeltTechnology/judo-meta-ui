@@ -455,6 +455,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TimeInput/baseUnit"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//ClearAction"/>
+    <genClasses ecoreClass="ui.ecore#//TrinaryLogicCombo"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
