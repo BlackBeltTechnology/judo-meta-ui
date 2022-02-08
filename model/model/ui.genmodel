@@ -265,6 +265,10 @@
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getFormattedMask" body="return hu.blackbelt.judo.meta.ui.runtime.UiUtils.getFormattedMaskStringForPageDefinition(this);"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationOutputUpdate"
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT_UPDATE.equals(this.getPageType());"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getOriginalPageContainer"
+          body="return (hu.blackbelt.judo.meta.ui.PageContainer) this.getContainers().stream().filter(c -> c.getLayoutType().isOriginal()).findFirst().orElse(null);"/>
+      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getGeneratedPageContainers"
+          body="return org.eclipse.emf.common.util.ECollections.newBasicEList(this.getContainers().stream()&#xA;        .filter(c -> !c.getLayoutType().isOriginal() )&#xA;        .collect(java.util.stream.Collectors.toList()));"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Application">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/navigationController"/>
@@ -530,8 +534,6 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isAccess"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/behaviours"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isReadOnly"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isOrderable"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/RelationType/isFilterable"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsRelationEmbedded"
             body="return this.getRelationKind() != hu.blackbelt.judo.meta.ui.data.RelationKind.ASSOCIATION;"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsListable"
@@ -628,6 +630,8 @@
             body="return ((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getSimpleName();"/>
         <genOperations ecoreOperation="ui.ecore#//data/OperationType/getOwnerPackageNameTokens"
             body="org.eclipse.emf.common.util.BasicEList&lt;java.lang.String> result = new org.eclipse.emf.common.util.BasicEList&lt;>();&#xA;result.addAll(((hu.blackbelt.judo.meta.ui.data.ClassType)this.eContainer()).getPackageNameTokens());&#xA;&#xA;return result;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/OperationType/getIsInputRangeable"
+            body="return this.getInput() != null &amp;&amp; this.getInput().getTarget().isIsMapped();"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/OperationParameterType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/OperationParameterType/behaviours"/>
@@ -663,6 +667,8 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/ReferenceType/target"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ReferenceType/isOptional"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ReferenceType/isOrderable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/ReferenceType/isFilterable"/>
         <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsListable"
             body="return false;"/>
         <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsCreatable"

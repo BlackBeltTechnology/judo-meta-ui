@@ -263,6 +263,12 @@
     </eOperations>
     <eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eOperations name="getIsPageTypeOperationOutputUpdate" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getOriginalPageContainer" eType="#//PageContainer"/>
+    <eOperations name="getGeneratedPageContainers">
+      <eGenericType eClassifier="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList">
+        <eTypeArguments/>
+      </eGenericType>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="containers" lowerBound="1"
         upperBound="-1" eType="#//PageContainer" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="pageType" lowerBound="1"
@@ -517,7 +523,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeTypes" upperBound="-1"
         eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="relationType" lowerBound="1"
-        eType="#//data/RelationType"/>
+        eType="#//data/ReferenceType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Column" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="format" lowerBound="1"
@@ -631,11 +637,6 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isReadOnly" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="false"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isOrderable" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
-          defaultValueLiteral="false"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isFilterable" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="AttributeType" eSuperTypes="#//data/DataElement">
       <eOperations name="getIsMemberTypeMapped" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -670,6 +671,7 @@
       <eOperations name="getIsMapped" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getOwnerSimpleName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
       <eOperations name="getOwnerPackageNameTokens" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eOperations name="getIsInputRangeable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//data/OperationParameterType"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="output" eType="#//data/OperationParameterType"
@@ -773,6 +775,11 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isOptional" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isOrderable" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+          defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isFilterable" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="BinaryType" eSuperTypes="#//data/DataType">
       <eStructuralFeatures xsi:type="ecore:EReference" name="mimeTypes" lowerBound="1"
