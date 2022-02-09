@@ -12,7 +12,7 @@ context UI!ui::Mask {
 }
 
 context UI!ui::MaskRelation {
-	guard: self.eContainer.eContainer.dataElement.isDefined() and self.eContainer.eContainer.dataElement.target.isDefined()
+	guard: self.eContainer.eContainer.dataElement.isDefined() and self.eContainer.eContainer.dataElement.target.isDefined() and self.relationType.isKindOf(UI!ui::data::RelationType)
 	
 	constraint MaskRelationIsValid {
 		guard: not ((self.eContainer.eContainer.getIsPageTypeDashboard() and self.eContainer.eContainer.dataElement.isCollection) or self.eContainer.eContainer.getIsPageTypeTable())
