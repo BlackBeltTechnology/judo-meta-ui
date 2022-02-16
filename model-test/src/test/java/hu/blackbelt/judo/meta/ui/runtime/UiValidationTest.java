@@ -24,7 +24,6 @@ import java.util.Collection;
 import static hu.blackbelt.judo.meta.ui.data.util.builder.DataBuilders.*;
 import static hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport.uiModelResourceSupportBuilder;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
-import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.newApplicationBuilder;
 
 public class UiValidationTest {
 
@@ -87,9 +86,17 @@ public class UiValidationTest {
                 .withMemberType(MemberType.STORED)
                 .build();
         
-        PageDefinition viewPage1 = newPageDefinitionBuilder().withName("page1").withPageType(PageType.VIEW).build();
-        PageDefinition viewPage2 = newPageDefinitionBuilder().withName("page2").withPageType(PageType.VIEW).build();
-        PageDefinition tablePage = newPageDefinitionBuilder().withName("table page").withPageType(PageType.TABLE).build();
+        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).withOriginal(true).build();
+        PageContainer pageContainer1 = newPageContainerBuilder().withLayoutType(layoutType).withName("container").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        PageContainer pageContainer2 = newPageContainerBuilder().withLayoutType(layoutType).withName("container").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        PageContainer pageContainer3 = newPageContainerBuilder().withLayoutType(layoutType).withName("container").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        
+        PageDefinition viewPage1 = newPageDefinitionBuilder().withName("page1").withPageType(PageType.VIEW)
+                .withContainers(pageContainer1).build();
+        PageDefinition viewPage2 = newPageDefinitionBuilder().withName("page2").withPageType(PageType.VIEW)
+                .withContainers(pageContainer2).build();
+        PageDefinition tablePage = newPageDefinitionBuilder().withName("table page").withPageType(PageType.TABLE)
+                .withContainers(pageContainer3).build();
         
         ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
         ClassType class1 = newClassTypeBuilder().withName("class1").withAttributes(atr1).build();
@@ -117,6 +124,7 @@ public class UiValidationTest {
                 .withDataElements(actor)
                 .withActor(actor)
                 .withPages(viewPage1, tablePage, viewPage2)
+                .withLayoutTypes(layoutType)
                 .build();
         
         uiModel.addContent(app);

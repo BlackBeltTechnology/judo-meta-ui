@@ -72,6 +72,7 @@ public class UiUtilTest {
         LayoutType layoutType = newLayoutTypeBuilder()
                 .withName("test")
                 .withCols(8)
+                .withOriginal(true)
                 .build();
         PageDefinition page = newPageDefinitionBuilder()
                 .withName("page")
@@ -263,6 +264,7 @@ public class UiUtilTest {
         LayoutType layoutType = newLayoutTypeBuilder()
                 .withName("test")
                 .withCols(8)
+                .withOriginal(true)
                 .build();
 
         PageDefinition page = newPageDefinitionBuilder()
@@ -596,6 +598,7 @@ public class UiUtilTest {
         LayoutType layoutType = newLayoutTypeBuilder()
                 .withName("test")
                 .withCols(8)
+                .withOriginal(true)
                 .build();
 
         PageDefinition page = newPageDefinitionBuilder()
@@ -912,7 +915,7 @@ public class UiUtilTest {
         useClassType(actor).withRelations(relation).build();
         
         //2*12 horizontal in 1*8 page
-        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).build();
+        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).withOriginal(true).build();
 
         PageDefinition page = newPageDefinitionBuilder().withName("page").withDataElement(relation).withPageType(PageType.VIEW).build();
 
