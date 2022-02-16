@@ -1,6 +1,6 @@
 context UI!ui::PageDefinition {
     
-    constraint PageHAsOriginalContainer {
+    constraint PageHasOriginalContainer {
         check: self.containers.exists(c | c.layoutType.original)
         message: "Page definition " + self.name + " must have an original container."
     }
