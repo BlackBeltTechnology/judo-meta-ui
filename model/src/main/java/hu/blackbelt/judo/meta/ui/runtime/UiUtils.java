@@ -601,7 +601,7 @@ public class UiUtils {
     	return formattedMask;
     }
     
-    private static String getFormattedMaskAttributes(final List<AttributeType> attributes) {    	
+    private static String getFormattedMaskAttributes(final List<AttributeType> attributes) {
     	return attributes.stream().map(attribute -> attribute.getName()).collect(Collectors.joining(","));
     }
     
@@ -621,7 +621,7 @@ public class UiUtils {
 		String attributes = getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
 		formattedMask += attributes;
 		
-		if (!((RelationType) relation).isIsOptional()) {
+		if (relation instanceof RelationType && !((RelationType) relation).isIsOptional()) {
 			formattedMask += getRequiredRelationsFormattedMask(((RelationType) relation), attributes.isEmpty());
 		}
 		
