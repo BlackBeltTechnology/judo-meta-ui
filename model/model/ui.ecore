@@ -562,7 +562,7 @@
   <eClassifiers xsi:type="ecore:EClass" name="ClearAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="TrinaryLogicCombo" eSuperTypes="#//Input"/>
   <eClassifiers xsi:type="ecore:EClass" name="Authentication">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="realm" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="realm" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="claims" upperBound="-1"
         eType="#//Claim"/>
   </eClassifiers>
