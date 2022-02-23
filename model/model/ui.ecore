@@ -301,6 +301,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="principal" eType="#//data/ClassType"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="mimeTypes" upperBound="-1"
         eType="#//data/MimeType" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="authentication" eType="#//Authentication"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationController" eSuperTypes="#//NamedElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
@@ -560,6 +561,21 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ClearAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="TrinaryLogicCombo" eSuperTypes="#//Input"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Authentication">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="realm" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="claims" upperBound="-1"
+        eType="#//Claim"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Claim">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1" eType="#//ClaimType"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" lowerBound="1"
+        eType="#//data/AttributeType"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="ClaimType">
+    <eLiterals name="UNDEFINED"/>
+    <eLiterals name="EMAIL" value="1"/>
+    <eLiterals name="USERNAME" value="2"/>
+  </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
