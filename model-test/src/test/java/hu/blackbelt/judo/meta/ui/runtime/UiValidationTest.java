@@ -5,12 +5,7 @@ import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.ui.*;
-import hu.blackbelt.judo.meta.ui.data.AttributeType;
-import hu.blackbelt.judo.meta.ui.data.ClassType;
-import hu.blackbelt.judo.meta.ui.data.MemberType;
-import hu.blackbelt.judo.meta.ui.data.OperationType;
-import hu.blackbelt.judo.meta.ui.data.RelationType;
-import hu.blackbelt.judo.meta.ui.data.StringType;
+import hu.blackbelt.judo.meta.ui.data.*;
 import hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport;
 
 import org.eclipse.emf.common.util.URI;
@@ -49,6 +44,8 @@ public class UiValidationTest {
 
     private void runEpsilon (Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
+            // TODO JNG-3508
+            // uiModel.saveUiModel(uiSaveArgumentsBuilder().file(new File("target/test-classes", uiModel.getName() + "-ui.model")));
             UiEpsilonValidator.validateUi(log,
                     uiModel,
                     UiEpsilonValidator.calculateUiValidationScriptURI(),
@@ -135,6 +132,101 @@ public class UiValidationTest {
                 "MaskRelationIsValid|Mask relation of page1 contains invalid relation: access.",
                 "TablePageMaskRelationIsValid|Table mask relation of table page contains invalid relation: relation.",
                 "MaskRelationAttributeTypesAreValid|Mask relation of page2 contains invalid attributes: atr3."),
+                ImmutableList.of());
+    }
+
+    @Test
+    void testSmallTables() throws Exception {
+        StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
+        AttributeType atr1 = newAttributeTypeBuilder().withName("atr1")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .build();
+        AttributeType atr2 = newAttributeTypeBuilder().withName("atr2")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .build();
+        AttributeType atr3 = newAttributeTypeBuilder().withName("atr3")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .build();
+
+        ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
+        ClassType class1 = newClassTypeBuilder().withName("class1").withAttributes(atr1).build();
+        ClassType class2 = newClassTypeBuilder().withName("class2").withAttributes(atr2).build();
+        ClassType class3 = newClassTypeBuilder().withName("class3").withAttributes(atr3).build();
+
+        RelationType access = newRelationTypeBuilder().withName("access").withTarget(class1).withIsAccess(true).withIsCollection(true).build();
+        RelationType associationRelation = newRelationTypeBuilder().withName("relation").withTarget(class2).withRelationKind(RelationKind.ASSOCIATION).withIsCollection(true).build();
+        RelationType aggregationRelation = newRelationTypeBuilder().withName("aggregationRelation").withTarget(class3).withRelationKind(RelationKind.AGGREGATION).withIsCollection(true).build();
+
+        Table accessTable = newTableBuilder().withName("accessTable").withColumns(
+                        newColumnBuilder().withName("col").withFormat("%s").withLabel("col").withAttributeType(atr1).build()
+                )
+                .withDataElement(access)
+                .withIsSmallTable(true)
+                .build();
+        Table associationRelationTable = newTableBuilder().withName("relationTable").withColumns(
+                        newColumnBuilder().withName("col").withFormat("%s").withLabel("col").withAttributeType(atr2).build()
+                )
+                .withDataElement(associationRelation)
+                .withIsSmallTable(true)
+                .build();
+        Table aggregationRelationTable = newTableBuilder().withName("aggregationRelationTable").withColumns(
+                        newColumnBuilder().withName("col").withFormat("%s").withLabel("col").withAttributeType(atr3).build()
+                )
+                .withDataElement(aggregationRelation)
+                .withIsSmallTable(true)
+                .build();
+
+        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(12).build();
+
+        PageDefinition accessPage = newPageDefinitionBuilder().withName("accessPage").withDataElement(access).withPageType(PageType.VIEW).build();
+        PageContainer accessPageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+
+        PageDefinition associationRelationPage = newPageDefinitionBuilder().withName("relationPage").withDataElement(access).withPageType(PageType.VIEW).build();
+        PageContainer associationRelationPageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+
+        PageDefinition aggregationRelationPage = newPageDefinitionBuilder().withName("aggregationRelationPage").withDataElement(aggregationRelation).withPageType(PageType.VIEW).build();
+        PageContainer aggregationRelationPageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+
+        useFlex(accessPageContainer).withChildren(accessTable).build();
+        useFlex(associationRelationPageContainer).withChildren(associationRelationTable).build();
+        useFlex(aggregationRelationPageContainer).withChildren(aggregationRelationTable).build();
+
+        useClassType(actor).withRelations(access).build();
+        useClassType(class2).withRelations(associationRelation).build();
+        useClassType(class3).withRelations(aggregationRelation).build();
+
+        usePageDefinition(accessPage)
+                .withDataElement(access)
+                .withContainers(accessPageContainer)
+                .build();
+        usePageDefinition(associationRelationPage)
+                .withDataElement(associationRelation)
+                .withContainers(associationRelationPageContainer)
+                .build();
+        usePageDefinition(aggregationRelationPage)
+                .withDataElement(associationRelation)
+                .withContainers(aggregationRelationPageContainer)
+                .build();
+
+        Application app = newApplicationBuilder()
+                .withName("APP")
+                .withDashboard(accessPage)
+                .withDataTypes(str)
+                .withLayoutTypes(layoutType)
+                .withDataElements(actor, class1, class2, class3)
+                .withActor(actor)
+                .withPages(accessPage, associationRelationPage, aggregationRelationPage)
+                .build();
+
+        uiModel.addContent(app);
+
+        runEpsilon(ImmutableList.of(
+                        "SmallTableApplicable|Small Tables are only supported for non-access aggregation relations of table: APP::accessPage::pageFlex::accessTable",
+                        "SmallTableApplicable|Small Tables are only supported for non-access aggregation relations of table: APP::relationPage::pageFlex::relationTable"
+                ),
                 ImmutableList.of());
     }
 }
