@@ -212,6 +212,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/actions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/filters"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/shownRowActions"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/isSmallTable"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getFormattedMask" body="return hu.blackbelt.judo.meta.ui.runtime.UiUtils.getFormattedMaskString(this.getDataElement(), this.getPageDefinition());"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getDefaultSortColumn" body="return this.getColumns().stream()&#xA;&#x9;.filter(column -> !hu.blackbelt.judo.meta.ui.Sort.NONE.equals(column.getSort()))&#xA;&#x9;.findFirst()&#xA;&#x9;.orElse(null);&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getFormattedMaskForRange" body="return hu.blackbelt.judo.meta.ui.runtime.UiUtils.getFormattedMaskStringForRange(this.getDataElement(), this.getPageDefinition());"/>
