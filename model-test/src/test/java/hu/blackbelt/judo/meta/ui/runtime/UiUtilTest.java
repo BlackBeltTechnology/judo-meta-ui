@@ -1,46 +1,40 @@
 package hu.blackbelt.judo.meta.ui.runtime;
 
+import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
+import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
+import hu.blackbelt.judo.meta.ui.*;
+import hu.blackbelt.judo.meta.ui.data.*;
+import lombok.extern.slf4j.Slf4j;
+import org.eclipse.emf.common.util.EList;
+import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.*;
+
+import java.util.Collections;
+import java.util.Optional;
+
 import static hu.blackbelt.judo.meta.ui.data.util.builder.DataBuilders.*;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.Collections;
-import java.util.Optional;
-
-import hu.blackbelt.judo.meta.ui.*;
-import hu.blackbelt.judo.meta.ui.data.ClassType;
-import hu.blackbelt.judo.meta.ui.data.MemberType;
-import hu.blackbelt.judo.meta.ui.data.RelationType;
-
-import org.eclipse.emf.common.util.EList;
-import org.eclipse.emf.common.util.URI;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
-
+@Slf4j
 public class UiUtilTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(UiUtilTest.class);
     private final String createdSourceModelName = "urn:Ui.model";
     private UiModel uiModel;
     private final int rowHeight = 56;
 
     private void validateModel() throws Exception {
-        try {
-            logger.info("UI diagnostics: {}",uiModel.getDiagnosticsAsString());
+        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+            bufferedLog.info("UI diagnostics: " + uiModel.getDiagnosticsAsString());
             Assertions.assertTrue(uiModel.isValid());
-            UiEpsilonValidator.validateUi(new Slf4jLog(), uiModel, UiEpsilonValidator.calculateUiValidationScriptURI(),
+            UiEpsilonValidator.validateUi(bufferedLog, uiModel, UiEpsilonValidator.calculateUiValidationScriptURI(),
                     Collections.emptyList(), Collections.emptyList());
         } catch (EvlScriptExecutionException ex) {
-            logger.error("EVL failed", ex);
-            logger.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
-            logger.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
+            log.error("EVL failed", ex);
+            log.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
+            log.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
         }
     }
     
@@ -125,7 +119,7 @@ public class UiUtilTest {
 
         validateModel();
         
-        logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
         //organize invalid parent (first run)
         UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
         
@@ -133,7 +127,7 @@ public class UiUtilTest {
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
         UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
         
-        logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
         
         assertEquals(7, pageContainer.getRow());
         assertEquals(8, pageContainer.getCol());
@@ -141,7 +135,7 @@ public class UiUtilTest {
         assertEquals(4, page.getContainers().size());
         
         page.getContainers().stream().forEach(c -> {
-            logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
+            log.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
         });
         
         double sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
@@ -184,7 +178,7 @@ public class UiUtilTest {
         assertEquals(pageFlexCh2, group1.getChildren().get(1));
         assertEquals(pageFlexCh3, group2.getChildren().get(0));
 
-        logger.debug("Test organized model {} before second organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test organized model {} before second organizing {}",uiModel.getName(),printElement(pageContainer));
         //organize organized parent (second run)
         UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
 
@@ -192,7 +186,7 @@ public class UiUtilTest {
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
         UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
         
-        logger.debug("Test organized model {} after second organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test organized model {} after second organizing {}",uiModel.getName(),printElement(pageContainer));
 
         assertEquals(4, page.getContainers().size());
         
@@ -392,7 +386,7 @@ public class UiUtilTest {
         uiModel.addContent(app);
         validateModel();
         
-        logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
         //organize invalid parent (first run)
         UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
 
@@ -400,7 +394,7 @@ public class UiUtilTest {
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
         UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
         
-        logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
         
         assertEquals(28, pageContainer.getRow());
         assertEquals(8, pageContainer.getCol());
@@ -408,7 +402,7 @@ public class UiUtilTest {
         assertEquals(4, page.getContainers().size());
         
         page.getContainers().stream().forEach(c -> {
-            logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
+            log.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
         });
         
         double sumOfCols = pageContainer.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
@@ -486,7 +480,7 @@ public class UiUtilTest {
             assertTrue(maxChildRow <= group.getRow());
         });
         
-        logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
         //organize organized parent (second run)
         //UiUtils.organizeElements(pageContainer, layoutType.getCols());
 
@@ -494,7 +488,7 @@ public class UiUtilTest {
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
         UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
         
-        logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
         
         assertEquals(28, pageContainer.getRow());
         assertEquals(8, pageContainer.getCol());
@@ -821,7 +815,7 @@ public class UiUtilTest {
 
         validateModel();
         
-        logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
         //organize invalid parent (first run)
         UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
 
@@ -829,7 +823,7 @@ public class UiUtilTest {
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
         UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
         
-        logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
         
         Optional<TabController> tabc1 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
         assertTrue(tabc1.isPresent());
@@ -859,7 +853,7 @@ public class UiUtilTest {
         assertTrue(tabc2Container.isPresent());
         assertTrue(tabc2.get().getRow() <= tabc2Container.get().getRow());
         
-        logger.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
         //organize organized parent (second run)
         //UiUtils.organizeElements(pageContainer, layoutType.getCols());
 
@@ -867,12 +861,12 @@ public class UiUtilTest {
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
         UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
         
-        logger.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
+        log.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
         
         assertEquals(4, page.getContainers().size());
         
         page.getContainers().stream().forEach(c -> {
-            logger.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
+            log.debug("Generated container {}: {}",c.getLayoutType().getName(),printElement(c));
         });
         
         Optional<TabController> tabc21 = UiUtils.getAllContents(page, TabController.class).filter(c -> c.getName().equals(tabController1.getName())).findAny();
