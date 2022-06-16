@@ -3,16 +3,14 @@ package hu.blackbelt.judo.meta.ui.runtime;
 import com.google.common.collect.ImmutableList;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.ui.*;
 import hu.blackbelt.judo.meta.ui.data.*;
 import hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport;
-
+import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.slf4j.LoggerFactory;
-import org.slf4j.Logger;
 
 import java.util.Collection;
 
@@ -20,14 +18,13 @@ import static hu.blackbelt.judo.meta.ui.data.util.builder.DataBuilders.*;
 import static hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport.uiModelResourceSupportBuilder;
 import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 
+@Slf4j
 public class UiValidationTest {
 
     UiModelResourceSupport uiModelSupport;
-    
-    private static final Logger logger = LoggerFactory.getLogger(UiValidationTest.class);
+
     private final String createdSourceModelName = "urn:Ui.model";
 
-    private Log log = new Slf4jLog();
     private UiModel uiModel;
     @BeforeEach
     void setUp() {
@@ -43,22 +40,22 @@ public class UiValidationTest {
     }
 
     private void runEpsilon (Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
-        try {
+        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
             // TODO JNG-3508
             // uiModel.saveUiModel(uiSaveArgumentsBuilder().file(new File("target/test-classes", uiModel.getName() + "-ui.model")));
-            UiEpsilonValidator.validateUi(log,
+            UiEpsilonValidator.validateUi(bufferedLog,
                     uiModel,
                     UiEpsilonValidator.calculateUiValidationScriptURI(),
                     expectedErrors,
                     expectedWarnings);
         } catch (EvlScriptExecutionException ex) {
-            logger.error("EVL failed", ex);
-            logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
-            logger.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
-            logger.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
-            logger.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
-            logger.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
-            logger.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
+            log.error("EVL failed", ex);
+            log.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
+            log.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
+            log.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
+            log.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
+            log.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
+            log.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
             throw ex;
         }
     }
