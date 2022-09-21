@@ -1,0 +1,12 @@
+context UI!ui::Tab {
+    
+    constraint TabElementIsFlex {
+        check: self.element.isKindOf(UI!ui::Flex)
+        message: "Element of tab " + self.name + " must be of type Flex."
+    }
+    
+    constraint TabElementHasLabelOrIcon {
+        check: (self.element.label.isDefined() and self.element.label.trim().length() > 0) or self.element.icon.isDefined()
+        message: "Tab group " + self.getFQName() + " must either have a label or an icon."
+    }
+}

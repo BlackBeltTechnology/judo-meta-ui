@@ -1,12 +1,12 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: %pluginName
+Bundle-Name: JUDO UI Model
 Bundle-SymbolicName: hu.blackbelt.judo.meta.ui.model;singleton:=true
-Bundle-Version: 1.0.0.qualifier
+Bundle-Version: 1.0.0
 Bundle-ClassPath: .
-Bundle-Vendor: %providerName
+Bundle-Vendor: BlackBelt Technology
 Bundle-Localization: plugin
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-11
 Bundle-Activator: hu.blackbelt.judo.eclipse.ui.Activator
 Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.emf.ecore;visibility:=reexport,
@@ -15,8 +15,13 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.epsilon.evl.emf.validation,
  org.eclipse.ui.ide,
  hu.blackbelt.epsilon.runtime.execution,
- org.eclipse.epsilon.common
+ org.eclipse.epsilon.common,
+ org.eclipse.emf.common
 Export-Package: hu.blackbelt.judo.meta.ui,
+ hu.blackbelt.judo.meta.ui.data,
+ hu.blackbelt.judo.meta.ui.data.impl,
+ hu.blackbelt.judo.meta.ui.data.util,
+ hu.blackbelt.judo.meta.ui.data.util.builder,
  hu.blackbelt.judo.meta.ui.impl,
  hu.blackbelt.judo.meta.ui.runtime,
  hu.blackbelt.judo.meta.ui.support,

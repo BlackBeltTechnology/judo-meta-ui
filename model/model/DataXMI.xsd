@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:data="http://blackbelt.hu/judo/meta/ui/data" xmlns:ui="http://blackbelt.hu/judo/meta/ui" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://blackbelt.hu/judo/meta/ui/data">
+  <xsd:import namespace="http://blackbelt.hu/judo/meta/ui" schemaLocation="ui.xsd"/>
+  <xsd:simpleType name="RelationKind">
+    <xsd:restriction base="xsd:NCName">
+      <xsd:enumeration value="ASSOCIATION"/>
+      <xsd:enumeration value="COMPOSITION"/>
+      <xsd:enumeration value="AGGREGATION"/>
+      <xsd:enumeration value="STATIC"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="MemberType">
+    <xsd:restriction base="xsd:NCName">
+      <xsd:enumeration value="STORED"/>
+      <xsd:enumeration value="DERIVED"/>
+      <xsd:enumeration value="MAPPED"/>
+      <xsd:enumeration value="TRANSIENT"/>
+      <xsd:enumeration value="ACCESS"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="RelationBehaviourType">
+    <xsd:restriction base="xsd:NCName">
+      <xsd:enumeration value="LIST"/>
+      <xsd:enumeration value="CREATE"/>
+      <xsd:enumeration value="SET"/>
+      <xsd:enumeration value="UNSET"/>
+      <xsd:enumeration value="ADD"/>
+      <xsd:enumeration value="REMOVE"/>
+      <xsd:enumeration value="RANGE"/>
+      <xsd:enumeration value="VALIDATE_CREATE"/>
+      <xsd:enumeration value="TEMPLATE"/>
+      <xsd:enumeration value="UPDATE"/>
+      <xsd:enumeration value="VALIDATE_UPDATE"/>
+      <xsd:enumeration value="DELETE"/>
+      <xsd:enumeration value="REFRESH"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="ClassBehaviourType">
+    <xsd:restriction base="xsd:NCName">
+      <xsd:enumeration value="REFRESH"/>
+      <xsd:enumeration value="UPDATE"/>
+      <xsd:enumeration value="VALIDATE_UPDATE"/>
+      <xsd:enumeration value="DELETE"/>
+      <xsd:enumeration value="TEMPLATE"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="OperationTypeEnum">
+    <xsd:restriction base="xsd:NCName">
+      <xsd:enumeration value="MAPPED"/>
+      <xsd:enumeration value="STATIC"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType abstract="true" name="DataElement">
+    <xsd:complexContent>
+      <xsd:extension base="ui:NamedElement"/>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="DataElement" type="data:DataElement"/>
+  <xsd:complexType name="ClassType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataElement">
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+          <xsd:element name="behaviours" type="data:ClassBehaviourType"/>
+          <xsd:element name="packageNameTokens" nillable="true" type="xsd:string"/>
+          <xsd:element name="operations" type="data:OperationType"/>
+          <xsd:element name="relations" type="data:RelationType"/>
+          <xsd:element name="attributes" type="data:AttributeType"/>
+          <xsd:element name="representation" type="data:AttributeType"/>
+        </xsd:choice>
+        <xsd:attribute name="isMapped" type="xsd:string" use="required"/>
+        <xsd:attribute name="isPrincipal" type="xsd:string" use="required"/>
+        <xsd:attribute name="isActor" type="xsd:string" use="required"/>
+        <xsd:attribute name="transferObjectTypeName" type="xsd:string"/>
+        <xsd:attribute name="isOptional" type="xsd:string" use="required"/>
+        <xsd:attribute name="isForCreateOrUpdateType" type="xsd:string" use="required"/>
+        <xsd:attribute name="simpleName" type="xsd:string"/>
+        <xsd:attribute name="representation" type="xsd:string"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="ClassType" type="data:ClassType"/>
+  <xsd:complexType name="RelationType">
+    <xsd:complexContent>
+      <xsd:extension base="data:ReferenceType">
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+          <xsd:element name="behaviours" type="data:RelationBehaviourType"/>
+        </xsd:choice>
+        <xsd:attribute name="relationKind" type="data:RelationKind" use="required"/>
+        <xsd:attribute name="memberType" type="data:MemberType" use="required"/>
+        <xsd:attribute name="isAccess" type="xsd:string" use="required"/>
+        <xsd:attribute name="isReadOnly" type="xsd:string" use="required"/>
+        <xsd:attribute name="isOrderable" type="xsd:string" use="required"/>
+        <xsd:attribute name="isFilterable" type="xsd:string" use="required"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="RelationType" type="data:RelationType"/>
+  <xsd:complexType name="AttributeType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataElement">
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+          <xsd:element name="dataType" type="data:DataType"/>
+        </xsd:choice>
+        <xsd:attribute name="memberType" type="data:MemberType" use="required"/>
+        <xsd:attribute name="isReadOnly" type="xsd:string" use="required"/>
+        <xsd:attribute name="isFilterable" type="xsd:string" use="required"/>
+        <xsd:attribute name="isRequired" type="xsd:string" use="required"/>
+        <xsd:attribute name="dataType" type="xsd:string"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="AttributeType" type="data:AttributeType"/>
+  <xsd:complexType name="EnumerationType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataType">
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+          <xsd:element name="members" type="data:EnumerationMember"/>
+        </xsd:choice>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="EnumerationType" type="data:EnumerationType"/>
+  <xsd:complexType name="ApplicationType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataElement">
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+          <xsd:element name="target" type="data:ClassType"/>
+        </xsd:choice>
+        <xsd:attribute name="target" type="xsd:string"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="ApplicationType" type="data:ApplicationType"/>
+  <xsd:complexType name="OperationType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataElement">
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+          <xsd:element name="input" type="data:OperationParameterType"/>
+          <xsd:element name="output" type="data:OperationParameterType"/>
+          <xsd:element name="faults" type="data:OperationParameterType"/>
+        </xsd:choice>
+        <xsd:attribute name="operationType" type="data:OperationTypeEnum" use="required"/>
+        <xsd:attribute name="isStateful" type="xsd:string" use="required"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="OperationType" type="data:OperationType"/>
+  <xsd:complexType name="OperationParameterType">
+    <xsd:complexContent>
+      <xsd:extension base="data:ReferenceType"/>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="OperationParameterType" type="data:OperationParameterType"/>
+  <xsd:complexType name="TimestampType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataType"/>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="TimestampType" type="data:TimestampType"/>
+  <xsd:complexType abstract="true" name="DataType">
+    <xsd:complexContent>
+      <xsd:extension base="ui:NamedElement">
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+          <xsd:element name="operator" type="data:EnumerationType"/>
+        </xsd:choice>
+        <xsd:attribute name="operator" type="xsd:string"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="DataType" type="data:DataType"/>
+  <xsd:complexType name="NumericType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataType">
+        <xsd:attribute name="precision" type="xsd:string" use="required"/>
+        <xsd:attribute name="scale" type="xsd:string" use="required"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="NumericType" type="data:NumericType"/>
+  <xsd:complexType name="BooleanType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataType"/>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="BooleanType" type="data:BooleanType"/>
+  <xsd:complexType name="StringType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataType">
+        <xsd:attribute name="maxLength" type="xsd:string" use="required"/>
+        <xsd:attribute name="regExp" type="xsd:string"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="StringType" type="data:StringType"/>
+  <xsd:complexType name="PasswordType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataType"/>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="PasswordType" type="data:PasswordType"/>
+  <xsd:complexType name="DateType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataType"/>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="DateType" type="data:DateType"/>
+  <xsd:complexType name="EnumerationMember">
+    <xsd:complexContent>
+      <xsd:extension base="ui:NamedElement">
+        <xsd:attribute name="ordinal" type="xsd:string" use="required"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="EnumerationMember" type="data:EnumerationMember"/>
+  <xsd:complexType abstract="true" name="ReferenceType">
+    <xsd:complexContent>
+      <xsd:extension base="data:DataElement">
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+          <xsd:element name="target" type="data:ClassType"/>
+        </xsd:choice>
+        <xsd:attribute name="isCollection" type="xsd:string" use="required"/>
+        <xsd:attribute name="isOptional" type="xsd:string" use="required"/>
+        <xsd:attribute name="target" type="xsd:string"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="ReferenceType" type="data:ReferenceType"/>
+</xsd:schema>
