@@ -1,0 +1,7 @@
+context UI!ui::Label {
+
+    constraint LabelHasLabelOrIcon {
+        check: (self.label.isDefined() and self.label.trim().length() > 0) or self.icon.isDefined()
+        message: "Label " + self.getFQName() + " must have a label or an icon defined."
+    }
+}

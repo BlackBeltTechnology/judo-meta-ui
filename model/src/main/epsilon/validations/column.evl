@@ -1,0 +1,9 @@
+context UI!ui::Column {
+
+    constraint ColumnHasLabel {
+        guard: self.eContainer().isKindOf(UI!ui::Table)
+        check: self.label.isDefined() and self.label.trim().length() > 0
+        message: "Column " + self.getFQName() + " must have a label defined."
+    }
+}
+

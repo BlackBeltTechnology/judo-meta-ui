@@ -54,4 +54,19 @@
             type="ui"
             class="hu.blackbelt.judo.meta.ui.util.UiResourceFactoryImpl"/>
    </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated ui -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/ui/data"
+            class="hu.blackbelt.judo.meta.ui.data.DataPackage"
+            genModel="model/ui.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated ui -->
+      <parser
+            type="ui-data"
+            class="hu.blackbelt.judo.meta.ui.data.util.DataResourceFactoryImpl"/>
+   </extension>
 </plugin>
