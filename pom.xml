@@ -80,6 +80,7 @@
 		<emf-genmodel-generator-version>1.1.1.20230113_003320_df69eef6_develop</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.1.2.20230115_190224_544971d2_develop</judo-genmodel-generator-version>
 		<judo-epp-common-version>4.26.0.20230112_142558_abc6093e_develop</judo-epp-common-version>
+		<judo-generator-commons-version>1.0.0.20221220_110710_a0ae1c70_develop</judo-generator-commons-version>
 
 		<xtext-version>2.29.0</xtext-version>
 		<emf-mwe2-launch-version>2.13.0</emf-mwe2-launch-version>
@@ -237,8 +238,9 @@
 				<artifactId>maven-javadoc-plugin</artifactId>
 				<version>3.4.1</version>
 				<configuration>
-					<source>8</source>
+					<source>11</source>
 					<detectJavaApiLink>false</detectJavaApiLink>
+					<sourcepath>${project.basedir}/target/delombok</sourcepath>
 					<tags>
 						<tag>
 							<name>model</name>
@@ -305,7 +307,24 @@
 					<!-- https://stackoverflow.com/questions/36328154/maven-deploy-plugin-deployatend-not-working -->
 					<!-- <configuration> <deployAtEnd>true</deployAtEnd> </configuration> -->
 				</plugin>
-				
+
+
+				<plugin>
+					<groupId>org.apache.felix</groupId>
+					<artifactId>maven-bundle-plugin</artifactId>
+					<extensions>true</extensions>
+					<version>5.1.8</version>
+					<configuration>
+						<obrRepository>NONE</obrRepository>
+						<instructions>
+							<Import-Package>
+								${osgi-default-import},
+								*
+							</Import-Package>
+						</instructions>
+					</configuration>
+				</plugin>
+
 				<!--This plugin's configuration is used to store Eclipse m2e settings 
 					only. It has no influence on the Maven build itself. -->
 				<plugin>
@@ -690,6 +709,26 @@
 						</argLine>
 					</configuration>
 				</plugin>
+
+				<plugin>
+					<groupId>org.projectlombok</groupId>
+					<artifactId>lombok-maven-plugin</artifactId>
+					<version>1.18.24.0</version>
+					<configuration>
+						<sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+						<outputDirectory>${project.basedir}/target/delombok</outputDirectory>
+						<addOutputDirectory>false</addOutputDirectory>
+					</configuration>
+					<executions>
+						<execution>
+							<phase>generate-sources</phase>
+							<goals>
+								<goal>delombok</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+
 			</plugins>
 		</pluginManagement>
 	</build>
@@ -750,6 +789,13 @@
 				<artifactId>logback-classic</artifactId>
 				<version>1.4.1</version>
 			</dependency>
+
+			<dependency>
+				<groupId>hu.blackbelt.judo.generator</groupId>
+				<artifactId>judo-generator-commons</artifactId>
+				<version>${judo-generator-commons-version}</version>
+			</dependency>
+
 		</dependencies>
 	</dependencyManagement>
 	<dependencies>
@@ -820,6 +866,9 @@
                 <module>model-test</module>
                 <module>osgi</module>
 				<module>osgi-itest</module>
+				<module>generator-engine</module>
+				<module>generator-maven-plugin</module>
+				<module>generator-maven-plugin-test</module>
                 <module>feature</module>
                 <module>site</module>
             </modules>
