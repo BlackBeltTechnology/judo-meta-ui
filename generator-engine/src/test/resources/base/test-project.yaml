@@ -1,0 +1,15 @@
+templates:
+  - name: testOverride
+    pathExpression: "#pathName(#application.name) + '/actorToOverride'"
+    templateName: test1/actorToOverride.hbs
+    applicationBased: true
+
+  - name: testReplace
+    pathExpression: "#pathName(#application.name) + '/actorToReplace'"
+    templateName: test1/actorToReplace.hbs
+    applicationBased: true
+
+  - name: testDelete
+    pathExpression: "#pathName(#application.name) + '/actorToDelete'"
+    templateName: test1/actorToDelete.hbs
+    applicationBased: true
