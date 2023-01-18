@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.ui.generator.engine;
+package hu.blackbelt.judo.meta.ui.generator.engine;
 
 import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;

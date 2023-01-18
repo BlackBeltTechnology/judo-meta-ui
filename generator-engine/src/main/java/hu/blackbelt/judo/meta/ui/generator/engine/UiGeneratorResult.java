@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.ui.generator.engine;
+package hu.blackbelt.judo.meta.ui.generator.engine;
 
 import hu.blackbelt.judo.generator.commons.GeneratedFile;
 import hu.blackbelt.judo.meta.ui.Application;

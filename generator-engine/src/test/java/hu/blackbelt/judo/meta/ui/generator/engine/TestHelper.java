@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.ui.generator.engine;
+package hu.blackbelt.judo.meta.ui.generator.engine;
 
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;

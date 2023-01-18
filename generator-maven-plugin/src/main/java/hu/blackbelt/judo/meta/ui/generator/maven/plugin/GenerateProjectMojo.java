@@ -1,11 +1,11 @@
-package hu.blackbelt.judo.ui.generator.workflow.maven.plugin;
+package hu.blackbelt.judo.meta.ui.generator.maven.plugin;
 
 import com.google.common.io.Files;
 import hu.blackbelt.judo.generator.commons.TemplateHelperFinder;
 import hu.blackbelt.judo.meta.ui.runtime.UiModel;
 import hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport;
-import hu.blackbelt.judo.ui.generator.engine.UiGenerator;
-import hu.blackbelt.judo.ui.generator.engine.UiGeneratorParameter;
+import hu.blackbelt.judo.meta.ui.generator.engine.UiGenerator;
+import hu.blackbelt.judo.meta.ui.generator.engine.UiGeneratorParameter;
 import lombok.AllArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.commons.compress.archivers.ArchiveEntry;

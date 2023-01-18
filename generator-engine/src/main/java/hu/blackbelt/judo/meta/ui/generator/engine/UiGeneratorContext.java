@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.ui.generator.engine;
+package hu.blackbelt.judo.meta.ui.generator.engine;
 
 import com.github.jknack.handlebars.Handlebars;
 import com.github.jknack.handlebars.Helper;
