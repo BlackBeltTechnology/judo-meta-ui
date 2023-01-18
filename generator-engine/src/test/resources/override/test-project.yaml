@@ -1,7 +1,7 @@
 templates:
   - name: testReplace
-    pathExpression: "#pathName(#application.name) + '/actorReplaced'"
-    templateName: test1/actorReplaced.hbs
+    pathExpression: "#pathName(#application.name) + '/applicationReplaced'"
+    templateName: test1/applicationReplaced.hbs
     applicationBased: true
 
   - name: testDelete

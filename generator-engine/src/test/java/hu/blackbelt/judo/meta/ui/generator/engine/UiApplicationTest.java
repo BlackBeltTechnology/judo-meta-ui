@@ -86,7 +86,7 @@ public class UiApplicationTest {
         assertTrue(new File(testOutput, "multi_principal_test__user__user").isDirectory());
         assertTrue(new File(testOutput, "multi_principal_test__admin__admin").isDirectory());
 
-        assertThat(linesOf(new File(testOutput, "multi_principal_test__admin__admin/actorToOverride"))).containsExactly(
+        assertThat(linesOf(new File(testOutput, "multi_principal_test__admin__admin/applicationToOverride"))).containsExactly(
                 "DECORATED Name: MultiPrincipalTest::admin::Admin",
                 "Extra: extra",
                 "FQName: MultiPrincipalTest::admin::Admin",
@@ -97,7 +97,7 @@ public class UiApplicationTest {
                 "Package Name FQ: Admin"
         );
 
-        assertThat(linesOf(new File(testOutput, "multi_principal_test__admin__admin/actorReplaced"))).containsExactly(
+        assertThat(linesOf(new File(testOutput, "multi_principal_test__admin__admin/applicationReplaced"))).containsExactly(
                 "REPLACED",
                 "Name: MultiPrincipalTest::admin::Admin",
                 "FQName: MultiPrincipalTest::admin::Admin",
@@ -108,109 +108,9 @@ public class UiApplicationTest {
                 "Package Name FQ: Admin"
         );
 
-        assertThat(!new File(testOutput, "multi_principal_test__admin__admin/actorToReplace").exists());
+        assertThat(!new File(testOutput, "multi_principal_test__admin__admin/applicationToReplace").exists());
 
-        assertThat(!new File(testOutput, "multi_principal_test__admin__admin/actorToDelete").exists());
-
-    }
-
-    static <T> Stream<T> asStream(Iterator<T> sourceIterator, boolean parallel) {
-        Iterable<T> iterable = () -> sourceIterator;
-        return StreamSupport.stream(iterable.spliterator(), parallel);
-    }
-
-    <T> Stream<T> allUi() {
-        return asStream((Iterator<T>) uiModel.getResourceSet().getAllContents(), false);
-    }
-
-    private <T> Stream<T> allUi(final Class<T> clazz) {
-        return allUi().filter(e -> clazz.isAssignableFrom(e.getClass())).map(e -> (T) e);
-    }
-
-}
-/*
-@Slf4j
-public class UiApplicationTest {
-
-    public static final String NORTHWIND_TEST = "northwind-test";
-    public static final String OVERRIDE_1 = "override1";
-    public static final String OVERRIDE_2 = "override2";
-    private final String TEST_SOURCE_MODEL_NAME = "urn:test.judo-meta-ui";
-    private final String TEST = "northwind";
-    private final String TARGET_TEST_CLASSES = "target/test-classes";
-
-    UiModel uiModel;
-
-    String testName;
-    Map<EObject, List<EObject>> resolvedTrace;
-
-    @BeforeEach
-    void setUp() {
-        uiModel = buildUiModel().uri(org.eclipse.emf.common.util.URI.createURI(TEST_SOURCE_MODEL_NAME)).name(TEST).build();
-    }
-
-    @AfterEach
-    void tearDown() throws Exception {
-        uiModel.saveUiModel(uiSaveArgumentsBuilder().file(new File(TARGET_TEST_CLASSES, testName + "-ui.model")));
-    }
-
-    @Test
-    void testCreateApplication() throws Exception {
-        testName = "Northwind";
-
-        uiModel = new Demo().fullDemo();
-        File testOutput =  new File(TARGET_TEST_CLASSES, NORTHWIND_TEST);
-
-        LinkedHashMap uris = new LinkedHashMap();
-        uris.put(new File(TARGET_TEST_CLASSES, OVERRIDE_1).toString(), new File(TARGET_TEST_CLASSES, OVERRIDE_1).toURI());
-        uris.put(new File(TARGET_TEST_CLASSES, OVERRIDE_2).toString(), new File(TARGET_TEST_CLASSES, OVERRIDE_2).toURI());
-
-        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
-            UiGenerator.generateToDirectory(UiGeneratorParameter.uiGeneratorParameter()
-                            .generatorContext(UiGenerator.createGeneratorContext(
-                                    UiGenerator.CreateGeneratorContextArgument.builder()
-                                            .uiModel(uiModel)
-                                            .descriptorName("test-project")
-                                            .uris(uris)
-                                            .helpers(TemplateHelperFinder.collectHelpersAsClass(this.getClass().getClassLoader()))
-                                            .build()))
-                            .log(bufferedLog)
-                            .targetDirectoryResolver(() -> testOutput)
-                            .actorTypeTargetDirectoryResolver( a -> testOutput)
-                            .extraContextVariables(() -> ImmutableMap.of("extra", "extra"))
-                    );
-        }
-
-
-        final Optional<ActorType> application = allUi(ActorType.class)
-                .findAny();
-        assertTrue(application.isPresent());
-
-        assertTrue(new File(testOutput, "ExternalUser").isDirectory());
-        assertTrue(new File(testOutput, "InternalUser").isDirectory());
-
-        assertThat(linesOf(new File(testOutput, "InternalUser/actorname"))).containsExactly(
-                "DECORATED Name: InternalUser",
-                "Extra: extra",
-                "FQName: demo::InternalUser",
-                "PlainName: internaluser",
-                "Plain FQ: demo__internaluser",
-                "Path FQ: demo__internal_user",
-                "ModelName FQ: Demo",
-                "Package Name FQ: ",
-                ""
-        );
-
-        assertThat(linesOf(new File(testOutput, "InternalUser/actornameOverride1"))).containsExactly(
-                "Name: InternalUser",
-                "FQName: demo::InternalUser",
-                "PlainName: internaluser",
-                "Plain FQ: demo__internaluser",
-                "Path FQ: demo__internal_user",
-                "ModelName FQ: Demo",
-                "Package Name FQ: ",
-                ""
-        );
+        assertThat(!new File(testOutput, "multi_principal_test__admin__admin/applicationrToDelete").exists());
 
     }
 
@@ -228,4 +128,3 @@ public class UiApplicationTest {
     }
 
 }
-*/
