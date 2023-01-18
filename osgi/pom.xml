@@ -19,15 +19,9 @@
 			<plugin>
 				<groupId>org.apache.felix</groupId>
 				<artifactId>maven-bundle-plugin</artifactId>
-				<version>5.1.8</version>
 				<extensions>true</extensions>
 				<configuration>
-					<obrRepository>NONE</obrRepository>
 					<instructions>
-						<Import-Package>
-                            ${osgi-default-import},
-							*
-						</Import-Package>
 						<Export-Package>
                             hu.blackbelt.judo.meta.ui*;version=${project.version},
                         </Export-Package>
