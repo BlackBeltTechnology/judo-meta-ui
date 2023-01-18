@@ -27,8 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class UiApplicationTest {
 
     public static final String TEST_OUTPUT = "test";
-    public static final String OVERRIDE_1 = "override1";
-    public static final String OVERRIDE_2 = "override2";
+    public static final String BASE = "base";
+    public static final String OVERRIDE = "override";
     public static final String SRC_TEST_MODEL_FILE = "src/test/resources/MultiPrincipalTest-ui.model";
     public static final String TEMPLATE_NAME = "test-project";
 
@@ -56,8 +56,8 @@ public class UiApplicationTest {
         File testOutput =  new File(TARGET_TEST_CLASSES, TEST_OUTPUT);
 
         LinkedHashMap uris = new LinkedHashMap();
-        uris.put(new File(TARGET_TEST_CLASSES, OVERRIDE_1).toString(), new File(TARGET_TEST_CLASSES, OVERRIDE_1).toURI());
-        uris.put(new File(TARGET_TEST_CLASSES, OVERRIDE_2).toString(), new File(TARGET_TEST_CLASSES, OVERRIDE_2).toURI());
+        uris.put(new File(TARGET_TEST_CLASSES, BASE).toString(), new File(TARGET_TEST_CLASSES, BASE).toURI());
+        uris.put(new File(TARGET_TEST_CLASSES, OVERRIDE).toString(), new File(TARGET_TEST_CLASSES, OVERRIDE).toURI());
 
         try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
             UiGenerator.generateToDirectory(UiGeneratorParameter.uiGeneratorParameter()
@@ -84,7 +84,7 @@ public class UiApplicationTest {
         assertTrue(new File(testOutput, "multi_principal_test__user__user").isDirectory());
         assertTrue(new File(testOutput, "multi_principal_test__admin__admin").isDirectory());
 
-        assertThat(linesOf(new File(testOutput, "multi_principal_test__admin__admin/actorname"))).containsExactly(
+        assertThat(linesOf(new File(testOutput, "multi_principal_test__admin__admin/actorToOverride"))).containsExactly(
                 "DECORATED Name: MultiPrincipalTest::admin::Admin",
                 "Extra: extra",
                 "FQName: MultiPrincipalTest::admin::Admin",
@@ -92,20 +92,23 @@ public class UiApplicationTest {
                 "Plain FQ: multiprincipaltest__admin__admin",
                 "Path FQ: multi_principal_test__admin__admin",
                 "ModelName FQ: MultiPrincipalTest",
-                "Package Name FQ: Admin",
-                ""
+                "Package Name FQ: Admin"
         );
 
-        assertThat(linesOf(new File(testOutput, "multi_principal_test__admin__admin/actornameOverride1"))).containsExactly(
+        assertThat(linesOf(new File(testOutput, "multi_principal_test__admin__admin/actorReplaced"))).containsExactly(
+                "REPLACED",
                 "Name: MultiPrincipalTest::admin::Admin",
                 "FQName: MultiPrincipalTest::admin::Admin",
                 "PlainName: multiprincipaltest__admin__admin",
                 "Plain FQ: multiprincipaltest__admin__admin",
                 "Path FQ: multi_principal_test__admin__admin",
                 "ModelName FQ: MultiPrincipalTest",
-                "Package Name FQ: Admin",
-                ""
+                "Package Name FQ: Admin"
         );
+
+        assertThat(!new File(testOutput, "multi_principal_test__admin__admin/actorToReplace").exists());
+
+        assertThat(!new File(testOutput, "multi_principal_test__admin__admin/actorToDelete").exists());
 
     }
 

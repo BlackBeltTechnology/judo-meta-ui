@@ -9,7 +9,6 @@ import org.springframework.expression.spel.standard.SpelExpressionParser;
 import org.springframework.expression.spel.support.StandardEvaluationContext;
 
 import java.io.IOException;
-import java.net.URI;
 import java.util.*;
 
 
@@ -47,6 +46,9 @@ public class GeneratorTemplate {
 
 	@Builder.Default
 	private boolean applicationBased = true;
+
+	@Builder.Default
+	private boolean exclude = false;
 
 	@Builder.Default
 	private Collection<TemplateSpringELExpression> templateContext = new HashSet();

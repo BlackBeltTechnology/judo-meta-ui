@@ -93,6 +93,7 @@ public class UiGenerator {
                     .put(APPLICATIONS, applications)
                     .put(TEMPLATE, generatorTemplate)
                     .put(SELF, o);
+//                    .put(MODEL, model);
 
                 Map<String, ?> extraVariables = parameter.extraContextVariables.get();
                 extraVariables.forEach((k, v) -> {
@@ -115,6 +116,7 @@ public class UiGenerator {
                 templateContext.setVariable(APPLICATIONS, applications);
                 templateContext.setVariable(TEMPLATE, generatorTemplate);
                 templateContext.setVariable(SELF, o);
+//                templateContext.setVariable(MODEL, model);
 
                 Map<String, ?> extraVariables = parameter.extraContextVariables.get();
                 extraVariables.forEach((k, v) -> {
@@ -123,7 +125,9 @@ public class UiGenerator {
                 return templateContext;
             };
 
+ //           StandardEvaluationContext evaulationContext = defaultSpringELContextProvider.apply(model);
             StandardEvaluationContext evaulationContext = defaultSpringELContextProvider.apply(new HashMap<>());
+
             final TemplateEvaluator templateEvaulator;
             try {
                 templateEvaulator = generatorTemplate.getTemplateEvalulator(

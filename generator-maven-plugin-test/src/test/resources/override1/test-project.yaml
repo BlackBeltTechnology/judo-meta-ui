@@ -1,8 +1,0 @@
-templates:
-  - name: actorname
-    pathExpression: "#pathName(#application.name) + '/actorname'"
-    templateName: test1/actorname.hbs
-
-  - name: actornameOverride1
-    pathExpression: "#pathName(#application.name) + '/actornameOverride1'"
-    templateName: test1/actornameOverride1.hbs
