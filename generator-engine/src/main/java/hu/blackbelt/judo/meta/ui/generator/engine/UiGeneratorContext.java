@@ -10,18 +10,21 @@ import com.github.jknack.handlebars.helper.StringHelpers;
 import com.github.jknack.handlebars.io.URLTemplateLoader;
 import com.google.common.base.Charsets;
 import hu.blackbelt.judo.generator.commons.URLResolver;
+import hu.blackbelt.judo.meta.ui.NamedElement;
 import hu.blackbelt.judo.meta.ui.runtime.UiModel;
 import hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
+import org.eclipse.emf.common.util.ECollections;
 import org.springframework.expression.spel.support.StandardEvaluationContext;
 
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Comparator;
 
 /**
  * This class holds the state over a generation process. The individual generation for templates uses
@@ -50,9 +53,26 @@ public class UiGeneratorContext {
     @Getter
     private final Class contextAccessor;
 
-
     TemplateCache templateCache = new HighConcurrencyTemplateCache();
 
+    private static Comparator<NamedElement> compareFqName = (NamedElement e1, NamedElement e2) -> e1.getFQName().compareTo(e2.getFQName());
+
+    private static void sortElements(UiModelResourceSupport modelResourceSupport) {
+
+        modelResourceSupport.getStreamOfUiApplication().forEach(app -> {
+            ECollections.sort(app.getDataElements(), compareFqName);
+            ECollections.sort(app.getDataTypes(), compareFqName);
+            ECollections.sort(app.getPages(), compareFqName);
+
+        });
+
+        modelResourceSupport.getStreamOfUiDataClassType()
+                .forEach(classType -> {
+                    ECollections.sort(classType.getAttributes(), compareFqName);
+                    ECollections.sort(classType.getRelations(), compareFqName);
+                    ECollections.sort(classType.getOperations(), compareFqName);
+                });
+    }
 
     @Builder
     public UiGeneratorContext(
@@ -68,6 +88,7 @@ public class UiGeneratorContext {
         modelResourceSupport = UiModelResourceSupport.uiModelResourceSupportBuilder()
                 .resourceSet(uiModel.getResourceSet())
                 .build();
+        sortElements(modelResourceSupport);
         this.generatorModel = generatorModel;
         this.urlResolver = urlResolver;
         if (helpers == null) {
@@ -92,7 +113,6 @@ public class UiGeneratorContext {
         handlebars.prettyPrint(true);
         handlebars.setInfiniteLoops(true);
         handlebars.registerHelpers(StringHelpers.class);
-//        handlebars.registerHelpers(ApplicationHelpers.class);
         for (Class clazz : helpers) {
             handlebars.registerHelpers(clazz);
         }
