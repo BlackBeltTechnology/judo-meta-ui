@@ -248,9 +248,14 @@ public class UiGenerator {
                 outFile.getParentFile().mkdirs();
                 if (!generatorIgnore.shouldExcludeFile(outFile.toPath())) {
                     try {
+                        if (outFile.exists()) {
+                            log.debug("File already exists, overwrite: " + outFile.getAbsolutePath());
+                            outFile.delete();
+                        }
                         ByteStreams.copy(new ByteArrayInputStream(f.getContent()), new FileOutputStream(outFile));
                     } catch (Exception exception) {
-                        log.error("Could not write file: " + outFile.getAbsolutePath(), exception);
+                        log.error("Could not write file: " + outFile.getAbsolutePath());
+                        throw new RuntimeException(exception);
                     }
                 }
             });
@@ -266,9 +271,14 @@ public class UiGenerator {
                 outFile.getParentFile().mkdirs();
                 if (!generatorIgnore.shouldExcludeFile(outFile.toPath())) {
                     try {
+                        if (outFile.exists()) {
+                            log.debug("File already exists, overwrite: " + outFile.getAbsolutePath());
+                            outFile.delete();
+                        }
                         ByteStreams.copy(new ByteArrayInputStream(f.getContent()), new FileOutputStream(outFile));
                     } catch (Exception exception) {
-                        log.error("Could not write file: " + outFile.getAbsolutePath(), exception);
+                        log.error("Could not write file: " + outFile.getAbsolutePath());
+                        throw new RuntimeException(exception);
                     }
                 }
             });
