@@ -74,8 +74,13 @@ public class UiGenerator {
         parameter.generatorContext.getModelResourceSupport().getStreamOfUiApplication().forEach(
                 app -> { result.generatedByApplications.put(app, ConcurrentHashMap.newKeySet()); });
 
-        Set<Application> applications = parameter.generatorContext.getModelResourceSupport().getStreamOfUiApplication()
-                .filter(parameter.applicationPredicate).collect(Collectors.toSet());
+        Set<Application> allApplications = parameter.generatorContext.getModelResourceSupport()
+                .getStreamOfUiApplication()
+                .collect(Collectors.toSet());
+
+        Set<Application> applications = allApplications.stream()
+                .filter(parameter.applicationPredicate)
+                .collect(Collectors.toSet());
 
 //        Model model = parameter.generatorContext.getModelResourceSupport().getStreamOfUiNamespaceModel().findFirst()
 //                .orElseThrow(() -> new RuntimeException("Could not find the model entry"));
@@ -90,7 +95,7 @@ public class UiGenerator {
             Function<Object, Context.Builder> defaultHandlebarsContextBuilder = o -> {
                 ImmutableMap.Builder params = ImmutableMap.<String, Object>builder()
                     .put(ADD_DEBUG_TO_TEMPLATE, TEMPLATE_DEBUG)
-                    .put(APPLICATIONS, applications)
+                    .put(APPLICATIONS, allApplications)
                     .put(TEMPLATE, generatorTemplate)
                     .put(SELF, o);
 //                    .put(MODEL, model);
@@ -113,7 +118,7 @@ public class UiGenerator {
             Function<Object, StandardEvaluationContext> defaultSpringELContextProvider = o -> {
                 StandardEvaluationContext templateContext = parameter.generatorContext.createSpringEvaluationContext();
                 templateContext.setVariable(ADD_DEBUG_TO_TEMPLATE, TEMPLATE_DEBUG);
-                templateContext.setVariable(APPLICATIONS, applications);
+                templateContext.setVariable(APPLICATIONS, allApplications);
                 templateContext.setVariable(TEMPLATE, generatorTemplate);
                 templateContext.setVariable(SELF, o);
 //                templateContext.setVariable(MODEL, model);
