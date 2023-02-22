@@ -306,6 +306,8 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="mimeTypes" upperBound="-1"
         eType="#//data/MimeType" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="authentication" eType="#//Authentication"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="version" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        defaultValueLiteral="$MODEL_VERSION_PLACEHOLDER$"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationController" eSuperTypes="#//NamedElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
@@ -386,8 +388,6 @@
         defaultValueLiteral="PAGE"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="hiddenBy" eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="enabledBy" eType="#//data/AttributeType"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="version" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        defaultValueLiteral="1.0.0"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageAction" abstract="true" eSuperTypes="#//Action">
     <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
