@@ -52,19 +52,9 @@ import static java.util.Optional.ofNullable;
 
 @Component(immediate = true)
 @Slf4j
-@Designate(ocd = UiModelBundleTracker.TrackerConfig.class)
 public class UiModelBundleTracker {
 
     public static final String QUERY_MODELS = "Ui-Models";
-
-    @ObjectClassDefinition(name="Ui Model Bundle Tracker")
-    public @interface TrackerConfig {
-        @AttributeDefinition(
-                name = "Tags",
-                description = "Which tags are on the loaded model when there is no one defined in bundle"
-        )
-        String tags() default "";
-    }
 
     @Reference
     BundleTrackerManager bundleTrackerManager;
@@ -73,11 +63,8 @@ public class UiModelBundleTracker {
 
     Map<String, UiModel> uiModels = new HashMap<>();
 
-    TrackerConfig config;
-
     @Activate
-    public void activate(final ComponentContext componentContext, final TrackerConfig trackerConfig) {
-        this.config = trackerConfig;
+    public void activate(final ComponentContext componentContext) {
         bundleTrackerManager.registerBundleCallback(this.getClass().getName(),
                 new UiRegisterCallback(componentContext.getBundleContext()),
                 new UiUnregisterCallback(),
@@ -115,30 +102,22 @@ public class UiModelBundleTracker {
                 if (uiModelRegistrations.containsKey(key)) {
                     log.error("Ui model already loaded: " + key);
                 } else {
-                    if (params.containsKey(UiModel.META_VERSION_RANGE)) {
-                        VersionRange versionRange = new VersionRange(params.get(UiModel.META_VERSION_RANGE).replaceAll("\"", ""));
-                        if (versionRange.includes(bundleContext.getBundle().getVersion())) {
-                            // Unpack model
-                            try {
-                                        UiModel uiModel = UiModel.loadUiModel(
-                                        UiModel.LoadArguments.uiLoadArgumentsBuilder()
-                                                .inputStream(trackedBundle.getEntry(params.get("file")).openStream())
-                                                .name(params.get(UiModel.NAME))
-                                                .version(trackedBundle.getVersion().toString())
-                                                .checksum(Optional.ofNullable(params.get(UiModel.CHECKSUM)).orElse("notset"))
-                                                .tags(Stream.of(ofNullable(params.get(UiModel.TAGS)).orElse(config.tags()).split(",")).collect(Collectors.toSet()))
-                                                .acceptedMetaVersionRange(Optional.of(versionRange.toString()).orElse("[0,99)")));
+                    // Unpack model
+                    try {
+                                UiModel uiModel = UiModel.loadUiModel(
+                                UiModel.LoadArguments.uiLoadArgumentsBuilder()
+                                        .inputStream(trackedBundle.getEntry(params.get("file")).openStream())
+                                        .name(params.get(UiModel.NAME))
+                                        .version(trackedBundle.getVersion().toString()));
 
-                                log.info("Registering Ui model: " + uiModel);
+                        log.info("Registering Ui model: " + uiModel);
 
-                                ServiceRegistration<UiModel> modelServiceRegistration = bundleContext.registerService(UiModel.class, uiModel, uiModel.toDictionary());
-                                uiModels.put(key, uiModel);
-                                uiModelRegistrations.put(key, modelServiceRegistration);
+                        ServiceRegistration<UiModel> modelServiceRegistration = bundleContext.registerService(UiModel.class, uiModel, uiModel.toDictionary());
+                        uiModels.put(key, uiModel);
+                        uiModelRegistrations.put(key, modelServiceRegistration);
 
-                            } catch (IOException | UiModel.UiValidationException e) {
-                                log.error("Could not load Psm model: " + params.get(UiModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
-                            }
-                        }
+                    } catch (IOException | UiModel.UiValidationException e) {
+                        log.error("Could not load Psm model: " + params.get(UiModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
                     }
                 }
             }
