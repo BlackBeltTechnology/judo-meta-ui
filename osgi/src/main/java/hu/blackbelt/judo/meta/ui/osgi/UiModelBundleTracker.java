@@ -117,7 +117,7 @@ public class UiModelBundleTracker {
                         uiModelRegistrations.put(key, modelServiceRegistration);
 
                     } catch (IOException | UiModel.UiValidationException e) {
-                        log.error("Could not load Psm model: " + params.get(UiModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
+                        log.error("Could not load Ui model: " + params.get(UiModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
                     }
                 }
             }
