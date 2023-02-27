@@ -85,12 +85,12 @@ public class UiModelLoadITest {
 
     private InputStream getUiModelBundle() throws FileNotFoundException {
         return bundle()
-                .add( "model/" + DEMO + ".judo-meta-ui",
+                .add( "model/" + uiModel.getName() + "-ui.model",
                         new FileInputStream(new File(testTargetDir(getClass()).getAbsolutePath(),  "northwind-ui.model")))
                 .set( Constants.BUNDLE_MANIFESTVERSION, "2")
-                .set( Constants.BUNDLE_SYMBOLICNAME, DEMO + "-ui" )
+                .set( Constants.BUNDLE_SYMBOLICNAME, uiModel.getName() + "-ui" )
                 //set( Constants.IMPORT_PACKAGE, "meta/psm;version=\"" + getConfiguration(META_PSM_IMPORT_RANGE) +"\"")
-                .set( "Ui-Models", "file=model/" + DEMO + ".judo-meta-ui;version=1.0.0;name=" + DEMO + ";checksum=notset;meta-version-range=\"[1.0.0,2)\"")
+                .set( "Ui-Models", "name=" + uiModel.getName() + ";file=model/" + uiModel.getName() + "-ui.model")
                 .build( withBnd());
     }
 
