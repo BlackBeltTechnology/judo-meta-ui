@@ -9,13 +9,13 @@ package hu.blackbelt.judo.meta.ui.runtime;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
- * 
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
  * with the GNU Classpath Exception which is
  * available at https://www.gnu.org/software/classpath/license.html.
- * 
+ *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  * #L%
  */
@@ -52,7 +52,7 @@ public class UiValidationTest {
         uiModelSupport = uiModelResourceSupportBuilder()
                 .uri(URI.createFileURI(createdSourceModelName))
                 .build();
-        
+
         uiModel = UiModel.buildUiModel()
                 .uiModelResourceSupport(uiModelSupport)
                 .name("test")
@@ -99,40 +99,40 @@ public class UiValidationTest {
                 .withDataType(str)
                 .withMemberType(MemberType.STORED)
                 .build();
-        
+
         LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).withOriginal(true).build();
         PageContainer pageContainer1 = newPageContainerBuilder().withLayoutType(layoutType).withName("container").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
         PageContainer pageContainer2 = newPageContainerBuilder().withLayoutType(layoutType).withName("container").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
         PageContainer pageContainer3 = newPageContainerBuilder().withLayoutType(layoutType).withName("container").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
-        
+
         PageDefinition viewPage1 = newPageDefinitionBuilder().withName("page1").withPageType(PageType.VIEW)
                 .withContainers(pageContainer1).build();
         PageDefinition viewPage2 = newPageDefinitionBuilder().withName("page2").withPageType(PageType.VIEW)
                 .withContainers(pageContainer2).build();
         PageDefinition tablePage = newPageDefinitionBuilder().withName("table page").withPageType(PageType.TABLE)
                 .withContainers(pageContainer3).build();
-        
+
         ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
         ClassType class1 = newClassTypeBuilder().withName("class1").withAttributes(atr1).build();
         ClassType class2 = newClassTypeBuilder().withName("class2").withAttributes(atr2).build();
 
         RelationType access = newRelationTypeBuilder().withName("access").withTarget(class1).withIsAccess(true).withIsCollection(true).build();
         RelationType relation = newRelationTypeBuilder().withName("relation").withTarget(class2).withIsCollection(true).build();
-        
+
         useClassType(actor).withRelations(access).build();
         useClassType(class1).withRelations(relation).build();
-        
+
         MaskRelation maskRelation1 = newMaskRelationBuilder().withRelationType(access).withAttributeTypes(atr3).build();
         Mask mask1 = newMaskBuilder().withAttributeTypes(atr4).withMaskRelations(maskRelation1).build();
         MaskRelation maskRelation2 = newMaskRelationBuilder().withRelationType(relation).withAttributeTypes(atr3).build();
         Mask mask2 = newMaskBuilder().withAttributeTypes(atr4).withMaskRelations(maskRelation2).build();
         MaskRelation maskRelation3 = newMaskRelationBuilder().withRelationType(relation).withAttributeTypes(atr3).build();
         Mask mask3 = newMaskBuilder().withAttributeTypes(atr1).withMaskRelations(maskRelation3).build();
-        
+
         usePageDefinition(viewPage1).withMask(mask1).withDataElement(access).build();
         usePageDefinition(tablePage).withMask(mask2).withDataElement(access).build();
         usePageDefinition(viewPage2).withMask(mask3).withDataElement(access).build();
-        
+
         Application app = newApplicationBuilder().
                 withName("APP")
                 .withDataElements(actor)
@@ -140,9 +140,9 @@ public class UiValidationTest {
                 .withPages(viewPage1, tablePage, viewPage2)
                 .withLayoutTypes(layoutType)
                 .build();
-        
+
         uiModel.addContent(app);
-        
+
         runEpsilon(ImmutableList.of(
                 "MaskAttributesAreValid|Mask of page1 contains invalid attributes: atr4.",
                 "MaskAttributesAreValid|Mask of table page contains invalid attributes: atr4.",
