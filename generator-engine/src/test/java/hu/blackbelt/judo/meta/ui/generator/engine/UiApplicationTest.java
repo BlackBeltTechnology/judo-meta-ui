@@ -114,7 +114,8 @@ public class UiApplicationTest {
                 "Plain FQ: multiprincipaltest__admin__admin",
                 "Path FQ: multi_principal_test__admin__admin",
                 "ModelName FQ: MultiPrincipalTest",
-                "Package Name FQ: Admin"
+                "Package Name FQ: Admin",
+                ""
         );
 
         assertThat(linesOf(new File(testOutput, "multi_principal_test__admin__admin/applicationReplaced"))).containsExactly(
