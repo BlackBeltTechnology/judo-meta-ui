@@ -9,13 +9,13 @@ package hu.blackbelt.judo.meta.ui.runtime;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
- * 
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
  * with the GNU Classpath Exception which is
  * available at https://www.gnu.org/software/classpath/license.html.
- * 
+ *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  * #L%
  */
@@ -78,7 +78,7 @@ public class UiUtils {
     public static boolean isVerticalFlex(VisualElement element) {
         return (element instanceof Flex) && ((Flex) element).getDirection().equals(Axis.VERTICAL);
     }
-    
+
     /**
      * Check whether a visual element is a Flex object with horizontal direction
      *
@@ -88,7 +88,7 @@ public class UiUtils {
     public static boolean isHorizontalFlex(VisualElement element) {
         return (element instanceof Flex) && ((Flex) element).getDirection().equals(Axis.HORIZONTAL);
     }
-    
+
     /**
      * Get the sum of the row values of a Container's children
      *
@@ -99,7 +99,7 @@ public class UiUtils {
         double sum = element.getChildren().stream().map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
         return sum > 0 ? sum : element.getRow();
     }
-    
+
     /**
      * Get the maximum of the row values of a Container's children
      *
@@ -120,7 +120,7 @@ public class UiUtils {
         double sum = element.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).sum();
         return sum > 0 ? sum : element.getCol();
     }
-    
+
     /**
      * Get the maximum of the col values of a Container's children
      *
@@ -130,7 +130,7 @@ public class UiUtils {
     public static double getMaxOfCols(Container element) {
         return element.getChildren().stream().map(c -> c.getCol()).mapToDouble(Double::valueOf).max().orElse(element.getCol());
     }
-    
+
     /**
      * Resets the col value of an element if the given value is less than the current col value.
      *
@@ -142,7 +142,7 @@ public class UiUtils {
             element.setCol(width);
         }
     }
-    
+
     /**
      * Resets the row value of an element if the current row value is less than the given value.
      *
@@ -170,7 +170,7 @@ public class UiUtils {
             return false;
         }
     }
-    
+
     private static double getExtendedRow(VisualElement element, int rowHeight) {
         return (element instanceof Flex && ((Flex)element).isCard()) ?
                 element.getRow() + ((Flex)element).getFrame().getMargin().getTop()/rowHeight + ((Flex)element).getFrame().getMargin().getBottom()/rowHeight : element.getRow();
@@ -186,7 +186,7 @@ public class UiUtils {
         }
         return ret;
     }
-    
+
     /**
      * Recursively regroups child elements of a container Visual Element, if they don't fit horizontally within the container element,
      * at the same time recalculates row value of the containers, if the children don't fit vertically.
@@ -198,10 +198,10 @@ public class UiUtils {
      */
     public static void organizeElements(VisualElement element, double width, int rowHeight) {
         if ((element instanceof Container)) {
-            
+
             element.setCol(width);
             ListIterator<VisualElement> childIterator = ((Container) element).getChildren().listIterator();
-            
+
             if (mustOrganizeHorizontally(element)) {
                 Flex inner = newFlexBuilder()
                         .withName(anchor(element.getName(), INNER))
@@ -224,13 +224,13 @@ public class UiUtils {
                         .build();
                 inner.getChildren().add(group);
                 double columnCounter = 0;
-                
+
                 while (childIterator.hasNext()) {
                     VisualElement child = childIterator.next();
                     shrinkColSize(child, width);
-                       
+
                        if (width < columnCounter + child.getCol()) {
-                           
+
                            group = newFlexBuilder().withName(anchor(element.getName(), GROUP, String.valueOf((groupCounter++))))
                                 .withDirection(Axis.HORIZONTAL)
                                 .withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
@@ -243,15 +243,15 @@ public class UiUtils {
                            inner.setRow(inner.getRow() + group.getRow());
                            columnCounter = 0;
                        }
-                        
+
                        childIterator.remove();
                        group.getChildren().add(child);
                        columnCounter += child.getCol();
-                       
+
                        organizeElements(child, child.getCol(), rowHeight);
-                       
+
                        double row = getExtendedRow(child, rowHeight);
-                       
+
                        if (group.getRow() < row) {
                            inner.setRow(inner.getRow() - group.getRow());
                            group.setRow(row);
@@ -259,26 +259,26 @@ public class UiUtils {
                        }
                 }
                 ((Container) element).getChildren().add(inner);
-                
+
                 extendRowSize(element, inner.getRow());
-                
+
             } else if (isVerticalFlex(element)) {
-                
+
                 double row = 0;
-                
+
                 while(childIterator.hasNext()) {
                     VisualElement child = childIterator.next();
                     shrinkColSize(child, width);
                     organizeElements(child, child.getCol(), rowHeight);
                     row = row + getExtendedRow(child, rowHeight);
                 }
-                
+
                 extendRowSize(element, row);
 
             } else if (isHorizontalFlex(element)){
-                
+
                 double height = 0;
-                
+
                 while(childIterator.hasNext()) {
                     VisualElement child = childIterator.next();
                     shrinkColSize(child, width);
@@ -291,7 +291,7 @@ public class UiUtils {
                 extendRowSize(element, height);
             }
         } else if (element instanceof TabController) {
-            
+
             ((TabController) element).getTabs().stream().forEach(t -> {
                 t.getElement().setCol(width);
                 organizeElements(t.getElement(), width, rowHeight);
@@ -300,11 +300,11 @@ public class UiUtils {
                     element.setRow(row);
                 }
             });
-            
+
             ((TabController) element).getTabs().stream().forEach(t -> {
                 t.getElement().setRow(element.getRow());
             });
-            
+
             element.setRow(element.getRow() + ((TabController) element).getControllerRow());
         }
     }
@@ -319,16 +319,16 @@ public class UiUtils {
      * @param rowHeight pixels of one row
      */
     public static void organizeApplication(Application application, String layoutName, int layoutCol, int rowHeight) {
-        
+
         LayoutType layout = application.getLayoutTypes().stream().filter(l -> l.getName().equals(layoutName)).findFirst()
                 .orElse(newLayoutTypeBuilder().withName(layoutName).withCols(layoutCol).withOriginal(false).build());
-        
+
         if (!application.getLayoutTypes().contains(layout)) {
             application.getLayoutTypes().add(layout);
         }
-        
+
         application.getPages().stream().forEach(p -> {
-            
+
             Optional<PageContainer> existingByName = p.getContainers().stream().filter(c -> c.getLayoutType().equals(layout)).findAny();
             Optional<PageContainer> cloneable = p.getContainers().stream().filter(c -> c.getLayoutType().isOriginal()).findAny();
 
@@ -355,22 +355,22 @@ public class UiUtils {
     public static PageContainer clonePageContainerWithLayoutType(PageContainer containerToClone, LayoutType layoutType) {
         PageDefinition pageDefinition = (PageDefinition) containerToClone.eContainer();
         String name = layoutType.getName();
-        
+
         PageContainer newPageContainer = EcoreUtil.copy(containerToClone);
         usePageContainer(newPageContainer)
             .withName(name)
             .withLayoutType(layoutType)
             .build();
-        
+
         usePageDefinition(pageDefinition)
             .withContainers(newPageContainer)
             .build();
 
         return newPageContainer;
     }
-    
+
     public static void setLayout(VisualElement group, int rowHeight) {
-        
+
         if (isHorizontalFlex(group)) {
             Flex flexGroup = (Flex) group;
             double remain = flexGroup.getCol() - getSumOfCols(flexGroup);
@@ -384,7 +384,7 @@ public class UiUtils {
                     addSpacersForHorizontalMainSpaceAroundSpaceBetween(flexGroup, remain);
                 }
             }
-            
+
             flexGroup.getChildren().stream().forEach(c -> {
                 if (c.isHorizontalGrow() && remain > EPSILON && sumOfColsOfGrow > 0) {
                     double newCol = c.getCol() * (1 + remain / sumOfColsOfGrow);
@@ -399,18 +399,18 @@ public class UiUtils {
                 }
                 setLayout(c, rowHeight);
             });
-            
+
         } else if (isVerticalFlex(group)) {
             Flex flexGroup = (Flex) group;
             double sumOfRowsOfGrow = flexGroup.getChildren().stream()
                     .filter(c -> c.isVerticalGrow())
                     .map(c -> c.getRow()).mapToDouble(Double::valueOf).sum();
-            
+
             double frameMargins = flexGroup.getChildren().stream()
                     .filter(c -> c instanceof Flex && ((Flex) c).isCard())
                     .map(f -> ((Flex) f).getFrame().getMargin().getTop()/rowHeight + ((Flex) f).getFrame().getMargin().getBottom()/rowHeight)
                     .mapToDouble(Double::valueOf).sum();
-            
+
             double remain = flexGroup.getRow() - getSumOfRows(flexGroup) - frameMargins;
 
             if ((flexGroup.getIsCrossAxisAlignmentStart() ||
@@ -431,7 +431,7 @@ public class UiUtils {
                     setLayout(c, rowHeight);
                 });
             }
-            
+
         } else if (group instanceof TabController) {
             ((TabController) group).getTabs().stream().forEach(t -> {
                 t.getElement().setCol(group.getCol());
@@ -443,7 +443,7 @@ public class UiUtils {
 
     private static void addSpacersForVeritcalCrossStartEndCenter(Flex flexGroup, double sumOfRowsOfGrow, double remainingRows, int rowHeight) {
         if (flexGroup.getChildren().stream().anyMatch(child -> child.getCol() < flexGroup.getCol() && !child.isHorizontalGrow())) {
-            
+
             Flex inner = newFlexBuilder().withName(anchor(flexGroup.getName(), INNER, VERTICAL_LAYOUT))
                     .withDirection(Axis.VERTICAL)
                     .withMainAxisAlignment(flexGroup.getMainAxisAlignment())
@@ -496,20 +496,20 @@ public class UiUtils {
                     double newRow = child.getRow() * (1 + remainingRows / sumOfRowsOfGrow);
                     child.setRow(newRow);
                 }
-                
+
                 if (child.isHorizontalGrow()) {
                     child.setCol(flexGroup.getCol());
                 }
-                
+
                 setLayout(child, rowHeight);
-                
+
             });
         }
     }
 
     private static void addSpacersForHorizontalMainSpaceAroundSpaceBetween(Flex flexGroup, double remainingCols) {
         int spacers = flexGroup.getChildren().size();
-        
+
         double row = flexGroup.getRow();
         for (int i = 1; i < (spacers * 2 - 1); i+=2) {
             Spacer spacer = newSpacerBuilder().withName(anchor(flexGroup.getName(), SPACER, String.valueOf(i)))
@@ -521,7 +521,7 @@ public class UiUtils {
             }
             flexGroup.getChildren().add(i, spacer);
         }
-        
+
         if (flexGroup.getIsMainAxisAlignmentSpaceAround() || spacers == 1) {
             Spacer spacer1 = newSpacerBuilder().withName(anchor(flexGroup.getName(), SPACER, "First"))
                     .withRow(row).withCol(remainingCols / spacers / 2).withStretch(Stretch.NONE).build();
@@ -536,7 +536,7 @@ public class UiUtils {
         double row = flexGroup.getRow();
         Spacer spacer = newSpacerBuilder().withName(anchor(flexGroup.getName(), SPACER, "1"))
                 .withRow(row).withCol(remainingCols).withStretch(Stretch.NONE).build();
-        
+
         if (flexGroup.getIsMainAxisAlignmentStart()) {
             flexGroup.getChildren().add(spacer);
         } else if (flexGroup.getIsMainAxisAlignmentEnd()) {
@@ -549,7 +549,7 @@ public class UiUtils {
             flexGroup.getChildren().add(otherSpacer);
         }
     }
-    
+
     /**
      * Get all contents with a type from resource set of a given EObject.
      *
@@ -559,7 +559,7 @@ public class UiUtils {
      * @return stream of contents
      */
     @SuppressWarnings("unchecked")
-	public static <T> Stream<T> getAllContents(final EObject eObject, final Class<T> clazz) {
+    public static <T> Stream<T> getAllContents(final EObject eObject, final Class<T> clazz) {
         if (eObject.eResource() == null) {
             throw new IllegalStateException("No object added to resource - " + eObject.eClass().toString());
         }
@@ -570,137 +570,137 @@ public class UiUtils {
         final Iterable<Notifier> uiContents = resourceSet::getAllContents;
         return StreamSupport.stream(uiContents.spliterator(), true).filter(e -> clazz.isAssignableFrom(e.getClass()))
                 .map(e -> (T) e);
-    }   
-    
+    }
+
     public static String getFormattedMaskStringForPageDefinition(final PageDefinition page) {
-    	if (page.getMask() == null) return "{}";
-    	
-    	String formattedMask = "{";
-    	
-    	formattedMask += getFormattedMaskAttributes(page.getMask().getAttributeTypes());
-    	
-    	if (page.getMask().getMaskRelations().isEmpty()) {
-    		formattedMask += "}";
-    		return formattedMask;
-    	} else {
-    		formattedMask += ",";
-    	}
-    	
-    	for(int i=0; i < page.getMask().getMaskRelations().size(); i++) {
-			formattedMask += page.getMask().getMaskRelations().get(i).getRelationType().getName();
-    		
-    		formattedMask += "{";
-    		formattedMask += getFormattedMaskAttributes(page.getMask().getMaskRelations().get(i).getAttributeTypes());
-    		formattedMask += "}";
-    		
-    		if (i != page.getMask().getMaskRelations().size() - 1) {
-    			formattedMask += ",";
-    		}
-    	}
-    	
-    	formattedMask += "}";
-    	return formattedMask;
+        if (page.getMask() == null) return "{}";
+
+        String formattedMask = "{";
+
+        formattedMask += getFormattedMaskAttributes(page.getMask().getAttributeTypes());
+
+        if (page.getMask().getMaskRelations().isEmpty()) {
+            formattedMask += "}";
+            return formattedMask;
+        } else {
+            formattedMask += ",";
+        }
+
+        for(int i=0; i < page.getMask().getMaskRelations().size(); i++) {
+            formattedMask += page.getMask().getMaskRelations().get(i).getRelationType().getName();
+
+            formattedMask += "{";
+            formattedMask += getFormattedMaskAttributes(page.getMask().getMaskRelations().get(i).getAttributeTypes());
+            formattedMask += "}";
+
+            if (i != page.getMask().getMaskRelations().size() - 1) {
+                formattedMask += ",";
+            }
+        }
+
+        formattedMask += "}";
+        return formattedMask;
     }
-    
+
     public static String getFormattedMaskString(final DataElement relation, final PageDefinition page) {
-    	if (page.getMask() == null) return "{}";
-    	
-    	MaskRelation targetMaskRelation =
-		page.getMask().getMaskRelations().stream()
-			.filter(maskRelation -> ((RelationType) relation).equals(maskRelation.getRelationType()))
-			.findFirst()
-			.orElse(null);
-    	
-    	if (targetMaskRelation == null) return "{}";
-    	
-    	String formattedMask = "{";
-    	
-    	formattedMask += getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
-    	
-    	formattedMask += "}";
-    	return formattedMask;
+        if (page.getMask() == null) return "{}";
+
+        MaskRelation targetMaskRelation =
+        page.getMask().getMaskRelations().stream()
+            .filter(maskRelation -> ((RelationType) relation).equals(maskRelation.getRelationType()))
+            .findFirst()
+            .orElse(null);
+
+        if (targetMaskRelation == null) return "{}";
+
+        String formattedMask = "{";
+
+        formattedMask += getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+
+        formattedMask += "}";
+        return formattedMask;
     }
-    
+
     private static String getFormattedMaskAttributes(final List<AttributeType> attributes) {
-    	return attributes.stream().map(attribute -> attribute.getName()).collect(Collectors.joining(","));
+        return attributes.stream().map(attribute -> attribute.getName()).collect(Collectors.joining(","));
     }
-    
+
     public static String getFormattedMaskStringForRange(final DataElement relation, final PageDefinition page) {
-		if (page.getMask() == null) return "{}";
-		
-		MaskRelation targetMaskRelation =
-			page.getMask().getMaskRelations().stream()
-				.filter(maskRelation -> relation.equals(maskRelation.getRelationType()))
-				.findFirst()
-				.orElse(null);
-		
-		if (targetMaskRelation == null) return "{}";
-		
-		String formattedMask = "{";
-		
-		String attributes = getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
-		formattedMask += attributes;
-		
-		if (relation instanceof RelationType && !((RelationType) relation).isIsOptional()) {
-			formattedMask += getRequiredRelationsFormattedMask(((RelationType) relation), attributes.isEmpty());
-		}
-		
-		formattedMask += "}";
-		return formattedMask;
+        if (page.getMask() == null) return "{}";
+
+        MaskRelation targetMaskRelation =
+            page.getMask().getMaskRelations().stream()
+                .filter(maskRelation -> relation.equals(maskRelation.getRelationType()))
+                .findFirst()
+                .orElse(null);
+
+        if (targetMaskRelation == null) return "{}";
+
+        String formattedMask = "{";
+
+        String attributes = getFormattedMaskAttributes(targetMaskRelation.getAttributeTypes());
+        formattedMask += attributes;
+
+        if (relation instanceof RelationType && !((RelationType) relation).isIsOptional()) {
+            formattedMask += getRequiredRelationsFormattedMask(((RelationType) relation), attributes.isEmpty());
+        }
+
+        formattedMask += "}";
+        return formattedMask;
     }
-    
+
     private static String getFormattedMaskRequiredParts(final RelationType relation) {
-    	String formattedMask = relation.getName() + "{";
-    	
-    	if (relation.getIsRelationKindComposition()) {
-        	String attributes = getFormattedMaskAttributes(
-				relation.getTarget().getAttributes().stream().filter(attribute -> attribute.isIsRequired()).collect(Collectors.toList())
-			);
-        	
-        	formattedMask += attributes;
-	    	formattedMask += getRequiredRelationsFormattedMask(relation, attributes.isEmpty());
-    	}
-    	
-    	return formattedMask + "}";
+        String formattedMask = relation.getName() + "{";
+
+        if (relation.getIsRelationKindComposition()) {
+            String attributes = getFormattedMaskAttributes(
+                relation.getTarget().getAttributes().stream().filter(attribute -> attribute.isIsRequired()).collect(Collectors.toList())
+            );
+
+            formattedMask += attributes;
+            formattedMask += getRequiredRelationsFormattedMask(relation, attributes.isEmpty());
+        }
+
+        return formattedMask + "}";
     }
-    
+
     private static String getRequiredRelationsFormattedMask(RelationType relation, boolean isAttributesStringEmpty) {
-		var requiredRelations = relation.getTarget().getRelations().stream().filter(rel -> !rel.isIsOptional()).collect(Collectors.toList());
-		
-		String formattedMask = "";
-		for (int i = 0; i < requiredRelations.size(); i++) {
-			if (i != 0 || !isAttributesStringEmpty) {
-				formattedMask += ",";
-			}
-			formattedMask += getFormattedMaskRequiredParts(requiredRelations.get(i));
-		}
-	
-		return formattedMask;
+        var requiredRelations = relation.getTarget().getRelations().stream().filter(rel -> !rel.isIsOptional()).collect(Collectors.toList());
+
+        String formattedMask = "";
+        for (int i = 0; i < requiredRelations.size(); i++) {
+            if (i != 0 || !isAttributesStringEmpty) {
+                formattedMask += ",";
+            }
+            formattedMask += getFormattedMaskRequiredParts(requiredRelations.get(i));
+        }
+
+        return formattedMask;
     }
-    
+
     public static void setOrderForVisualElementOfPage(final PageDefinition page) {
-    	page.getContainers().forEach(container -> setVisualElementOrder(container, new AtomicInteger(0)));
+        page.getContainers().forEach(container -> setVisualElementOrder(container, new AtomicInteger(0)));
     }
-    
+
     private static void setVisualElementOrder(final VisualElement visualElement, AtomicInteger order) {
-    	if (visualElement instanceof Container) {
-    		((Container) visualElement).getChildren().forEach(child -> setVisualElementOrder(child, order));
-    	} else if (visualElement instanceof TabController) {
-    		order.set(order.intValue() + 1);
-    		visualElement.setOrder(order.intValue());
-    		((TabController) visualElement).getTabs().forEach(tab -> setVisualElementOrder(tab.getElement(), order));
-    	} else if (visualElement instanceof Button) {
-    		order.set(order.intValue() + 1);
-    		visualElement.setOrder(order.intValue());
-    	} else if (visualElement instanceof Input) {
-    		order.set(order.intValue() + 1);
-    		visualElement.setOrder(order.intValue());
-    	} else if (visualElement instanceof Link) {
-    		order.set(order.intValue() + 1);
-    		visualElement.setOrder(order.intValue());
-    	} else if (visualElement instanceof Table) {
-    		order.set(order.intValue() + 1);
-    		visualElement.setOrder(order.intValue());
-    	}
+        if (visualElement instanceof Container) {
+            ((Container) visualElement).getChildren().forEach(child -> setVisualElementOrder(child, order));
+        } else if (visualElement instanceof TabController) {
+            order.set(order.intValue() + 1);
+            visualElement.setOrder(order.intValue());
+            ((TabController) visualElement).getTabs().forEach(tab -> setVisualElementOrder(tab.getElement(), order));
+        } else if (visualElement instanceof Button) {
+            order.set(order.intValue() + 1);
+            visualElement.setOrder(order.intValue());
+        } else if (visualElement instanceof Input) {
+            order.set(order.intValue() + 1);
+            visualElement.setOrder(order.intValue());
+        } else if (visualElement instanceof Link) {
+            order.set(order.intValue() + 1);
+            visualElement.setOrder(order.intValue());
+        } else if (visualElement instanceof Table) {
+            order.set(order.intValue() + 1);
+            visualElement.setOrder(order.intValue());
+        }
     }
 }
