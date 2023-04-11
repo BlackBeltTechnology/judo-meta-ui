@@ -2,7 +2,7 @@ package hu.blackbelt.judo.meta.ui.generator.engine;
 
 /*-
  * #%L
- * Judo :: UI :: Model :: Genetator :: Engine
+ * Judo :: UI :: Model :: Generator :: Engine
  * %%
  * Copyright (C) 2018 - 2023 BlackBelt Technology
  * %%
@@ -22,7 +22,9 @@ package hu.blackbelt.judo.meta.ui.generator.engine;
 
 import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import hu.blackbelt.judo.generator.commons.ModelGeneratorContext;
 import hu.blackbelt.judo.meta.ui.Application;
+import hu.blackbelt.judo.meta.ui.runtime.UiModel;
 import lombok.Builder;
 import lombok.NonNull;
 
@@ -34,7 +36,11 @@ import java.util.function.Supplier;
 
 @Builder(builderMethodName = "uiGeneratorParameter")
 public final class UiGeneratorParameter {
-    UiGeneratorContext generatorContext;
+    @NonNull
+    UiModel uiModel;
+
+    @NonNull
+    ModelGeneratorContext generatorContext;
 
     @Builder.Default
     Predicate<Application> applicationPredicate = a -> true;

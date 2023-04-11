@@ -2,41 +2,29 @@ package hu.blackbelt.judo.meta.ui.generator.engine;
 
 /*-
  * #%L
- * Judo :: UI :: Model :: Genetator :: Engine
+ * Judo :: UI :: Model :: Generator :: Engine
  * %%
  * Copyright (C) 2018 - 2023 BlackBelt Technology
  * %%
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
- *
+ * 
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
  * with the GNU Classpath Exception which is
  * available at https://www.gnu.org/software/classpath/license.html.
- *
+ * 
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  * #L%
  */
 
-import hu.blackbelt.judo.generator.commons.GeneratedFile;
-import hu.blackbelt.judo.meta.ui.Application;
-import lombok.Builder;
-import lombok.Getter;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.Collection;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
+public abstract class UiGeneratorTemplateMixin {
+    UiGeneratorTemplateMixin(@JsonProperty("applicationBased") boolean actorTypeBased) { }
 
-@Builder(builderMethodName = "uiGeneratorResult")
-@Getter
-public final class UiGeneratorResult {
+    @JsonProperty("applicationBased") abstract boolean isActorTypeBased(); // rename property
 
-    @Builder.Default
-    Map<Application, Collection<GeneratedFile>> generatedByApplications = new ConcurrentHashMap<>();
-
-    @Builder.Default
-    Collection<GeneratedFile> generated = new CopyOnWriteArrayList<>();
 }

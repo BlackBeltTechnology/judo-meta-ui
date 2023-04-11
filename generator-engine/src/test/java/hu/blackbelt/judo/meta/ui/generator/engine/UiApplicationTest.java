@@ -2,7 +2,7 @@ package hu.blackbelt.judo.meta.ui.generator.engine;
 
 /*-
  * #%L
- * Judo :: UI :: Model :: Genetator :: Engine
+ * Judo :: UI :: Model :: Generator :: Engine
  * %%
  * Copyright (C) 2018 - 2023 BlackBelt Technology
  * %%
@@ -23,6 +23,7 @@ package hu.blackbelt.judo.meta.ui.generator.engine;
 import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
+import hu.blackbelt.judo.generator.commons.ModelGenerator;
 import hu.blackbelt.judo.generator.commons.TemplateHelperFinder;
 import hu.blackbelt.judo.meta.ui.Application;
 import hu.blackbelt.judo.meta.ui.generator.engine.UiGenerator;
@@ -83,12 +84,13 @@ public class UiApplicationTest {
 
         try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
             UiGenerator.generateToDirectory(UiGeneratorParameter.uiGeneratorParameter()
-                    .generatorContext(UiGenerator.createGeneratorContext(
-                            UiGenerator.CreateGeneratorContextArgument.builder()
-                                    .uiModel(uiModel)
+                    .uiModel(uiModel)
+                    .generatorContext(ModelGenerator.createGeneratorContext(
+                            ModelGenerator.CreateGeneratorContextArgument.builder()
                                     .descriptorName(TEMPLATE_NAME)
                                     .uris(uris)
                                     .helpers(TemplateHelperFinder.collectHelpersAsClass(this.getClass().getClassLoader()))
+                                    .generatorTemplateMixin(() -> UiGeneratorTemplateMixin.class)
                                     .build()))
                     .log(bufferedLog)
                     .targetDirectoryResolver(() -> testOutput)

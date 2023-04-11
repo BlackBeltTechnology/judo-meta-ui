@@ -2,7 +2,7 @@ package hu.blackbelt.judo.meta.ui.generator.engine;
 
 /*-
  * #%L
- * Judo :: UI :: Model :: Genetator :: Engine
+ * Judo :: UI :: Model :: Generator :: Engine
  * %%
  * Copyright (C) 2018 - 2023 BlackBelt Technology
  * %%
