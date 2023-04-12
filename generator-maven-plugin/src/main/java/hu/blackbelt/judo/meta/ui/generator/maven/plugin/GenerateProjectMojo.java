@@ -21,7 +21,9 @@ package hu.blackbelt.judo.meta.ui.generator.maven.plugin;
  */
 
 import com.google.common.io.Files;
+import hu.blackbelt.judo.generator.commons.ModelGenerator;
 import hu.blackbelt.judo.generator.commons.TemplateHelperFinder;
+import hu.blackbelt.judo.meta.ui.generator.engine.UiGeneratorTemplateMixin;
 import hu.blackbelt.judo.meta.ui.runtime.UiModel;
 import hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport;
 import hu.blackbelt.judo.meta.ui.generator.engine.UiGenerator;
@@ -108,13 +110,13 @@ public class GenerateProjectMojo extends AbstractMojo {
     @Parameter(property = "helpers")
     private List<String> helpers = new ArrayList<>();
 
-    @Parameter(property="templateParameters", required = false, readonly = true)
+    @Parameter(property="templateParameters")
     private HashMap<String, String> templateParameters;
 
-    @Parameter(property="contextAccessor", required = false, readonly = true)
+    @Parameter(property="contextAccessor")
     private String contextAccessor;
 
-    @Parameter(property="scanDependencies", required = false, readonly = true, defaultValue = "true")
+    @Parameter(property="scanDependencies", defaultValue = "true")
     private Boolean scanDependencies;
 
     Set<URL> classPathUrls = new HashSet<>();
@@ -478,14 +480,15 @@ public class GenerateProjectMojo extends AbstractMojo {
             extras.putAll(templateParameters);
 
             UiGenerator.generateToDirectory(UiGeneratorParameter.uiGeneratorParameter()
-                    .generatorContext(UiGenerator.createGeneratorContext(
-                            UiGenerator.CreateGeneratorContextArgument.builder()
-                                    .uiModel(uiModel)
+                    .uiModel(uiModel)
+                    .generatorContext(ModelGenerator.createGeneratorContext(
+                            ModelGenerator.CreateGeneratorContextArgument.builder()
                                     .descriptorName(type)
                                     .uris(uriMap)
                                     .helpers(resolvedHelpers)
                                     .contextAccessor(contextAccessorClass.get())
-                                .build()))
+                                    .generatorTemplateMixin(() -> UiGeneratorTemplateMixin.class)
+                                    .build()))
                     .targetDirectoryResolver(() -> destination)
                     .extraContextVariables(() -> extras)
                     .applicationTargetDirectoryResolver(a -> destination)
