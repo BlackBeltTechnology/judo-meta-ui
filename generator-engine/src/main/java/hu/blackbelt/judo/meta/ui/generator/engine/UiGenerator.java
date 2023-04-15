@@ -67,6 +67,7 @@ public class UiGenerator {
                 .extraContextVariables(parameter.extraContextVariables)
                 .targetDirectoryResolver(parameter.targetDirectoryResolver)
                 .discriminatorTargetDirectoryResolver(parameter.applicationTargetDirectoryResolver)
+                .discriminatorTargetNameResolver(a -> a.getFQName().replaceAll("[^\\.A-Za-z0-9_]", "_").toLowerCase())
                 .log(parameter.log)
                 .performExecutor(p -> execute(parameter))
                 .build();
@@ -202,7 +203,7 @@ public class UiGenerator {
                 Set<?> iterableCollection = new HashSet<>(List.of(generatorTemplate));
 
                 if (templateEvaulator.getTemplate() != null) {
-                    iterableCollection = applications;
+                    iterableCollection = new HashSet<>(Collections.singletonList(uiModel));
                 }
 
                 for (Object element : templateEvaulator.getFactoryExpressionResultOrValue(generatorTemplate, iterableCollection, Collection.class)) {
