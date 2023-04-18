@@ -235,4 +235,26 @@ public class UiGenerator {
     public static void generateToDirectory(UiGeneratorParameter parameter) throws Exception {
         ModelGenerator.generateToDirectory(mapUiParameters(parameter));
     }
+
+    public static void recalculateChecksumForDirectory(UiGeneratorParameter.UiGeneratorParameterBuilder builder) throws Exception {
+        recalculateChecksumForDirectory(builder.build());
+    }
+
+    public static void recalculateChecksumForDirectory(UiGeneratorParameter parameter) throws Exception {
+
+        GeneratorParameter<Application> genericParams = mapUiParameters(parameter);
+
+        UiModelResourceSupport modelResourceSupport = UiModelResourceSupport.uiModelResourceSupportBuilder()
+                .resourceSet(parameter.uiModel.getResourceSet())
+                .build();
+
+        Set<Application> applications = modelResourceSupport
+                .getStreamOfUiApplication()
+                .filter(genericParams.getDiscriminatorPredicate())
+                .collect(Collectors.toSet());
+
+        ModelGenerator.recalculateChecksumToDirectory(genericParams, applications);
+    }
+
+
 }

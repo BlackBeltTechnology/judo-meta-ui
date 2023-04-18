@@ -39,8 +39,8 @@ public final class UiGeneratorParameter {
     @NonNull
     UiModel uiModel;
 
-    @NonNull
-    ModelGeneratorContext generatorContext;
+    @Builder.Default
+    ModelGeneratorContext generatorContext = null;
 
     @Builder.Default
     Predicate<Application> applicationPredicate = a -> true;

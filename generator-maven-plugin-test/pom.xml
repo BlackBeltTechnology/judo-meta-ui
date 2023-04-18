@@ -75,6 +75,20 @@
                             </templateParameters>
                         </configuration>
                     </execution>
+
+                    <execution>
+                        <id>execute-ui-checksum-from-file</id>
+                        <phase>generate-test-resources</phase>
+                        <goals>
+                            <goal>checksum</goal>
+                        </goals>
+
+                        <configuration>
+                            <ui>${basedir}/src/test/resources/MultiPrincipalTest-ui.model</ui>
+                            <destination>${basedir}/target/test-classes/ui/file</destination>
+                        </configuration>
+                    </execution>
+
                 </executions>
             </plugin>
         </plugins>
