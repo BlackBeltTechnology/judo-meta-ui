@@ -21,13 +21,9 @@ package hu.blackbelt.judo.meta.ui.generator.maven.plugin;
  */
 
 import com.google.common.io.Files;
-import hu.blackbelt.judo.generator.commons.ModelGenerator;
-import hu.blackbelt.judo.generator.commons.TemplateHelperFinder;
-import hu.blackbelt.judo.meta.ui.generator.engine.UiGeneratorTemplateMixin;
+import hu.blackbelt.judo.meta.ui.generator.engine.UiGeneratorParameter;
 import hu.blackbelt.judo.meta.ui.runtime.UiModel;
 import hu.blackbelt.judo.meta.ui.support.UiModelResourceSupport;
-import hu.blackbelt.judo.meta.ui.generator.engine.UiGenerator;
-import hu.blackbelt.judo.meta.ui.generator.engine.UiGeneratorParameter;
 import lombok.AllArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.commons.compress.archivers.ArchiveEntry;
@@ -59,22 +55,16 @@ import java.net.*;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.meta.ui.runtime.UiModel.LoadArguments.uiLoadArgumentsBuilder;
 import static java.util.Optional.of;
 
-@Mojo(name = "generate",
-        defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
-        requiresDependencyResolution = ResolutionScope.COMPILE)
-public class GenerateProjectMojo extends AbstractMojo {
-
-    public static final String TEMPLATES_BACKEND_PROJECT = "templates/backend-project";
+public abstract class AbstractUiProjectMojo extends AbstractMojo {
 
     final int BUFFER_SIZE = 4096;
 
     @Parameter(defaultValue = "${project}", readonly = true, required = true)
-    private MavenProject project;
+    public MavenProject project;
 
     @Component
     public RepositorySystem repoSystem;
@@ -87,41 +77,93 @@ public class GenerateProjectMojo extends AbstractMojo {
 
     @Parameter(defaultValue = "${plugin}", readonly = true)
 
-    private PluginDescriptor pluginDescriptor;
-
-    @Parameter(property = "type", required = true)
-    private String type;
+    public PluginDescriptor pluginDescriptor;
 
     @Parameter(property = "ui")
-    private String ui;
+    public String ui;
 
     @Parameter(property = "destination", defaultValue = "${project.basedir}/target/backend-project")
-    private File destination;
+    public File destination;
 
     @Parameter(property = "modelName")
-    private String modelName;
+    public String modelName;
 
     @Parameter(property = "applications")
-    private List<String> applications;
+    public List<String> applications;
 
-    @Parameter(property = "uris")
-    private List<String> uris = new ArrayList<>();
 
-    @Parameter(property = "helpers")
-    private List<String> helpers = new ArrayList<>();
+    public Set<URL> classPathUrls = new HashSet<>();
 
-    @Parameter(property="templateParameters")
-    private HashMap<String, String> templateParameters;
 
-    @Parameter(property="contextAccessor")
-    private String contextAccessor;
 
-    @Parameter(property="scanDependencies", defaultValue = "true")
-    private Boolean scanDependencies;
+    public abstract void performExecutionOnUiParameters(UiGeneratorParameter.UiGeneratorParameterBuilder builder) throws Exception;
 
-    Set<URL> classPathUrls = new HashSet<>();
 
-    private void setContextClassLoader() throws DependencyResolutionRequiredException, MalformedURLException {
+    public UiGeneratorParameter.UiGeneratorParameterBuilder addUiModel(UiGeneratorParameter.UiGeneratorParameterBuilder uiGeneratorParameterBuilder) throws MojoExecutionException {
+        URI uiUri = null;
+        UiModel uiModel = null;
+        UiModelResourceSupport uiModelResourceSupport = null;
+
+        if (ui != null && !ui.trim().equals("")) {
+            uiUri = getArtifact(ui).toURI();
+
+            if (modelName == null || modelName.trim().equals("")) {
+                try {
+                    uiModel = UiModel.loadUiModel(uiLoadArgumentsBuilder()
+                            .inputStream(
+                                    of(uiUri).orElseThrow(() ->
+                                                    new IllegalArgumentException("uiModel or uiModelSourceUri have to be defined"))
+                                            .toURL().openStream())
+                            .validateModel(false)
+                            .name("forName"));
+
+                    uiModelResourceSupport = UiModelResourceSupport.uiModelResourceSupportBuilder()
+                            .resourceSet(uiModel.getResourceSet())
+                            .build();
+
+                    String modelNameOriginal = uiModelResourceSupport.getStreamOfUiApplication().findFirst().orElseThrow(() -> new IllegalArgumentException("No application found in model file")).getName();
+                    modelName = modelNameOriginal.split("::")[0];
+
+                } catch (IOException | UiModel.UiValidationException e) {
+                    throw new MojoExecutionException("Could not load model: ", e);
+                }
+            }
+        }
+
+        uiGeneratorParameterBuilder.uiModel(uiModel);
+        return uiGeneratorParameterBuilder;
+    }
+
+    @Override
+    public void execute() throws MojoExecutionException, MojoFailureException {
+        // Needed for to access project's dependencies.
+        // Info: http://blog.chalda.cz/2018/02/17/Maven-plugin-and-fight-with-classloading.html
+        try {
+            setContextClassLoader();
+        } catch (Exception e) {
+            throw new MojoExecutionException("Failed to set classloader", e);
+        }
+
+
+        UiGeneratorParameter.UiGeneratorParameterBuilder uiGeneratorParameterBuilder = UiGeneratorParameter.uiGeneratorParameter();
+        addUiModel(uiGeneratorParameterBuilder);
+
+        uiGeneratorParameterBuilder
+                .targetDirectoryResolver(() -> destination)
+                .applicationTargetDirectoryResolver(a -> destination)
+                .applicationPredicate(a -> applications == null || applications.isEmpty() || applications.contains(a.getFQName()));
+
+        try {
+            performExecutionOnUiParameters(uiGeneratorParameterBuilder);
+        } catch (URISyntaxException e) {
+            throw new MojoExecutionException("Invalid URL: ", e);
+        } catch (IOException e) {
+            throw new MojoExecutionException("IO Error: ", e);
+        } catch (Exception e) {
+            throw new MojoExecutionException("Unknown exception: ", e);
+        }
+    }
+    protected void setContextClassLoader() throws DependencyResolutionRequiredException, MalformedURLException {
         // Project dependencies
         for (Object mavenCompilePath : project.getCompileClasspathElements()) {
             String currentPathProcessed = (String) mavenCompilePath;
@@ -143,7 +185,7 @@ public class GenerateProjectMojo extends AbstractMojo {
         getLog().debug("Set urls for URLClassLoader: " + Arrays.asList(urlsForClassLoader));
 
         // need to define parent classloader which knows all dependencies of the plugin
-        ClassLoader classLoader = new URLClassLoader(urlsForClassLoader, GenerateProjectMojo.class.getClassLoader());
+        ClassLoader classLoader = new URLClassLoader(urlsForClassLoader, AbstractUiProjectMojo.class.getClassLoader());
         Thread.currentThread().setContextClassLoader(classLoader);
     }
 
@@ -375,131 +417,5 @@ public class GenerateProjectMojo extends AbstractMojo {
             throw new MojoExecutionException("Artifact " + url.toString() + " could not be resolved.", e);
         }
         return resolutionResult;
-    }
-
-    @Override
-    public void execute() throws MojoExecutionException, MojoFailureException {
-
-        // Needed for to access project's dependencies.
-        // Info: http://blog.chalda.cz/2018/02/17/Maven-plugin-and-fight-with-classloading.html
-        try {
-            setContextClassLoader();
-        } catch (Exception e) {
-            throw new MojoExecutionException("Failed to set classloader", e);
-        }
-
-        URI uiUri = null;
-        UiModel uiModel = null;
-        UiModelResourceSupport uiModelResourceSupport = null;
-
-        if (ui != null && !ui.trim().equals("")) {
-            uiUri = getArtifact(ui).toURI();
-
-            if (modelName == null || modelName.trim().equals("")) {
-                try {
-                    uiModel = UiModel.loadUiModel(uiLoadArgumentsBuilder()
-                            .inputStream(
-                                    of(uiUri).orElseThrow(() ->
-                                                    new IllegalArgumentException("uiModel or uiModelSourceUri have to be defined"))
-                                            .toURL().openStream())
-                            .validateModel(false)
-                            .name("forName"));
-
-                    uiModelResourceSupport = UiModelResourceSupport.uiModelResourceSupportBuilder()
-                            .resourceSet(uiModel.getResourceSet())
-                            .build();
-
-                    String modelNameOriginal = uiModelResourceSupport.getStreamOfUiApplication().findFirst().orElseThrow(() -> new IllegalArgumentException("No application found in model file")).getName();
-                    modelName = modelNameOriginal.split("::")[0];
-
-                } catch (IOException | UiModel.UiValidationException e) {
-                    throw new MojoExecutionException("Could not load model: ", e);
-                }
-            }
-        }
-
-        try {
-            LinkedHashMap<String, URI> uriMap = new LinkedHashMap<>();
-            if (uris != null) {
-                for (String uri : uris) {
-                    uriMap.put(uri, getResolvedTemplateDirectory(uri).toURI());
-                }
-            }
-
-            Collection<Class> resolvedHelpers = new HashSet<>();
-            for (String helperClass : helpers) {
-                try {
-                    Class clazz = Thread.currentThread().getContextClassLoader().loadClass(helperClass);
-                    resolvedHelpers.add(clazz);
-                } catch (Exception e) {
-                    getLog().error("Could not load helper class: " + helperClass);
-                }
-            }
-
-            AtomicReference<Class> contextAccessorClass = new AtomicReference<>();
-
-            if (scanDependencies) {
-                getLog().info("Scanning classpath for helpers...");
-                try {
-                    Collection<Class> scannedHelpers = TemplateHelperFinder.collectHelpersAsClass(Thread.currentThread().getContextClassLoader());
-                    for (Class helper : scannedHelpers) {
-                        getLog().info("Helper found: " + helper.getName());
-                    }
-                    if (scannedHelpers.size() == 0) {
-                        getLog().warn("No class with @TemplateHelper found");
-                    }
-                    resolvedHelpers.addAll(scannedHelpers);
-                } catch (IOException e) {
-                    throw new MojoExecutionException("Could not scan dependencies", e);
-                }
-
-                if (contextAccessor == null || contextAccessor.isBlank()) {
-                    TemplateHelperFinder.findContextAccessorAsClass(Thread.currentThread().getContextClassLoader()).ifPresent(c -> {
-                        getLog().info("ContextAccessor class found: " + c.getName());
-                        contextAccessorClass.set(c);
-                    });
-                }
-            }
-
-            if (contextAccessor != null && !"".equals(contextAccessor.trim())) {
-                try {
-                    contextAccessorClass.set(Thread.currentThread().getContextClassLoader().loadClass(contextAccessor));
-                } catch (Exception e) {
-                    throw new IllegalArgumentException("Could not load contextAccessor class: " + contextAccessor, e);
-                }
-            }
-
-            Map<String, Object> extras = project.getProperties().entrySet().stream().collect(
-                    Collectors.toMap(
-                            e -> String.valueOf(e.getKey()),
-                            e -> e.getValue(),
-                            (prev, next) -> next, HashMap::new
-                    ));
-
-            extras.putAll(repoSession.getConfigProperties());
-            extras.putAll(templateParameters);
-
-            UiGenerator.generateToDirectory(UiGeneratorParameter.uiGeneratorParameter()
-                    .uiModel(uiModel)
-                    .generatorContext(ModelGenerator.createGeneratorContext(
-                            ModelGenerator.CreateGeneratorContextArgument.builder()
-                                    .descriptorName(type)
-                                    .uris(uriMap)
-                                    .helpers(resolvedHelpers)
-                                    .contextAccessor(contextAccessorClass.get())
-                                    .generatorTemplateMixin(() -> UiGeneratorTemplateMixin.class)
-                                    .build()))
-                    .targetDirectoryResolver(() -> destination)
-                    .extraContextVariables(() -> extras)
-                    .applicationTargetDirectoryResolver(a -> destination)
-                    .applicationPredicate(a -> applications == null || applications.isEmpty() || applications.contains(a.getFQName())));
-
-        } catch (URISyntaxException e) {
-            throw new MojoExecutionException("Invalid URL: ", e);
-        } catch (IOException e) {
-            throw new MojoExecutionException("IO Error: ", e);
-        } catch (Exception e) {
-            throw new MojoExecutionException("Unknown exception: ", e);
-        }
     }
 }
