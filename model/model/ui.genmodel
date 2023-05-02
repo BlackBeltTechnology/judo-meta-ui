@@ -339,6 +339,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/type"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/hiddenBy"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/enabledBy"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/definedOn"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsBackAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.BackAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsAddAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.AddAction);"/>
