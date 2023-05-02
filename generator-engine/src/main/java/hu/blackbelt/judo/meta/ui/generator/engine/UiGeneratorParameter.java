@@ -55,4 +55,7 @@ public final class UiGeneratorParameter {
 
     @Builder.Default
     Supplier<Map<String, ?>> extraContextVariables = () -> ImmutableMap.of();
+
+    @Builder.Default
+    boolean validateChecksum = true;
 }

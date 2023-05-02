@@ -57,7 +57,8 @@ public class UiProjectGenerateMojo extends AbstractUiProjectMojo {
     @Parameter(property="scanDependencies", defaultValue = "true")
     public Boolean scanDependencies;
 
-
+    @Parameter(property="validateChecksum", defaultValue = "true")
+    private Boolean validateChecksum;
     @Override
     public void performExecutionOnUiParameters(UiGeneratorParameter.UiGeneratorParameterBuilder uiGeneratorParameterBuilder) throws Exception {
         LinkedHashMap<String, URI> uriMap = new LinkedHashMap<>();
@@ -128,6 +129,7 @@ public class UiProjectGenerateMojo extends AbstractUiProjectMojo {
                         .contextAccessor(contextAccessorClass.get())
                         .generatorTemplateMixin(() -> UiGeneratorTemplateMixin.class)
                         .build()))
+                .validateChecksum(validateChecksum)
                 .extraContextVariables(() -> extras);
 
         UiGenerator.generateToDirectory(uiGeneratorParameterBuilder);
