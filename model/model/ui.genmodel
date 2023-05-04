@@ -366,6 +366,10 @@
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveEditAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveEditAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveInputAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveInputAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsClearAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.ClearAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsRefreshRelationAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.RefreshRelationAction);"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsFilterRelationAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.FilterRelationAction);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//PageAction">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageAction/target"/>
@@ -483,6 +487,7 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Claim/attributeType"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RefreshRelationAction"/>
+    <genClasses ecoreClass="ui.ecore#//FilterRelationAction"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
