@@ -135,6 +135,8 @@ public class UiApplicationTest {
 
         assertThat(!new File(testOutput, "multi_principal_test__admin__admin/applicationrToDelete").exists());
 
+        assertThat(!new File(testOutput, "multi_principal_test__admin__admin/applicationrToNotGenerated").exists());
+
     }
 
     static <T> Stream<T> asStream(Iterator<T> sourceIterator, boolean parallel) {

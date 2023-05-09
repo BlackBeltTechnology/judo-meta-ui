@@ -13,3 +13,9 @@ templates:
     pathExpression: "#pathName(#application.name) + '/applicationToDelete'"
     templateName: test1/aplicationToDelete.hbs
     applicationBased: true
+
+  - name: testNotGenerated
+    pathExpression: "#pathName(#application.name) + '/applicationToNotGenerated'"
+    templateName: test1/applicationToNotGenerated.hbs
+    applicationBased: true
+    conditionExpression: false
