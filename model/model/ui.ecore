@@ -433,6 +433,10 @@
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="layoutType" lowerBound="1"
         eType="#//LayoutType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="forTransferObject" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="semanticName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="packageNameTokens" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="CallOperationAction" eSuperTypes="#//Action">
     <eStructuralFeatures xsi:type="ecore:EReference" name="inputParameterPage" eType="#//PageDefinition"/>
