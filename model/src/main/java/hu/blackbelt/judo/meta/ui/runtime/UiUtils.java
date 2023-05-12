@@ -137,11 +137,11 @@ public class UiUtils {
      * @param element a VisualElement object
      * @param width the desired col value of the element (if the actual col value is greater, the desired value will be set)
      */
-    private static void shrinkColSize(VisualElement element, double width) {
+    /*private static void shrinkColSize(VisualElement element, double width) {
         if (element.getCol() > width) {
             element.setCol(width);
         }
-    }
+    }*/
 
     /**
      * Resets the row value of an element if the current row value is less than the given value.
@@ -149,11 +149,11 @@ public class UiUtils {
      * @param element a VisualElement object
      * @param height the desired row value of the element (if the actual row value is less, the desired value will be set)
      */
-    private static void extendRowSize(VisualElement element, double height) {
+    /*private static void extendRowSize(VisualElement element, double height) {
         if (element.getRow() < height) {
             element.setRow(height);
         }
-    }
+    }*/
 
     /**
      * Decides whether the given visual element should be reorganized horizontally, meaning that its contained elements do not fit inside the element.
@@ -161,7 +161,7 @@ public class UiUtils {
      * @param element a VisualElement object
      * @return true if the element is a Flex object with horizontal direction and the sum of the col values of its children is greater than its own col value, false otherwise
      */
-    private static boolean mustOrganizeHorizontally(VisualElement element) {
+    /*private static boolean mustOrganizeHorizontally(VisualElement element) {
         if (isHorizontalFlex(element)) {
             double sum = getSumOfCols((Container) element);
             double width = element.getCol();
@@ -169,12 +169,12 @@ public class UiUtils {
         } else {
             return false;
         }
-    }
+    }*/
 
-    private static double getExtendedRow(VisualElement element, int rowHeight) {
+    /*private static double getExtendedRow(VisualElement element, int rowHeight) {
         return (element instanceof Flex && ((Flex)element).isCard()) ?
                 element.getRow() + ((Flex)element).getFrame().getMargin().getTop()/rowHeight + ((Flex)element).getFrame().getMargin().getBottom()/rowHeight : element.getRow();
-    }
+    }*/
 
     public static String anchor(String str, String... anchor) {
         String ret = str;
@@ -196,7 +196,7 @@ public class UiUtils {
      * @param width the requested col size of the application
      * @param rowHeight pixels of one row
      */
-    public static void organizeElements(VisualElement element, double width, int rowHeight) {
+    /*public static void organizeElements(VisualElement element, double width, int rowHeight) {
         if ((element instanceof Container)) {
 
             element.setCol(width);
@@ -307,7 +307,7 @@ public class UiUtils {
 
             element.setRow(element.getRow() + ((TabController) element).getControllerRow());
         }
-    }
+    }*/
 
     /**
      * Organizes the elements of the given application according to the given col value.
@@ -318,7 +318,7 @@ public class UiUtils {
      * @param layoutCol        col of the layout type
      * @param rowHeight pixels of one row
      */
-    public static void organizeApplication(Application application, String layoutName, int layoutCol, int rowHeight) {
+    /*public static void organizeApplication(Application application, String layoutName, int layoutCol, int rowHeight) {
 
         LayoutType layout = application.getLayoutTypes().stream().filter(l -> l.getName().equals(layoutName)).findFirst()
                 .orElse(newLayoutTypeBuilder().withName(layoutName).withCols(layoutCol).withOriginal(false).build());
@@ -342,7 +342,7 @@ public class UiUtils {
                 }
             }
         });
-    }
+    }*/
 
     /**
      * Clones the given PageContainer with the requested LayoutType.
@@ -369,7 +369,7 @@ public class UiUtils {
         return newPageContainer;
     }
 
-    public static void setLayout(VisualElement group, int rowHeight) {
+    /*public static void setLayout(VisualElement group, int rowHeight) {
 
         if (isHorizontalFlex(group)) {
             Flex flexGroup = (Flex) group;
@@ -439,9 +439,9 @@ public class UiUtils {
                 setLayout(t.getElement(), rowHeight);
             });
         }
-    }
+    }*/
 
-    private static void addSpacersForVeritcalCrossStartEndCenter(Flex flexGroup, double sumOfRowsOfGrow, double remainingRows, int rowHeight) {
+    /*private static void addSpacersForVeritcalCrossStartEndCenter(Flex flexGroup, double sumOfRowsOfGrow, double remainingRows, int rowHeight) {
         if (flexGroup.getChildren().stream().anyMatch(child -> child.getCol() < flexGroup.getCol() && !child.isHorizontalGrow())) {
 
             Flex inner = newFlexBuilder().withName(anchor(flexGroup.getName(), INNER, VERTICAL_LAYOUT))
@@ -505,9 +505,9 @@ public class UiUtils {
 
             });
         }
-    }
+    }*/
 
-    private static void addSpacersForHorizontalMainSpaceAroundSpaceBetween(Flex flexGroup, double remainingCols) {
+    /*private static void addSpacersForHorizontalMainSpaceAroundSpaceBetween(Flex flexGroup, double remainingCols) {
         int spacers = flexGroup.getChildren().size();
 
         double row = flexGroup.getRow();
@@ -530,9 +530,9 @@ public class UiUtils {
             flexGroup.getChildren().add(0, spacer1);
             flexGroup.getChildren().add(spacer2);
         }
-    }
+    }*/
 
-    private static void addSpacersForHorizontalMainStartEndCenter(Flex flexGroup, double remainingCols) {
+    /*private static void addSpacersForHorizontalMainStartEndCenter(Flex flexGroup, double remainingCols) {
         double row = flexGroup.getRow();
         Spacer spacer = newSpacerBuilder().withName(anchor(flexGroup.getName(), SPACER, "1"))
                 .withRow(row).withCol(remainingCols).withStretch(Stretch.NONE).build();
@@ -548,7 +548,7 @@ public class UiUtils {
                     .withRow(row).withCol(remainingCols / 2).withStretch(Stretch.NONE).build();
             flexGroup.getChildren().add(otherSpacer);
         }
-    }
+    }*/
 
     /**
      * Get all contents with a type from resource set of a given EObject.

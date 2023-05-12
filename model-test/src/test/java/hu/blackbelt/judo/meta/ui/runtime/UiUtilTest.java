@@ -141,11 +141,11 @@ public class UiUtilTest {
 
         log.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
         //organize invalid parent (first run)
-        UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
+        /*UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
 
         UiUtils.organizeApplication(app, "mobile", 4, rowHeight);
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
-        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
+        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);*/
 
         log.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
 
@@ -200,11 +200,11 @@ public class UiUtilTest {
 
         log.debug("Test organized model {} before second organizing {}",uiModel.getName(),printElement(pageContainer));
         //organize organized parent (second run)
-        UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
+        /*UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
 
         UiUtils.organizeApplication(app, "mobile", 4, rowHeight);
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
-        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
+        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);*/
 
         log.debug("Test organized model {} after second organizing {}",uiModel.getName(),printElement(pageContainer));
 
@@ -287,12 +287,7 @@ public class UiUtilTest {
                                     .withDataElement(relation)
                                     .withLabel("save")
                                     .withName("save")
-                                    .build(),
-                           newBackActionBuilder()
-                                   .withDataElement(relation)
-                                   .withLabel("back")
-                                   .withName("back")
-                                   .build())
+                                    .build())
                 .withDataElement(relation)
                 .withPageType(PageType.VIEW)
                 .build();
@@ -408,11 +403,11 @@ public class UiUtilTest {
 
         log.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
         //organize invalid parent (first run)
-        UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
+        /*UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
 
         UiUtils.organizeApplication(app, "mobile", 4, rowHeight);
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
-        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
+        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);*/
 
         log.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
 
@@ -504,9 +499,9 @@ public class UiUtilTest {
         //organize organized parent (second run)
         //UiUtils.organizeElements(pageContainer, layoutType.getCols());
 
-        UiUtils.organizeApplication(app, "mobile", 4, rowHeight);
+        /*UiUtils.organizeApplication(app, "mobile", 4, rowHeight);
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
-        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
+        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);*/
 
         log.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
 
@@ -759,15 +754,8 @@ public class UiUtilTest {
         Tab tab23 = newTabBuilder().withName("tab23").withElement(flexForTab23).build();
 
         usePageDefinition(page).withActions(
-                newBackActionBuilder().withName("button211").withLabel("button").withDataElement(relation).build(),
-                newBackActionBuilder().withName("button212").withLabel("button").withDataElement(relation).build(),
-                newBackActionBuilder().withName("button221").withLabel("button").withDataElement(relation).build(),
-                newBackActionBuilder().withName("button222").withLabel("button").withDataElement(relation).build(),
-                newBackActionBuilder().withName("button231").withLabel("button").withDataElement(relation).build(),
-                newBackActionBuilder().withName("button232").withLabel("button").withDataElement(relation).build(),
-                newSaveCreateActionBuilder().withName("save").withLabel("button").withDataElement(relation).build(),
-                newBackActionBuilder().withName("back").withLabel("button").withDataElement(relation).build()
-                ).build();
+            newSaveCreateActionBuilder().withName("save").withLabel("button").withDataElement(relation).build()
+        ).build();
 
         Button button211 = newButtonBuilder().withName("button211")
                 .withLabel("button")
@@ -837,11 +825,11 @@ public class UiUtilTest {
 
         log.debug("Test model {} before organizing {}",uiModel.getName(),printElement(pageContainer));
         //organize invalid parent (first run)
-        UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
+        /*UiUtils.organizeElements(pageContainer, layoutType.getCols(), rowHeight);
 
         UiUtils.organizeApplication(app, "mobile", 4, rowHeight);
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
-        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
+        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);*/
 
         log.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
 
@@ -877,9 +865,9 @@ public class UiUtilTest {
         //organize organized parent (second run)
         //UiUtils.organizeElements(pageContainer, layoutType.getCols());
 
-        UiUtils.organizeApplication(app, "mobile", 4, rowHeight);
+        /*UiUtils.organizeApplication(app, "mobile", 4, rowHeight);
         UiUtils.organizeApplication(app, "tablet", 8, rowHeight);
-        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);
+        UiUtils.organizeApplication(app, "desktop", 12, rowHeight);*/
 
         log.debug("Test model {} after organizing {}",uiModel.getName(),printElement(pageContainer));
 
