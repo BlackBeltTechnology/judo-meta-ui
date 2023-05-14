@@ -105,10 +105,6 @@
         containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="align" eType="#//Align"
         containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="padding" eType="#//Padding"
-        containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="margin" eType="#//Margin"
-        containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="fit" eType="#//Fit" defaultValueLiteral="NONE"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="col" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double"
         defaultValueLiteral="4"/>
@@ -166,26 +162,6 @@
     <eLiterals name="BOTTOM_CENTER" value="7"/>
     <eLiterals name="BOTTOM_RIGHT" value="8"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Padding">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="left" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double"
-        defaultValueLiteral="0"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="top" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double"
-        defaultValueLiteral="0"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="right" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double"
-        defaultValueLiteral="0"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="bottom" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="0"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Margin">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="left" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double"
-        defaultValueLiteral="4"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="top" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double"
-        defaultValueLiteral="4"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="right" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double"
-        defaultValueLiteral="4"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="bottom" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="4"/>
-  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Table" eSuperTypes="#//VisualElement #//ReferenceTypedVisualElement">
     <eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eOperations name="getDefaultSortColumn" eType="#//Column"/>
@@ -241,10 +217,8 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageDefinition" eSuperTypes="#//NamedElement #//ReferenceTypedVisualElement #//LabeledElement">
     <eOperations name="getIsPageTypeCreate" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageTypeUpdate" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPageTypeView" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPageTypeTable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageTypeCustom" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPageTypeOperationInput" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPageTypeOperationOutput" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPageTypeDashboard" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -265,7 +239,6 @@
       </eGenericType>
     </eOperations>
     <eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
-    <eOperations name="getIsPageTypeOperationOutputUpdate" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getOriginalPageContainer" eType="#//PageContainer"/>
     <eOperations name="getGeneratedPageContainers">
       <eGenericType eClassifier="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList">
@@ -364,7 +337,6 @@
     <eOperations name="getIsUnsetAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsCallOperationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsNavigationToPageAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsEditAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPageAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsConfirmationTypeConditional" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsConfirmationTypeNone" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -372,7 +344,6 @@
     <eOperations name="getIsRefreshAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsFilterAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsSaveCreateAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsSaveEditAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsSaveInputAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsClearAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsRefreshRelationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -403,7 +374,6 @@
   <eClassifiers xsi:type="ecore:EClass" name="RemoveAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="AddAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="CreateAction" eSuperTypes="#//PageAction"/>
-  <eClassifiers xsi:type="ecore:EClass" name="EditAction" eSuperTypes="#//PageAction"/>
   <eClassifiers xsi:type="ecore:EClass" name="ViewAction" eSuperTypes="#//PageAction"/>
   <eClassifiers xsi:type="ecore:EClass" name="LayoutType" eSuperTypes="#//NamedElement">
     <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
@@ -442,14 +412,11 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="PageType">
     <eLiterals name="CREATE"/>
-    <eLiterals name="UPDATE" value="1"/>
     <eLiterals name="VIEW" value="2"/>
     <eLiterals name="TABLE" value="3"/>
-    <eLiterals name="CUSTOM" value="4"/>
     <eLiterals name="OPERATION_INPUT" value="5"/>
     <eLiterals name="OPERATION_OUTPUT" value="6"/>
     <eLiterals name="DASHBOARD" value="7"/>
-    <eLiterals name="OPERATION_OUTPUT_UPDATE" value="9"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="DeleteAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="SetAction" eSuperTypes="#//Action"/>
@@ -468,12 +435,7 @@
         upperBound="-1" eType="#//Option" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="IconImage" eSuperTypes="#//VisualElement"/>
-  <eClassifiers xsi:type="ecore:EClass" name="Label" eSuperTypes="#//VisualElement">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="iconMargin" eType="#//Margin"
-        containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="labelMargin" eType="#//Margin"
-        containment="true"/>
-  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Label" eSuperTypes="#//VisualElement"/>
   <eClassifiers xsi:type="ecore:EEnum" name="Stretch">
     <eLiterals name="NONE"/>
     <eLiterals name="HORIZONTAL" value="1"/>
@@ -511,8 +473,6 @@
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="4"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="radius" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Double" defaultValueLiteral="10.0"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="margin" lowerBound="1"
-        eType="#//Margin" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="ActionType">
     <eLiterals name="PAGE"/>
@@ -522,7 +482,6 @@
     <eLiterals name="BUTTON" value="4"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="SaveCreateAction" eSuperTypes="#//SaveAction"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SaveEditAction" eSuperTypes="#//SaveAction"/>
   <eClassifiers xsi:type="ecore:EClass" name="SaveInputAction" eSuperTypes="#//SaveAction"/>
   <eClassifiers xsi:type="ecore:EClass" name="BinaryTypeInput" eSuperTypes="#//Input"/>
   <eClassifiers xsi:type="ecore:EClass" name="Mask">
