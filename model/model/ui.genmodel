@@ -64,14 +64,11 @@
     </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//PageType">
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/CREATE"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/UPDATE"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/VIEW"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/TABLE"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/CUSTOM"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_INPUT"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_OUTPUT"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/DASHBOARD"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_OUTPUT_UPDATE"/>
     </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Stretch">
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/NONE"/>
@@ -158,8 +155,6 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/size"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/sizeconstraint"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/align"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/padding"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/margin"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/fit"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/col"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/row"/>
@@ -193,18 +188,6 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Align">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Align/alignment"/>
-    </genClasses>
-    <genClasses ecoreClass="ui.ecore#//Padding">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Padding/left"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Padding/top"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Padding/right"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Padding/bottom"/>
-    </genClasses>
-    <genClasses ecoreClass="ui.ecore#//Margin">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Margin/left"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Margin/top"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Margin/right"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Margin/bottom"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Table">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Table/detail"/>
@@ -257,14 +240,10 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/titleAttribute"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCreate"
           body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeUpdate"
-          body="return hu.blackbelt.judo.meta.ui.PageType.UPDATE.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeView"
           body="return hu.blackbelt.judo.meta.ui.PageType.VIEW.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeTable"
           body="return hu.blackbelt.judo.meta.ui.PageType.TABLE.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCustom"
-          body="return hu.blackbelt.judo.meta.ui.PageType.CUSTOM.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationInput"
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_INPUT.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationOutput"
@@ -276,8 +255,6 @@
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getButtons" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(this.eAllContents(), java.util.Spliterator.ORDERED), false)&#xD;&#xA;    .filter(o -> hu.blackbelt.judo.meta.ui.Button.class.equals(o.eClass().getInstanceClass()))&#xD;&#xA;    .map(d -> (hu.blackbelt.judo.meta.ui.Button) d) &#xD;&#xA;    .collect(java.util.stream.Collectors.toList()));"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getPageActions" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(this.getActions().stream()&#xA;&#x9;.filter(a -> hu.blackbelt.judo.meta.ui.ActionType.PAGE.equals(a.getType()))&#xA;&#x9;.collect(java.util.stream.Collectors.toList())&#xA;);"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getFormattedMask" body="return hu.blackbelt.judo.meta.ui.runtime.UiUtils.getFormattedMaskStringForPageDefinition(this);"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationOutputUpdate"
-          body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT_UPDATE.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getOriginalPageContainer"
           body="return (hu.blackbelt.judo.meta.ui.PageContainer) this.getContainers().stream().filter(c -> c.getLayoutType().isOriginal()).findFirst().orElse(null);"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getGeneratedPageContainers"
@@ -352,7 +329,6 @@
       <genOperations ecoreOperation="ui.ecore#//Action/getIsCallOperationAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.CallOperationAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsNavigationToPageAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.NavigationToPageAction);"/>
-      <genOperations ecoreOperation="ui.ecore#//Action/getIsEditAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.EditAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsPageAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.PageAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsConfirmationTypeConditional"
           body="return this.getConfirmationType() == hu.blackbelt.judo.meta.ui.ConfirmationType.CONDITIONAL;"/>
@@ -363,7 +339,6 @@
       <genOperations ecoreOperation="ui.ecore#//Action/getIsRefreshAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.RefreshAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsFilterAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.FilterAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveCreateAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveCreateAction);"/>
-      <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveEditAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveEditAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveInputAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveInputAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsClearAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.ClearAction);"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsRefreshRelationAction"
@@ -379,7 +354,6 @@
     <genClasses ecoreClass="ui.ecore#//RemoveAction"/>
     <genClasses ecoreClass="ui.ecore#//AddAction"/>
     <genClasses ecoreClass="ui.ecore#//CreateAction"/>
-    <genClasses ecoreClass="ui.ecore#//EditAction"/>
     <genClasses ecoreClass="ui.ecore#//ViewAction"/>
     <genClasses ecoreClass="ui.ecore#//LayoutType">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LayoutType/cols"/>
@@ -424,10 +398,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//EnumerationCombo/options"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//IconImage"/>
-    <genClasses ecoreClass="ui.ecore#//Label">
-      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Label/iconMargin"/>
-      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Label/labelMargin"/>
-    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//Label"/>
     <genClasses ecoreClass="ui.ecore#//Link">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/actions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/parts"/>
@@ -449,10 +420,8 @@
     <genClasses ecoreClass="ui.ecore#//Frame">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Frame/elevation"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Frame/radius"/>
-      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Frame/margin"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//SaveCreateAction"/>
-    <genClasses ecoreClass="ui.ecore#//SaveEditAction"/>
     <genClasses ecoreClass="ui.ecore#//SaveInputAction"/>
     <genClasses ecoreClass="ui.ecore#//BinaryTypeInput"/>
     <genClasses ecoreClass="ui.ecore#//Mask">

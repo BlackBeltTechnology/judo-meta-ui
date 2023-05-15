@@ -1659,24 +1659,6 @@ Determine the position for each child according to the mainAxisAlignment and the
   <xsd:element name="CreateAction" type="ui:CreateAction"/>
       
   
-  <xsd:complexType name="EditAction">
-            
-    
-    <xsd:complexContent>
-                  
-      
-      <xsd:extension base="ui:PageAction"/>
-                
-    
-    </xsd:complexContent>
-          
-  
-  </xsd:complexType>
-      
-  
-  <xsd:element name="EditAction" type="ui:EditAction"/>
-      
-  
   <xsd:complexType name="ViewAction">
             
     
