@@ -60,6 +60,8 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 
 public class UiUtils {
 
+    public static final double MARGIN_DEFAULT = 4.0;
+    public static final double PADDING_DEFAULT = 0.0;
     public static final double EPSILON = 0.01;
     public static final String MASK = "Mask";
     public static final String MASK_RELATION = "MaskRelation";
@@ -173,7 +175,7 @@ public class UiUtils {
 
     private static double getExtendedRow(VisualElement element, int rowHeight) {
         return (element instanceof Flex && ((Flex)element).isCard()) ?
-                element.getRow() + ((Flex)element).getFrame().getMargin().getTop()/rowHeight + ((Flex)element).getFrame().getMargin().getBottom()/rowHeight : element.getRow();
+                element.getRow() + MARGIN_DEFAULT/rowHeight + MARGIN_DEFAULT/rowHeight : element.getRow();
     }
 
     public static String anchor(String str, String... anchor) {
@@ -229,9 +231,9 @@ public class UiUtils {
                     VisualElement child = childIterator.next();
                     shrinkColSize(child, width);
 
-                       if (width < columnCounter + child.getCol()) {
+                    if (width < columnCounter + child.getCol()) {
 
-                           group = newFlexBuilder().withName(anchor(element.getName(), GROUP, String.valueOf((groupCounter++))))
+                        group = newFlexBuilder().withName(anchor(element.getName(), GROUP, String.valueOf((groupCounter++))))
                                 .withDirection(Axis.HORIZONTAL)
                                 .withMainAxisAlignment(((Flex)element).getMainAxisAlignment())
                                 .withCrossAxisAlignment(((Flex)element).getCrossAxisAlignment())
@@ -239,24 +241,24 @@ public class UiUtils {
                                 .withCol(width)
                                 .withRow(element.getRow())
                                 .build();
-                           inner.getChildren().add(group);
-                           inner.setRow(inner.getRow() + group.getRow());
-                           columnCounter = 0;
-                       }
+                        inner.getChildren().add(group);
+                        inner.setRow(inner.getRow() + group.getRow());
+                        columnCounter = 0;
+                    }
 
-                       childIterator.remove();
-                       group.getChildren().add(child);
-                       columnCounter += child.getCol();
+                    childIterator.remove();
+                    group.getChildren().add(child);
+                    columnCounter += child.getCol();
 
-                       organizeElements(child, child.getCol(), rowHeight);
+                    organizeElements(child, child.getCol(), rowHeight);
 
-                       double row = getExtendedRow(child, rowHeight);
+                    double row = getExtendedRow(child, rowHeight);
 
-                       if (group.getRow() < row) {
-                           inner.setRow(inner.getRow() - group.getRow());
-                           group.setRow(row);
-                           inner.setRow(inner.getRow() + group.getRow());
-                       }
+                    if (group.getRow() < row) {
+                        inner.setRow(inner.getRow() - group.getRow());
+                        group.setRow(row);
+                        inner.setRow(inner.getRow() + group.getRow());
+                    }
                 }
                 ((Container) element).getChildren().add(inner);
 
@@ -358,13 +360,13 @@ public class UiUtils {
 
         PageContainer newPageContainer = EcoreUtil.copy(containerToClone);
         usePageContainer(newPageContainer)
-            .withName(name)
-            .withLayoutType(layoutType)
-            .build();
+                .withName(name)
+                .withLayoutType(layoutType)
+                .build();
 
         usePageDefinition(pageDefinition)
-            .withContainers(newPageContainer)
-            .build();
+                .withContainers(newPageContainer)
+                .build();
 
         return newPageContainer;
     }
@@ -392,7 +394,7 @@ public class UiUtils {
                 }
                 if (c.isVerticalGrow() || flexGroup.getIsCrossAxisAlignmentStretch()) {
                     if (c instanceof Flex && ((Flex) c).isCard()) {
-                        c.setRow(flexGroup.getRow() - ((Flex) c).getFrame().getMargin().getTop()/rowHeight - ((Flex) c).getFrame().getMargin().getBottom()/rowHeight);
+                        c.setRow(flexGroup.getRow() - MARGIN_DEFAULT/rowHeight - MARGIN_DEFAULT/rowHeight);
                     } else {
                         c.setRow(flexGroup.getRow());
                     }
@@ -408,7 +410,7 @@ public class UiUtils {
 
             double frameMargins = flexGroup.getChildren().stream()
                     .filter(c -> c instanceof Flex && ((Flex) c).isCard())
-                    .map(f -> ((Flex) f).getFrame().getMargin().getTop()/rowHeight + ((Flex) f).getFrame().getMargin().getBottom()/rowHeight)
+                    .map(f -> MARGIN_DEFAULT/rowHeight + MARGIN_DEFAULT/rowHeight)
                     .mapToDouble(Double::valueOf).sum();
 
             double remain = flexGroup.getRow() - getSumOfRows(flexGroup) - frameMargins;
@@ -416,7 +418,7 @@ public class UiUtils {
             if ((flexGroup.getIsCrossAxisAlignmentStart() ||
                     flexGroup.getIsCrossAxisAlignmentEnd() ||
                     flexGroup.getIsCrossAxisAlignmentCenter()) &&
-                flexGroup.getChildren().stream().anyMatch(c -> c.getCol() < flexGroup.getCol())) {
+                    flexGroup.getChildren().stream().anyMatch(c -> c.getCol() < flexGroup.getCol())) {
 
                 addSpacersForVeritcalCrossStartEndCenter(flexGroup, sumOfRowsOfGrow, remain, rowHeight);
             } else {
