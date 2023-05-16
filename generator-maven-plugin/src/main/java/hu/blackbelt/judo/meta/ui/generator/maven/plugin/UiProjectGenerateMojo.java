@@ -59,6 +59,10 @@ public class UiProjectGenerateMojo extends AbstractUiProjectMojo {
 
     @Parameter(property="validateChecksum", defaultValue = "true")
     private Boolean validateChecksum;
+
+    @Parameter(property="scanPackages")
+    private List<String> scanPackages;
+
     @Override
     public void performExecutionOnUiParameters(UiGeneratorParameter.UiGeneratorParameterBuilder uiGeneratorParameterBuilder) throws Exception {
         LinkedHashMap<String, URI> uriMap = new LinkedHashMap<>();
@@ -83,7 +87,7 @@ public class UiProjectGenerateMojo extends AbstractUiProjectMojo {
         if (scanDependencies) {
             getLog().debug("Scanning classpath for helpers...");
             try {
-                Collection<Class> scannedHelpers = TemplateHelperFinder.collectHelpersAsClass(Thread.currentThread().getContextClassLoader());
+                Collection<Class> scannedHelpers = TemplateHelperFinder.collectHelpersAsClass(scanPackages, Thread.currentThread().getContextClassLoader());
                 for (Class helper : scannedHelpers) {
                     getLog().debug("Helper found: " + helper.getName());
                 }
@@ -96,7 +100,7 @@ public class UiProjectGenerateMojo extends AbstractUiProjectMojo {
             }
 
             if (contextAccessor == null || contextAccessor.isBlank()) {
-                TemplateHelperFinder.findContextAccessorAsClass(Thread.currentThread().getContextClassLoader()).ifPresent(c -> {
+                TemplateHelperFinder.findContextAccessorAsClass(scanPackages, Thread.currentThread().getContextClassLoader()).ifPresent(c -> {
                     getLog().debug("ContextAccessor class found: " + c.getName());
                     contextAccessorClass.set(c);
                 });
