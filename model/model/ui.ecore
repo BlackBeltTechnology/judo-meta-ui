@@ -170,9 +170,9 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="columns" lowerBound="1"
         upperBound="-1" eType="#//Column" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="rowActions" upperBound="-1"
-        eType="#//Action"/>
+        eType="#//Action" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
-        eType="#//Action"/>
+        eType="#//Action" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="filters" upperBound="-1"
         eType="#//Filter" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="shownRowActions" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
@@ -180,9 +180,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isSmallTable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//VisualElement">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
-  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//AttributeTypedVisualElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="Text" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
@@ -312,17 +310,16 @@
     <eLiterals name="MONTH" value="8"/>
     <eLiterals name="YEAR" value="9"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Formatted" eSuperTypes="#//VisualElement">
+  <eClassifiers xsi:type="ecore:EClass" name="Formatted" eSuperTypes="#//AttributeTypedVisualElement">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="format" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isMultiLine" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Button" eSuperTypes="#//VisualElement #//ReferenceTypedVisualElement">
     <eOperations name="isSaveButton" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="isBackButton" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="action" lowerBound="1"
-        eType="#//Action"/>
+        eType="#//Action" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="buttonStyle" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Action" abstract="true" eSuperTypes="#//LabeledElement #//NamedElement">
@@ -451,7 +448,7 @@
     <eOperations name="getDefaultSortColumn" eType="#//Column"/>
     <eOperations name="getFormattedMaskForRange" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
-        eType="#//Action"/>
+        eType="#//Action" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="parts" lowerBound="1" upperBound="-1"
         eType="#//Column" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="filters" upperBound="-1"
@@ -464,9 +461,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="RefreshAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="FilterAction" eSuperTypes="#//Action"/>
-  <eClassifiers xsi:type="ecore:EClass" name="Filter" eSuperTypes="#//VisualElement">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
-  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Filter" eSuperTypes="#//AttributeTypedVisualElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="LabeledElement" abstract="true">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="icon" eType="#//Icon" containment="true"/>
@@ -499,10 +494,9 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="relationType" lowerBound="1"
         eType="#//data/ReferenceType"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Column" eSuperTypes="#//VisualElement">
+  <eClassifiers xsi:type="ecore:EClass" name="Column" eSuperTypes="#//AttributeTypedVisualElement">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="format" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="sort" lowerBound="1" eType="#//Sort"
         defaultValueLiteral="ASC"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="width" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
@@ -556,6 +550,10 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="RefreshRelationAction" eSuperTypes="#//Action"/>
   <eClassifiers xsi:type="ecore:EClass" name="FilterRelationAction" eSuperTypes="#//Action"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AttributeTypedVisualElement" abstract="true"
+      eSuperTypes="#//VisualElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
+  </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
