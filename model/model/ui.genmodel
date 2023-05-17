@@ -201,7 +201,9 @@
       <genOperations ecoreOperation="ui.ecore#//Table/getDefaultSortColumn" body="return this.getColumns().stream()&#xA;&#x9;.filter(column -> !hu.blackbelt.judo.meta.ui.Sort.NONE.equals(column.getSort()))&#xA;&#x9;.findFirst()&#xA;&#x9;.orElse(null);&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getFormattedMaskForRange" body="return hu.blackbelt.judo.meta.ui.runtime.UiUtils.getFormattedMaskStringForRange(this.getDataElement(), this.getPageDefinition());"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//Input"/>
+    <genClasses ecoreClass="ui.ecore#//Input">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Input/attributeType"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//Text">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Text/text"/>
     </genClasses>
@@ -295,6 +297,7 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Formatted">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Formatted/format"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Formatted/attributeType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Formatted/isMultiLine"/>
     </genClasses>
     <genClasses image="false" ecoreClass="ui.ecore#//Button">
@@ -409,7 +412,9 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RefreshAction"/>
     <genClasses ecoreClass="ui.ecore#//FilterAction"/>
-    <genClasses ecoreClass="ui.ecore#//Filter"/>
+    <genClasses ecoreClass="ui.ecore#//Filter">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Filter/attributeType"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//LabeledElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/label"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//LabeledElement/icon"/>
@@ -431,6 +436,7 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Column">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/format"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Column/attributeType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/sort"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/width"/>
     </genClasses>
@@ -453,9 +459,6 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RefreshRelationAction"/>
     <genClasses ecoreClass="ui.ecore#//FilterRelationAction"/>
-    <genClasses ecoreClass="ui.ecore#//AttributeTypedVisualElement">
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeTypedVisualElement/attributeType"/>
-    </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
