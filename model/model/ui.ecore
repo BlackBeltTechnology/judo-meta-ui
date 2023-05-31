@@ -95,7 +95,6 @@
         defaultValueLiteral="-1"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="VisualElement" eSuperTypes="#//NamedElement #//LabeledElement">
-    <eOperations name="getPageDefinition" eType="#//PageDefinition"/>
     <eOperations name="getPageContainer" eType="#//PageContainer"/>
     <eOperations name="isHorizontalGrow" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="isVerticalGrow" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -166,13 +165,12 @@
     <eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eOperations name="getDefaultSortColumn" eType="#//Column"/>
     <eOperations name="getFormattedMaskForRange" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="detail" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="columns" lowerBound="1"
         upperBound="-1" eType="#//Column" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="rowActions" upperBound="-1"
-        eType="#//Action"/>
+        eType="#//ActionDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
-        eType="#//Action"/>
+        eType="#//ActionDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="filters" upperBound="-1"
         eType="#//Filter" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="shownRowActions" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
@@ -182,9 +180,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="rowsPerPage" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//IntObject"
         defaultValueLiteral="10"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//VisualElement">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
-  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//VisualElement #//AttributeBased"/>
   <eClassifiers xsi:type="ecore:EClass" name="Text" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
@@ -224,45 +220,32 @@
     <eOperations name="getIsPageTypeOperationInput" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPageTypeOperationOutput" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsPageTypeDashboard" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
-    <eOperations name="getLinks">
-      <eGenericType eClassifier="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList">
-        <eTypeArguments/>
-      </eGenericType>
-    </eOperations>
-    <eOperations name="getButtons">
-      <eGenericType eClassifier="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList">
-        <eTypeArguments/>
-      </eGenericType>
-    </eOperations>
     <eOperations name="getPageActions">
       <eGenericType eClassifier="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList">
         <eTypeArguments/>
       </eGenericType>
     </eOperations>
-    <eOperations name="getFormattedMask" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eOperations name="getOriginalPageContainer" eType="#//PageContainer"/>
     <eOperations name="getGeneratedPageContainers">
       <eGenericType eClassifier="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList">
         <eTypeArguments/>
       </eGenericType>
     </eOperations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="containers" lowerBound="1"
-        upperBound="-1" eType="#//PageContainer" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="container" lowerBound="1"
+        eType="#//PageContainer"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="pageType" lowerBound="1"
         eType="#//PageType" defaultValueLiteral="VIEW"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
-        eType="#//Action" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="mask" eType="#//Mask" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="titleFrom" eType="#//TitleFrom"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="titleAttribute" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
+        eType="#//ActionBinding"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Application" eSuperTypes="#//NamedElement">
     <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getRelationTypes" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getPageContainers" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getClassTypes" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
-    <eOperations name="getDefaultLayoutType" eType="#//LayoutType"/>
+    <eOperations name="getDefaultLayoutType"/>
     <eOperations name="getLinks" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getAllLabels" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="navigationController" eType="#//NavigationController"
@@ -275,8 +258,6 @@
         eType="#//data/DataElement" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="dataTypes" upperBound="-1"
         eType="#//data/DataType" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="layoutTypes" lowerBound="1"
-        upperBound="-1" eType="#//LayoutType" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actor" lowerBound="1" eType="#//data/ClassType"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="principal" eType="#//data/ClassType"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="mimeTypes" upperBound="-1"
@@ -317,20 +298,19 @@
     <eLiterals name="MONTH" value="8"/>
     <eLiterals name="YEAR" value="9"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Formatted" eSuperTypes="#//VisualElement">
+  <eClassifiers xsi:type="ecore:EClass" name="Formatted" eSuperTypes="#//VisualElement #//AttributeBased">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="format" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isMultiLine" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Button" eSuperTypes="#//VisualElement #//ReferenceTypedVisualElement">
     <eOperations name="isSaveButton" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="isBackButton" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="action" lowerBound="1"
-        eType="#//Action"/>
+        eType="#//ActionDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="buttonStyle" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Action" abstract="true" eSuperTypes="#//LabeledElement #//NamedElement">
+  <eClassifiers xsi:type="ecore:EClass" name="ActionDefinition" abstract="true" eSuperTypes="#//LabeledElement #//NamedElement">
     <eOperations name="getIsBackAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsSaveAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsAddAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -342,7 +322,6 @@
     <eOperations name="getIsUnsetAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsCallOperationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsNavigationToPageAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsConfirmationTypeConditional" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsConfirmationTypeNone" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsConfirmationTypeMandatory" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -353,8 +332,6 @@
     <eOperations name="getIsClearAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsRefreshRelationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsFilterRelationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" lowerBound="1"
-        eType="#//data/DataElement"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="confirmationCondition"
         eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="confirmationType" lowerBound="1"
@@ -368,37 +345,12 @@
         defaultValueLiteral="PAGE"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="hiddenBy" eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="enabledBy" eType="#//data/AttributeType"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="definedOn" eType="#//VisualElement"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="PageAction" abstract="true" eSuperTypes="#//Action">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
-        eType="#//PageDefinition"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="BackAction" eSuperTypes="#//Action"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SaveAction" abstract="true" eSuperTypes="#//Action"/>
-  <eClassifiers xsi:type="ecore:EClass" name="RemoveAction" eSuperTypes="#//Action"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AddAction" eSuperTypes="#//Action"/>
-  <eClassifiers xsi:type="ecore:EClass" name="CreateAction" eSuperTypes="#//PageAction"/>
-  <eClassifiers xsi:type="ecore:EClass" name="ViewAction" eSuperTypes="#//PageAction"/>
-  <eClassifiers xsi:type="ecore:EClass" name="LayoutType" eSuperTypes="#//NamedElement">
-    <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
-    <eOperations name="getPageContainers" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
-    <eOperations name="getLinks" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cols" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"
-        defaultValueLiteral="12"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minimumResolution" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maximumResolution" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="original" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
-        defaultValueLiteral="true"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="menuCollapsed" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
-        defaultValueLiteral="false"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="default" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="rowHeight" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int" defaultValueLiteral="72"/>
-  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SaveActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="RemoveActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AddActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CreateActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="ViewActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="PageContainer" eSuperTypes="#//Flex">
     <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getLinks">
@@ -406,15 +358,15 @@
         <eTypeArguments/>
       </eGenericType>
     </eOperations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="layoutType" lowerBound="1"
-        eType="#//LayoutType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferPackageNameTokens"
         upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferPageName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferPageType" eType="#//PageType"
         defaultValueLiteral="VIEW"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actionDefinitions" upperBound="-1"
+        eType="#//ActionDefinition"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="CallOperationAction" eSuperTypes="#//Action">
+  <eClassifiers xsi:type="ecore:EClass" name="CallOperationActionDefinition" eSuperTypes="#//ActionDefinition">
     <eStructuralFeatures xsi:type="ecore:EReference" name="inputParameterPage" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="outputParameterPage" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="operation" lowerBound="1"
@@ -428,9 +380,9 @@
     <eLiterals name="OPERATION_OUTPUT" value="6"/>
     <eLiterals name="DASHBOARD" value="7"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="DeleteAction" eSuperTypes="#//Action"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SetAction" eSuperTypes="#//Action"/>
-  <eClassifiers xsi:type="ecore:EClass" name="UnsetAction" eSuperTypes="#//Action"/>
+  <eClassifiers xsi:type="ecore:EClass" name="DeleteActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="SetActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="UnsetActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="ReferenceTypedVisualElement" abstract="true">
     <eOperations name="getRelationType" eType="#//data/RelationType"/>
     <eOperations name="getIsRelationType" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -439,7 +391,7 @@
     <eOperations name="getIsOperationParameterType" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="NavigationToPageAction" eSuperTypes="#//PageAction"/>
+  <eClassifiers xsi:type="ecore:EClass" name="NavigationToPageActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="EnumerationCombo" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EReference" name="options" lowerBound="1"
         upperBound="-1" eType="#//Option" containment="true"/>
@@ -458,7 +410,7 @@
     <eOperations name="getDefaultSortColumn" eType="#//Column"/>
     <eOperations name="getFormattedMaskForRange" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
-        eType="#//Action"/>
+        eType="#//ActionDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="parts" lowerBound="1" upperBound="-1"
         eType="#//Column" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="filters" upperBound="-1"
@@ -469,8 +421,8 @@
     <eLiterals name="CONDITIONAL" value="1"/>
     <eLiterals name="MANDATORY" value="2"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="RefreshAction" eSuperTypes="#//Action"/>
-  <eClassifiers xsi:type="ecore:EClass" name="FilterAction" eSuperTypes="#//Action"/>
+  <eClassifiers xsi:type="ecore:EClass" name="RefreshActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="FilterActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="Filter" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
   </eClassifiers>
@@ -491,21 +443,7 @@
     <eLiterals name="LINK" value="3"/>
     <eLiterals name="BUTTON" value="4"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="SaveCreateAction" eSuperTypes="#//SaveAction"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SaveInputAction" eSuperTypes="#//SaveAction"/>
   <eClassifiers xsi:type="ecore:EClass" name="BinaryTypeInput" eSuperTypes="#//Input"/>
-  <eClassifiers xsi:type="ecore:EClass" name="Mask">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeTypes" upperBound="-1"
-        eType="#//data/AttributeType"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="maskRelations" upperBound="-1"
-        eType="#//MaskRelation" containment="true"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="MaskRelation">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeTypes" upperBound="-1"
-        eType="#//data/AttributeType"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="relationType" lowerBound="1"
-        eType="#//data/ReferenceType"/>
-  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Column" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="format" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
@@ -530,8 +468,8 @@
     </eLiterals>
     <eLiterals name="NONE"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ActionGroup" eSuperTypes="#//VisualElement">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
+  <eClassifiers xsi:type="ecore:EClass" name="ButtonGroup" eSuperTypes="#//VisualElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="buttons" upperBound="-1"
         eType="#//Button" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="featuredActions" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int" defaultValueLiteral="0"/>
@@ -540,7 +478,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="baseUnit" eType="#//DurationUnit"
         defaultValueLiteral="SECOND"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ClearAction" eSuperTypes="#//Action"/>
+  <eClassifiers xsi:type="ecore:EClass" name="ClearActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="TrinaryLogicCombo" eSuperTypes="#//Input"/>
   <eClassifiers xsi:type="ecore:EClass" name="Authentication">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="realm" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -561,8 +499,23 @@
     <eLiterals name="LABEL"/>
     <eLiterals name="ATTRIBUTE" value="1"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="RefreshRelationAction" eSuperTypes="#//Action"/>
-  <eClassifiers xsi:type="ecore:EClass" name="FilterRelationAction" eSuperTypes="#//Action"/>
+  <eClassifiers xsi:type="ecore:EClass" name="RefreshRelationActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="FilterRelationAction" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Action">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actionDefinition" lowerBound="1"
+        eType="#//ActionDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//PageDefinition"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ActionBinding">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="action" lowerBound="1"
+        eType="#//Action"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actionDefinition" lowerBound="1"
+        eType="#//ActionDefinition"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="AttributeBased" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
+  </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
