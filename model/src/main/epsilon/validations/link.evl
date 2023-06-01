@@ -3,7 +3,7 @@ context UI!ui::Link {
     guard: self.getPage().isDefined()
     
     constraint ActionsAreValid {
-        check: self.actions.forAll(a | self.getPage().actions.contains(a))
+        check: self.actionDefinitions.forAll(a | self.getPageContainer().actionDefinitions.contains(a))
         message: "Actions of link " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
     }
 }

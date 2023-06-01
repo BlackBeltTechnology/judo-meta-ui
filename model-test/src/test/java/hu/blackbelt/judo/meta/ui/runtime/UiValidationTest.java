@@ -21,7 +21,7 @@ package hu.blackbelt.judo.meta.ui.runtime;
  */
 
 import com.google.common.collect.ImmutableList;
-import org.slf4j.Logger;
+import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.ui.*;
@@ -60,7 +60,7 @@ public class UiValidationTest {
     }
 
     private void runEpsilon (Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
-        try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
+        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
             // TODO JNG-3508
             // uiModel.saveUiModel(uiSaveArgumentsBuilder().file(new File("target/test-classes", uiModel.getName() + "-ui.model")));
             UiEpsilonValidator.validateUi(bufferedLog,
@@ -78,81 +78,6 @@ public class UiValidationTest {
             log.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
             throw ex;
         }
-    }
-
-    @Test
-    void testMasks() throws Exception {
-        StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
-        AttributeType atr1 = newAttributeTypeBuilder().withName("atr1")
-                .withDataType(str)
-                .withMemberType(MemberType.STORED)
-                .build();
-        AttributeType atr2 = newAttributeTypeBuilder().withName("atr2")
-                .withDataType(str)
-                .withMemberType(MemberType.STORED)
-                .build();
-        AttributeType atr3 = newAttributeTypeBuilder().withName("atr3")
-                .withDataType(str)
-                .withMemberType(MemberType.STORED)
-                .build();
-        AttributeType atr4 = newAttributeTypeBuilder().withName("atr4")
-                .withDataType(str)
-                .withMemberType(MemberType.STORED)
-                .build();
-
-        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).withOriginal(true).build();
-        PageContainer pageContainer1 = newPageContainerBuilder().withLayoutType(layoutType).withName("container").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
-        PageContainer pageContainer2 = newPageContainerBuilder().withLayoutType(layoutType).withName("container").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
-        PageContainer pageContainer3 = newPageContainerBuilder().withLayoutType(layoutType).withName("container").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
-
-        PageDefinition viewPage1 = newPageDefinitionBuilder().withName("page1").withPageType(PageType.VIEW)
-                .withContainers(pageContainer1).build();
-        PageDefinition viewPage2 = newPageDefinitionBuilder().withName("page2").withPageType(PageType.VIEW)
-                .withContainers(pageContainer2).build();
-        PageDefinition tablePage = newPageDefinitionBuilder().withName("table page").withPageType(PageType.TABLE)
-                .withContainers(pageContainer3).build();
-
-        ClassType actor = newClassTypeBuilder().withName("Actor").withIsActor(true).build();
-        ClassType class1 = newClassTypeBuilder().withName("class1").withAttributes(atr1).build();
-        ClassType class2 = newClassTypeBuilder().withName("class2").withAttributes(atr2).build();
-
-        RelationType access = newRelationTypeBuilder().withName("access").withTarget(class1).withIsAccess(true).withIsCollection(true).build();
-        RelationType relation = newRelationTypeBuilder().withName("relation").withTarget(class2).withIsCollection(true).build();
-
-        useClassType(actor).withRelations(access).build();
-        useClassType(class1).withRelations(relation).build();
-
-        MaskRelation maskRelation1 = newMaskRelationBuilder().withRelationType(access).withAttributeTypes(atr3).build();
-        Mask mask1 = newMaskBuilder().withAttributeTypes(atr4).withMaskRelations(maskRelation1).build();
-        MaskRelation maskRelation2 = newMaskRelationBuilder().withRelationType(relation).withAttributeTypes(atr3).build();
-        Mask mask2 = newMaskBuilder().withAttributeTypes(atr4).withMaskRelations(maskRelation2).build();
-        MaskRelation maskRelation3 = newMaskRelationBuilder().withRelationType(relation).withAttributeTypes(atr3).build();
-        Mask mask3 = newMaskBuilder().withAttributeTypes(atr1).withMaskRelations(maskRelation3).build();
-
-        usePageDefinition(viewPage1).withMask(mask1).withDataElement(access).build();
-        usePageDefinition(tablePage).withMask(mask2).withDataElement(access).build();
-        usePageDefinition(viewPage2).withMask(mask3).withDataElement(access).build();
-
-        Theme theme = newThemeBuilder().build();
-
-        Application app = newApplicationBuilder().
-                withName("APP")
-                .withTheme(theme)
-                .withDataElements(actor)
-                .withActor(actor)
-                .withPages(viewPage1, tablePage, viewPage2)
-                .withLayoutTypes(layoutType)
-                .build();
-
-        uiModel.addContent(app);
-
-        runEpsilon(ImmutableList.of(
-                "MaskAttributesAreValid|Mask of page1 contains invalid attributes: atr4.",
-                "MaskAttributesAreValid|Mask of table page contains invalid attributes: atr4.",
-                "MaskRelationIsValid|Mask relation of page1 contains invalid relation: access.",
-                "TablePageMaskRelationIsValid|Table mask relation of table page contains invalid relation: relation.",
-                "MaskRelationAttributeTypesAreValid|Mask relation of page2 contains invalid attributes: atr3."),
-                ImmutableList.of());
     }
 
     @Test
@@ -199,16 +124,14 @@ public class UiValidationTest {
                 .withIsSmallTable(true)
                 .build();
 
-        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(12).build();
+        PageDefinition accessPage = newPageDefinitionBuilder().withName("accessPage").withDataElement(access).build();
+        PageContainer accessPageContainer = newPageContainerBuilder().withName("pageFlex1").withPageType(PageType.VIEW).withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
 
-        PageDefinition accessPage = newPageDefinitionBuilder().withName("accessPage").withDataElement(access).withPageType(PageType.VIEW).build();
-        PageContainer accessPageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        PageDefinition associationRelationPage = newPageDefinitionBuilder().withName("relationPage").withDataElement(access).build();
+        PageContainer associationRelationPageContainer = newPageContainerBuilder().withName("pageFlex2").withPageType(PageType.VIEW).withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
 
-        PageDefinition associationRelationPage = newPageDefinitionBuilder().withName("relationPage").withDataElement(access).withPageType(PageType.VIEW).build();
-        PageContainer associationRelationPageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
-
-        PageDefinition aggregationRelationPage = newPageDefinitionBuilder().withName("aggregationRelationPage").withDataElement(aggregationRelation).withPageType(PageType.VIEW).build();
-        PageContainer aggregationRelationPageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        PageDefinition aggregationRelationPage = newPageDefinitionBuilder().withName("aggregationRelationPage").withDataElement(aggregationRelation).build();
+        PageContainer aggregationRelationPageContainer = newPageContainerBuilder().withName("pageFlex3").withPageType(PageType.VIEW).withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
 
         useFlex(accessPageContainer).withChildren(accessTable).build();
         useFlex(associationRelationPageContainer).withChildren(associationRelationTable).build();
@@ -220,35 +143,32 @@ public class UiValidationTest {
 
         usePageDefinition(accessPage)
                 .withDataElement(access)
-                .withContainers(accessPageContainer)
+                .withContainer(accessPageContainer)
                 .build();
         usePageDefinition(associationRelationPage)
                 .withDataElement(associationRelation)
-                .withContainers(associationRelationPageContainer)
+                .withContainer(associationRelationPageContainer)
                 .build();
         usePageDefinition(aggregationRelationPage)
                 .withDataElement(associationRelation)
-                .withContainers(aggregationRelationPageContainer)
+                .withContainer(aggregationRelationPageContainer)
                 .build();
-
-        Theme theme = newThemeBuilder().build();
 
         Application app = newApplicationBuilder()
                 .withName("APP")
-                .withTheme(theme)
                 .withDashboard(accessPage)
                 .withDataTypes(str)
-                .withLayoutTypes(layoutType)
                 .withDataElements(actor, class1, class2, class3)
                 .withActor(actor)
                 .withPages(accessPage, associationRelationPage, aggregationRelationPage)
+                .withPageContainers(accessPageContainer, associationRelationPageContainer, aggregationRelationPageContainer)
                 .build();
 
         uiModel.addContent(app);
 
         runEpsilon(ImmutableList.of(
-                        "SmallTableApplicable|Small Tables are only supported for non-access aggregation relations of table: APP::accessPage::pageFlex::accessTable",
-                        "SmallTableApplicable|Small Tables are only supported for non-access aggregation relations of table: APP::relationPage::pageFlex::relationTable"
+                        "SmallTableApplicable|Small Tables are only supported for non-access aggregation relations of table: APP::pageFlex1::accessTable",
+                        "SmallTableApplicable|Small Tables are only supported for non-access aggregation relations of table: APP::pageFlex2::relationTable"
                 ),
                 ImmutableList.of());
     }

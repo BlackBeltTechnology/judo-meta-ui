@@ -20,7 +20,7 @@ package hu.blackbelt.judo.meta.ui.runtime;
  * #L%
  */
 
-import org.slf4j.Logger;
+import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.ui.*;
@@ -41,10 +41,9 @@ public class UiUtilTest {
 
     private final String createdSourceModelName = "urn:Ui.model";
     private UiModel uiModel;
-    private final int rowHeight = 56;
 
     private void validateModel() throws Exception {
-        try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
+        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
             bufferedLog.info("UI diagnostics: " + uiModel.getDiagnosticsAsString());
             Assertions.assertTrue(uiModel.isValid());
             UiEpsilonValidator.validateUi(bufferedLog, uiModel, UiEpsilonValidator.calculateUiValidationScriptURI(),
@@ -71,14 +70,11 @@ public class UiUtilTest {
                 .withTarget(type).build();
         useClassType(actor).withRelations(relation).build();
 
-        //2*12 horizontal in 1*8 page
-        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).withOriginal(true).build();
+        PageDefinition page = newPageDefinitionBuilder().withName("page").withDataElement(relation).build();
 
-        PageDefinition page = newPageDefinitionBuilder().withName("page").withDataElement(relation).withPageType(PageType.VIEW).build();
-
-        PageContainer pageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
-
-        usePageDefinition(page).withContainers(pageContainer).build();
+        PageContainer pageContainer = newPageContainerBuilder().withName("pageFlex").withPageType(PageType.VIEW).withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        
+        usePageDefinition(page).withContainer(pageContainer).build();
 
         Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
         Flex pageFlexCh2 = newFlexBuilder().withName("pageFlexCh2").withCol(2).withRow(2).withDirection(Axis.VERTICAL).build();
@@ -104,15 +100,12 @@ public class UiUtilTest {
         useFlex(pageFlexCh1).withChildren(table2).build();
         useFlex(pageFlexCh3).withChildren(table3).build();
 
-        Theme theme = newThemeBuilder().build();
-
         Application app = newApplicationBuilder().
                 withName("APP")
-                .withTheme(theme)
-                .withLayoutTypes(layoutType)
                 .withDataElements(actor, type)
                 .withActor(actor)
                 .withPages(page)
+                .withPageContainers(pageContainer)
                 .withDashboard(page)
                 .build();
 
@@ -120,8 +113,6 @@ public class UiUtilTest {
 
         validateModel();
 
-        EList<Table> tablesOfLayout = layoutType.getTables();
-        assertEquals(3, tablesOfLayout.size());
         EList<Table> tablesOfPageContainer = pageContainer.getTables();
         assertEquals(3, tablesOfPageContainer.size());
     }

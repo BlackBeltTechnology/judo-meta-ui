@@ -1,9 +1,8 @@
 context UI!ui::Button {
     
     constraint ActionIsValid {
-        guard: self.getPage().isDefined()
-        check: self.getPage().actions.contains(self.action)
-        message: "Action of button " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
+        check: self.getPageContainer().actionDefinitions.contains(self.action)
+        message: "ActionDefinition of button " + self.getFQName() + " must belong to " + self.getPageContainer().getFQName()
     }
     
      constraint ButtonHasLabelOrIcon {
