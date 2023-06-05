@@ -156,7 +156,6 @@ public class UiValidationTest {
 
         Application app = newApplicationBuilder()
                 .withName("APP")
-                .withDashboard(accessPage)
                 .withDataTypes(str)
                 .withDataElements(actor, class1, class2, class3)
                 .withActor(actor)
