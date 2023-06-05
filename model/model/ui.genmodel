@@ -68,7 +68,6 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/TABLE"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_INPUT"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_OUTPUT"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/DASHBOARD"/>
     </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Stretch">
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/NONE"/>
@@ -231,6 +230,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/titleFrom"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/titleAttribute"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/actions"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/dashboard"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCreate"
           body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getContainer().getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeView"
@@ -241,13 +241,10 @@
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_INPUT.equals(this.getContainer().getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationOutput"
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT.equals(this.getContainer().getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeDashboard"
-          body="return hu.blackbelt.judo.meta.ui.PageType.DASHBOARD.equals(this.getContainer().getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getPageType" body="return this.getContainer().getPageType();"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Application">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/navigationController"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dashboard"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/pages"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dataElements"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/dataTypes"/>
@@ -294,7 +291,6 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/confirmationType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/confirmationMessage"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/isTransient"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/placement"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/type"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ActionDefinition/hiddenBy"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ActionDefinition/enabledBy"/>
@@ -357,8 +353,6 @@
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_INPUT.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageContainer/getIsPageTypeOperationOutput"
           body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageContainer/getIsPageTypeDashboard"
-          body="return hu.blackbelt.judo.meta.ui.PageType.DASHBOARD.equals(this.getPageType());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//CallOperationActionDefinition">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationActionDefinition/inputParameterPage"/>

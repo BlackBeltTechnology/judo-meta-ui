@@ -106,7 +106,6 @@ public class UiUtilTest {
                 .withActor(actor)
                 .withPages(page)
                 .withPageContainers(pageContainer)
-                .withDashboard(page)
                 .build();
 
         uiModel.addContent(app);
