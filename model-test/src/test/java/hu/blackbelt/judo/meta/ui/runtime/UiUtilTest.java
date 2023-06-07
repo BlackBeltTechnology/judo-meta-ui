@@ -72,7 +72,7 @@ public class UiUtilTest {
 
         PageDefinition page = newPageDefinitionBuilder().withName("page").withDataElement(relation).build();
 
-        PageContainer pageContainer = newPageContainerBuilder().withName("pageFlex").withPageType(PageType.VIEW).withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        PageContainer pageContainer = newPageContainerBuilder().withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
         
         usePageDefinition(page).withContainer(pageContainer).build();
 
