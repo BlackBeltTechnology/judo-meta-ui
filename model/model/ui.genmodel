@@ -62,13 +62,6 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/MONTH"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DurationUnit/YEAR"/>
     </genEnums>
-    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//PageType">
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/CREATE"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/VIEW"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/TABLE"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_INPUT"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageType/OPERATION_OUTPUT"/>
-    </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Stretch">
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/NONE"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Stretch/HORIZONTAL"/>
@@ -231,17 +224,6 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/titleAttribute"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/actions"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/dashboard"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCreate"
-          body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getContainer().getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeView"
-          body="return hu.blackbelt.judo.meta.ui.PageType.VIEW.equals(this.getContainer().getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeTable"
-          body="return hu.blackbelt.judo.meta.ui.PageType.TABLE.equals(this.getContainer().getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationInput"
-          body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_INPUT.equals(this.getContainer().getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeOperationOutput"
-          body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT.equals(this.getContainer().getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageDefinition/getPageType" body="return this.getContainer().getPageType();"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Application">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/navigationController"/>
@@ -339,20 +321,9 @@
     <genClasses ecoreClass="ui.ecore#//PageContainer">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageContainer/transferPackageNameTokens"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageContainer/transferPageName"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageContainer/transferPageType"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageContainer/actionDefinitions"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageContainer/pageType"/>
       <genOperations ecoreOperation="ui.ecore#//PageContainer/getTables" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.Table>&#xA;        (((hu.blackbelt.judo.meta.ui.Application) this.eContainer()).getTables()).stream()&#xA;         .filter(t -> t.getPageContainer().equals(this))&#xA;        .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//PageContainer/getLinks" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.Link>&#xA;       (((hu.blackbelt.judo.meta.ui.Application) this.eContainer()).getLinks()).stream()&#xA;         .filter(t -> t.getPageContainer().equals(this))&#xA;        .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
-      <genOperations ecoreOperation="ui.ecore#//PageContainer/getIsPageTypeCreate"
-          body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageContainer/getIsPageTypeView" body="return hu.blackbelt.judo.meta.ui.PageType.VIEW.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageContainer/getIsPageTypeTable"
-          body="return hu.blackbelt.judo.meta.ui.PageType.TABLE.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageContainer/getIsPageTypeOperationInput"
-          body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_INPUT.equals(this.getPageType());"/>
-      <genOperations ecoreOperation="ui.ecore#//PageContainer/getIsPageTypeOperationOutput"
-          body="return hu.blackbelt.judo.meta.ui.PageType.OPERATION_OUTPUT.equals(this.getPageType());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//CallOperationActionDefinition">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//CallOperationActionDefinition/inputParameterPage"/>

@@ -212,12 +212,6 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="switched" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageDefinition" eSuperTypes="#//NamedElement #//ReferenceTypedVisualElement #//LabeledElement">
-    <eOperations name="getIsPageTypeCreate" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageTypeView" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageTypeTable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageTypeOperationInput" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageTypeOperationOutput" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getPageType" eType="#//PageType"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="container" lowerBound="1"
         eType="#//PageContainer"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="titleFrom" eType="#//TitleFrom"/>
@@ -341,33 +335,17 @@
         <eTypeArguments/>
       </eGenericType>
     </eOperations>
-    <eOperations name="getIsPageTypeCreate" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageTypeView" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageTypeTable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageTypeOperationInput" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsPageTypeOperationOutput" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferPackageNameTokens"
         upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferPageName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferPageType" eType="#//PageType"
-        defaultValueLiteral="VIEW"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actionDefinitions" upperBound="-1"
         eType="#//ActionDefinition"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="pageType" lowerBound="1"
-        eType="#//PageType" defaultValueLiteral="VIEW"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="CallOperationActionDefinition" eSuperTypes="#//ActionDefinition">
     <eStructuralFeatures xsi:type="ecore:EReference" name="inputParameterPage" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="outputParameterPage" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="operation" lowerBound="1"
         eType="#//data/OperationType"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EEnum" name="PageType">
-    <eLiterals name="CREATE"/>
-    <eLiterals name="VIEW" value="2"/>
-    <eLiterals name="TABLE" value="3"/>
-    <eLiterals name="OPERATION_INPUT" value="5"/>
-    <eLiterals name="OPERATION_OUTPUT" value="6"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="DeleteActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="SetActionDefinition" eSuperTypes="#//ActionDefinition"/>

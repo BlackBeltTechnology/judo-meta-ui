@@ -125,13 +125,13 @@ public class UiValidationTest {
                 .build();
 
         PageDefinition accessPage = newPageDefinitionBuilder().withName("accessPage").withDataElement(access).build();
-        PageContainer accessPageContainer = newPageContainerBuilder().withName("pageFlex1").withPageType(PageType.VIEW).withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        PageContainer accessPageContainer = newPageContainerBuilder().withName("pageFlex1").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
 
         PageDefinition associationRelationPage = newPageDefinitionBuilder().withName("relationPage").withDataElement(access).build();
-        PageContainer associationRelationPageContainer = newPageContainerBuilder().withName("pageFlex2").withPageType(PageType.VIEW).withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        PageContainer associationRelationPageContainer = newPageContainerBuilder().withName("pageFlex2").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
 
         PageDefinition aggregationRelationPage = newPageDefinitionBuilder().withName("aggregationRelationPage").withDataElement(aggregationRelation).build();
-        PageContainer aggregationRelationPageContainer = newPageContainerBuilder().withName("pageFlex3").withPageType(PageType.VIEW).withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        PageContainer aggregationRelationPageContainer = newPageContainerBuilder().withName("pageFlex3").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
 
         useFlex(accessPageContainer).withChildren(accessTable).build();
         useFlex(associationRelationPageContainer).withChildren(associationRelationTable).build();
