@@ -1,6 +1,6 @@
 context UI!ui::Link {
     
-    guard: self.getPage().isDefined()
+    guard: self.getPageContainer().isDefined()
     
     constraint ActionsAreValid {
         check: self.actionDefinitions.forAll(a | self.getPageContainer().actionDefinitions.contains(a))
