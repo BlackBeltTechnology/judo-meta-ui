@@ -73,13 +73,6 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ConfirmationType/CONDITIONAL"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ConfirmationType/MANDATORY"/>
     </genEnums>
-    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//ActionType">
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ActionType/PAGE"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ActionType/TABLE"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ActionType/ROW"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ActionType/LINK"/>
-      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ActionType/BUTTON"/>
-    </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Sort">
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Sort/ASC"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Sort/DESC"/>
@@ -103,6 +96,7 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Container">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Container/children"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Container/actionButtonGroup"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Flex">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/direction"/>
@@ -138,7 +132,6 @@
       <genOperations ecoreOperation="ui.ecore#//Flex/isCard" body="return this.getFrame() != null;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Spacer"/>
-    <genClasses ecoreClass="ui.ecore#//List"/>
     <genClasses ecoreClass="ui.ecore#//Size">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Size/width"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Size/height"/>
@@ -182,15 +175,17 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Table">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/columns"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/rowActionDefinitions"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/actionDefinitions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/filters"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/shownRowActions"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/isSmallTable"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/rowsPerPage"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/tableActionButtonGroup"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Table/rowActionButtonGroup"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getDefaultSortColumn" body="return this.getColumns().stream()&#xA;&#x9;.filter(column -> !hu.blackbelt.judo.meta.ui.Sort.NONE.equals(column.getSort()))&#xA;&#x9;.findFirst()&#xA;&#x9;.orElse(null);&#xA;"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//Input"/>
+    <genClasses ecoreClass="ui.ecore#//Input">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Input/required"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//Text">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Text/text"/>
     </genClasses>
@@ -211,7 +206,10 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/maxLength"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/lines"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//NumericInput"/>
+    <genClasses ecoreClass="ui.ecore#//NumericInput">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NumericInput/scale"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NumericInput/precision"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//Checkbox">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Checkbox/checked"/>
     </genClasses>
@@ -220,8 +218,6 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//PageDefinition">
       <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/container"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/titleFrom"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/titleAttribute"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/actions"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/dashboard"/>
     </genClasses>
@@ -267,16 +263,11 @@
     <genClasses image="false" ecoreClass="ui.ecore#//Button">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Button/actionDefinition"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Button/buttonStyle"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/confirmation"/>
       <genOperations ecoreOperation="ui.ecore#//Button/isSaveButton" body="return this.getActionDefinition() != null &amp;&amp; hu.blackbelt.judo.meta.ui.SaveActionDefinition.class.equals(this.getActionDefinition().eClass().getInstanceClass());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//ActionDefinition">
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ActionDefinition/confirmationCondition"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/confirmationType"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/confirmationMessage"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/isTransient"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/type"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ActionDefinition/hiddenBy"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ActionDefinition/enabledBy"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsSaveAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsAddAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.AddActionDefinition);"/>
@@ -295,12 +286,6 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.CallOperationActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsNavigationToPageAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.NavigationToPageActionDefinition);"/>
-      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsConfirmationTypeConditional"
-          body="return this.getConfirmationType() == hu.blackbelt.judo.meta.ui.ConfirmationType.CONDITIONAL;"/>
-      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsConfirmationTypeNone"
-          body="return this.getConfirmationType() == hu.blackbelt.judo.meta.ui.ConfirmationType.NONE;"/>
-      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsConfirmationTypeMandatory"
-          body="return this.getConfirmationType() == hu.blackbelt.judo.meta.ui.ConfirmationType.MANDATORY;"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsRefreshAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.RefreshActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsFilterAction"
@@ -322,11 +307,12 @@
     <genClasses ecoreClass="ui.ecore#//PageContainer">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageContainer/transferPackageNameTokens"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageContainer/transferPageName"/>
-      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageContainer/actionDefinitions"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageContainer/titleAttribute"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageContainer/titleFrom"/>
       <genOperations ecoreOperation="ui.ecore#//PageContainer/getTables" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.Table>&#xA;        (((hu.blackbelt.judo.meta.ui.Application) this.eContainer()).getTables()).stream()&#xA;         .filter(t -> t.getPageContainer().equals(this))&#xA;        .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//PageContainer/getLinks" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.Link>&#xA;        (((hu.blackbelt.judo.meta.ui.Application) this.eContainer()).getLinks()).stream()&#xA;         .filter(t -> t.getPageContainer().equals(this))&#xA;        .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//PageContainer/getAllActionDefinitions"
-          body="&#x9;&#x9;&#x9;PageContainer pc = this;&#xA;&#xA;&#x9;&#x9;    &#x9;org.eclipse.emf.common.util.EList list = org.eclipse.emf.common.util.ECollections.newBasicEList();&#xA;&#x9;&#x9;    &#x9;list.addAll(pc.getActionDefinitions());    &#x9;&#xA;&#x9;&#x9;    &#x9;list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Link>) pc.getLinks())&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.stream()&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.flatMap(t -> t.getActionDefinitions().stream())&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;&#x9;&#x9;    &#x9;&#xA;&#x9;&#x9;    &#x9;list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Table>) pc.getTables())&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.stream()&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.flatMap(t -> t.getActionDefinitions().stream())&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;&#x9;&#x9;&#xA;&#x9;&#x9;    &#x9;list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Table>) pc.getTables())&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.stream()&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.flatMap(t -> t.getRowActionDefinitions().stream())&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;&#xA;&#x9;&#x9;    &#x9;list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Button>) pc.getButtons())&#xA;    &#x9;&#x9;&#x9;&#x9;&#x9;.stream()&#xA;    &#x9;&#x9;&#x9;&#x9;&#x9;.map(t -> t.getActionDefinition())&#xA;    &#x9;&#x9;&#x9;&#x9;&#x9;.collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;&#x9;&#x9;    &#x9;&#xA;&#x9;&#x9;    &#x9;return org.eclipse.emf.common.util.ECollections.newBasicEList(list&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.stream()&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.iterator());"/>
+          body="&#x9;&#x9;&#x9;PageContainer pc = this;&#xA;&#xA;&#x9;&#x9;    &#x9;org.eclipse.emf.common.util.EList list = org.eclipse.emf.common.util.ECollections.newBasicEList();&#xA;&#x9;&#x9;    &#x9;list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Button>) pc.getButtons())&#xA;    &#x9;&#x9;&#x9;&#x9;&#x9;.stream()&#xA;    &#x9;&#x9;&#x9;&#x9;&#x9;.map(t -> t.getActionDefinition())&#xA;    &#x9;&#x9;&#x9;&#x9;&#x9;.collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;&#x9;&#x9;    &#x9;&#xA;&#x9;&#x9;    &#x9;return org.eclipse.emf.common.util.ECollections.newBasicEList(list&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.stream()&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;&#x9;&#x9;    &#x9;&#x9;&#x9;.iterator());"/>
       <genOperations ecoreOperation="ui.ecore#//PageContainer/getButtons" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(new java.util.HashSet&lt;hu.blackbelt.judo.meta.ui.Button>&#xA;        (((hu.blackbelt.judo.meta.ui.Application) this.eContainer()).getButtons()).stream()&#xA;         .filter(t -> t.getPageContainer().equals(this))&#xA;        .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//CallOperationActionDefinition">
@@ -357,9 +343,8 @@
     <genClasses ecoreClass="ui.ecore#//IconImage"/>
     <genClasses ecoreClass="ui.ecore#//Label"/>
     <genClasses ecoreClass="ui.ecore#//Link">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/actionDefinitions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/parts"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/filters"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/actionButtonGroup"/>
       <genOperations ecoreOperation="ui.ecore#//Link/getColumns" body="return this.getParts();"/>
       <genOperations ecoreOperation="ui.ecore#//Link/getDefaultSortColumn" body="return this.getParts().stream()&#xA;&#x9;.filter(column -> !hu.blackbelt.judo.meta.ui.Sort.NONE.equals(column.getSort()))&#xA;&#x9;.findFirst()&#xA;&#x9;.orElse(null);"/>
     </genClasses>
@@ -406,24 +391,19 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/actionDefinition"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/target"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/dataElement"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/owner"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsFilterAction" body="return this.getActionDefinition().getIsFilterAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsNavigationToPageAction"
           body="return this.getActionDefinition().getIsNavigationToPageAction();"/>
-      <genOperations ecoreOperation="ui.ecore#//Action/getIsConfirmationTypeMandatory"
-          body="return this.getActionDefinition().getIsConfirmationTypeMandatory();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsRefreshRelationAction"
           body="return this.getActionDefinition().getIsRefreshRelationAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveAction" body="return this.getActionDefinition().getIsSaveAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsUnsetAction" body="return this.getActionDefinition().getIsUnsetAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsCallOperationAction" body="return this.getActionDefinition().getIsCallOperationAction();"/>
-      <genOperations ecoreOperation="ui.ecore#//Action/getIsConfirmationTypeConditional"
-          body="return this.getActionDefinition().getIsConfirmationTypeConditional();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsFilterRelationAction"
           body="return this.getActionDefinition().getIsFilterRelationAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsViewAction" body="return this.getActionDefinition().getIsViewAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsClearAction" body="return this.getActionDefinition().getIsClearAction();"/>
-      <genOperations ecoreOperation="ui.ecore#//Action/getIsConfirmationTypeNone"
-          body="return this.getActionDefinition().getIsConfirmationTypeNone();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsCreateAction" body="return this.getActionDefinition().getIsCreateAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsAddAction" body="return this.getActionDefinition().getIsAddAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsDeleteAction" body="return this.getActionDefinition().getIsDeleteAction();"/>
@@ -436,6 +416,15 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeBased/attributeType"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//BackActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//Confirmation">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Confirmation/confirmationType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Confirmation/confirmationMessage"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Confirmation/confirmationCondition"/>
+      <genOperations ecoreOperation="ui.ecore#//Confirmation/getIsConfirmationTypeNone"/>
+      <genOperations ecoreOperation="ui.ecore#//Confirmation/getIsConfirmationTypeConditional"/>
+      <genOperations ecoreOperation="ui.ecore#//Confirmation/getIsConfirmationTypeMandatory"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//CustomActionDefinition"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
