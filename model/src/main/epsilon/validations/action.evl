@@ -1,4 +1,4 @@
-context UI!ui::Action {
+context UI!ui::ActionDefinition {
 
     constraint ActionHasLabelOrIcon {
         check: (self.label.isDefined() and self.label.trim().length() > 0) or self.icon.isDefined()
