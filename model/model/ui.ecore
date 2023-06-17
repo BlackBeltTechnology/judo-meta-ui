@@ -11,8 +11,8 @@
   <eClassifiers xsi:type="ecore:EClass" name="Container" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="children" upperBound="-1"
         eType="#//VisualElement" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="actionButtonGroup" upperBound="-1"
-        eType="#//ButtonGroup" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actionButtonGroup" eType="#//ButtonGroup"
+        containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="CrossAxisAlignment">
     <eLiterals name="BASELINE"/>
@@ -164,6 +164,8 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Table" eSuperTypes="#//VisualElement #//ReferenceTypedVisualElement">
     <eOperations name="getDefaultSortColumn" eType="#//Column"/>
+    <eOperations name="getTableActionDefinitions" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
+    <eOperations name="getRowActionDefinitions" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="columns" lowerBound="1"
         upperBound="-1" eType="#//Column" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="filters" upperBound="-1"
@@ -338,6 +340,7 @@
         <eTypeArguments/>
       </eGenericType>
     </eOperations>
+    <eOperations name="getPageActionDefinitions" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferPackageNameTokens"
         upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferPageName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
@@ -377,6 +380,7 @@
   <eClassifiers xsi:type="ecore:EClass" name="Link" eSuperTypes="#//VisualElement #//ReferenceTypedVisualElement">
     <eOperations name="getColumns" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getDefaultSortColumn" eType="#//Column"/>
+    <eOperations name="getActionDefinitions" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="parts" lowerBound="1" upperBound="-1"
         eType="#//Column" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actionButtonGroup" eType="#//ButtonGroup"
@@ -480,8 +484,8 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="actionDefinition" lowerBound="1"
         eType="#//ActionDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//PageDefinition"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="owner" eType="#//data/DataElement"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="targetDataElement" eType="#//data/DataElement"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ownerDataElement" eType="#//data/DataElement"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AttributeBased" abstract="true">
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
