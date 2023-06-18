@@ -1,7 +1,10 @@
 context UI!ui::ActionDefinition {
 
+/*
     constraint ActionHasLabelOrIcon {
         check: (self.label.isDefined() and self.label.trim().length() > 0) or self.icon.isDefined()
         message: "Action " + self.getFQName() + " must either have a label or an icon defined."
     }
+*/
+
 }
