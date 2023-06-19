@@ -266,12 +266,13 @@
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Button/actionDefinition"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Button/buttonStyle"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/confirmation"/>
-      <genOperations ecoreOperation="ui.ecore#//Button/isSaveButton" body="return this.getActionDefinition() != null &amp;&amp; hu.blackbelt.judo.meta.ui.SaveActionDefinition.class.equals(this.getActionDefinition().eClass().getInstanceClass());"/>
+      <genOperations ecoreOperation="ui.ecore#//Button/isSubmitButton" body="return this.getActionDefinition() != null &amp;&amp; hu.blackbelt.judo.meta.ui.SubmitActionDefinition.class.equals(this.getActionDefinition().eClass().getInstanceClass());"/>
+      <genOperations ecoreOperation="ui.ecore#//Button/isCustomButton" body="return this.getActionDefinition() != null &amp;&amp; hu.blackbelt.judo.meta.ui.CustomActionDefinition.class.equals(this.getActionDefinition().eClass().getInstanceClass());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//ActionDefinition">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/isTransient"/>
-      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsSaveAction"
-          body="return (this instanceof hu.blackbelt.judo.meta.ui.SaveActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsSubmitAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.SubmitActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsAddAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.AddActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsDeleteAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.DeleteActionDefinition);"/>
@@ -300,8 +301,10 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.FilterRelationActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsBackAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.BackActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsCustomAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.CustomActionDefinition);"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//SaveActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//SubmitActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//RemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AddActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//CreateActionDefinition"/>
@@ -402,7 +405,7 @@
           body="return this.getActionDefinition().getIsNavigationToPageAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsRefreshRelationAction"
           body="return this.getActionDefinition().getIsRefreshRelationAction();"/>
-      <genOperations ecoreOperation="ui.ecore#//Action/getIsSaveAction" body="return this.getActionDefinition().getIsSaveAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsSubmitAction" body="return this.getActionDefinition().getIsSubmitAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsUnsetAction" body="return this.getActionDefinition().getIsUnsetAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsCallOperationAction" body="return this.getActionDefinition().getIsCallOperationAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsFilterRelationAction"
@@ -416,6 +419,7 @@
       <genOperations ecoreOperation="ui.ecore#//Action/getIsRemoveAction" body="return this.getActionDefinition().getIsRemoveAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsRefreshAction" body="return this.getActionDefinition().getIsRefreshAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsBackAction" body="return this.getActionDefinition().getIsBackAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsCustomAction" body="return this.getActionDefinition().getIsCustomAction();"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AttributeBased">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeBased/attributeType"/>
@@ -429,7 +433,9 @@
       <genOperations ecoreOperation="ui.ecore#//Confirmation/getIsConfirmationTypeConditional"/>
       <genOperations ecoreOperation="ui.ecore#//Confirmation/getIsConfirmationTypeMandatory"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//CustomActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//CustomActionDefinition">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//CustomActionDefinition/actionName"/>
+    </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
