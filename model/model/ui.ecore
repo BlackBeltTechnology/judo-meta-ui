@@ -566,6 +566,7 @@
       <eOperations name="getOwnerSimpleName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
       <eOperations name="getOwnerPackageNameTokens" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
       <eOperations name="getIsClearable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getOriginal" eType="#//data/RelationType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="relationKind" lowerBound="1"
           eType="#//data/RelationKind" defaultValueLiteral="ASSOCIATION"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
@@ -578,6 +579,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isReadOnly" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="originalRelationType"
+          eType="#//data/RelationType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="AttributeType" eSuperTypes="#//data/DataElement">
       <eOperations name="getIsMemberTypeMapped" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -587,6 +590,7 @@
       <eOperations name="getIsMemberTypeAccess" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getOwnerSimpleName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
       <eOperations name="getOwnerPackageNameTokens" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eOperations name="getOriginal" eType="#//data/AttributeType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
           eType="#//data/MemberType" defaultValueLiteral="STORED"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isReadOnly" lowerBound="1"
@@ -598,6 +602,8 @@
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isRequired" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="originalAttributeType"
+          eType="#//data/AttributeType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="EnumerationType" eSuperTypes="#//data/DataType">
       <eStructuralFeatures xsi:type="ecore:EReference" name="members" lowerBound="1"
@@ -613,6 +619,7 @@
       <eOperations name="getOwnerSimpleName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
       <eOperations name="getOwnerPackageNameTokens" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
       <eOperations name="getIsInputRangeable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getOriginal" eType="#//data/OperationType"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//data/OperationParameterType"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="output" eType="#//data/OperationParameterType"
@@ -624,13 +631,18 @@
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="faults" upperBound="-1"
           eType="#//data/OperationParameterType" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="originalOperationType"
+          eType="#//data/OperationType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationParameterType" eSuperTypes="#//data/ReferenceType">
       <eOperations name="getIsUpdatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getIsRefreshable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getIsDeletable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getOriginal" eType="#//data/OperationParameterType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="behaviours" upperBound="-1"
           eType="#//data/OperationTargetBehaviourType" defaultValueLiteral=""/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="originalOperationParameterType"
+          eType="#//data/OperationParameterType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationKind">
       <eLiterals name="ASSOCIATION"/>
