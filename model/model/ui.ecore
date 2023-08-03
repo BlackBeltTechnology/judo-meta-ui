@@ -256,6 +256,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="mask" eType="#//Mask" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="titleFrom" eType="#//TitleFrom"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="titleAttribute" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="openInDialog" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Application" eSuperTypes="#//NamedElement">
     <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
