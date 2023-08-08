@@ -281,6 +281,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/version"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/defaultLanguage"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/logo"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Application/theme"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getTables" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(this.getPages().stream()&#xA;    .flatMap(p -> java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(p.eAllContents(), java.util.Spliterator.ORDERED), false)&#xA;    .filter(o -> hu.blackbelt.judo.meta.ui.Table.class.equals(o.eClass().getInstanceClass())))&#xA;    .map(d -> (hu.blackbelt.judo.meta.ui.Table) d)&#xA;    .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))    &#xA;    .collect(java.util.stream.Collectors.toList()));"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getRelationTypes" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(this.getDataElements().stream()&#xA;        .filter(t -> t instanceof hu.blackbelt.judo.meta.ui.data.ClassType)&#xA;        .flatMap(t -> ((hu.blackbelt.judo.meta.ui.data.ClassType) t).getRelations().stream())&#xA;        .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getPageContainers" body=" return org.eclipse.emf.common.util.ECollections.newBasicEList(&#xA;        this.getPages().stream()&#xA;                .flatMap(p -> p.getContainers().stream())&#xA;                .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;                .collect(java.util.stream.Collectors.toList()));&#xA;"/>
@@ -469,6 +470,14 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RefreshRelationAction"/>
     <genClasses ecoreClass="ui.ecore#//FilterRelationAction"/>
+    <genClasses ecoreClass="ui.ecore#//Theme">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Theme/textPrimaryColor"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Theme/textSecondaryColor"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Theme/primaryColor"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Theme/subtitleColor"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Theme/secondaryColor"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Theme/backgroundColor"/>
+    </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">

@@ -104,8 +104,11 @@ public class UiUtilTest {
         useFlex(pageFlexCh1).withChildren(table2).build();
         useFlex(pageFlexCh3).withChildren(table3).build();
 
+        Theme theme = newThemeBuilder().build();
+
         Application app = newApplicationBuilder().
                 withName("APP")
+                .withTheme(theme)
                 .withLayoutTypes(layoutType)
                 .withDataElements(actor, type)
                 .withActor(actor)
