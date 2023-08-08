@@ -133,8 +133,11 @@ public class UiValidationTest {
         usePageDefinition(tablePage).withMask(mask2).withDataElement(access).build();
         usePageDefinition(viewPage2).withMask(mask3).withDataElement(access).build();
 
+        Theme theme = newThemeBuilder().build();
+
         Application app = newApplicationBuilder().
                 withName("APP")
+                .withTheme(theme)
                 .withDataElements(actor)
                 .withActor(actor)
                 .withPages(viewPage1, tablePage, viewPage2)
@@ -228,8 +231,11 @@ public class UiValidationTest {
                 .withContainers(aggregationRelationPageContainer)
                 .build();
 
+        Theme theme = newThemeBuilder().build();
+
         Application app = newApplicationBuilder()
                 .withName("APP")
+                .withTheme(theme)
                 .withDashboard(accessPage)
                 .withDataTypes(str)
                 .withLayoutTypes(layoutType)
