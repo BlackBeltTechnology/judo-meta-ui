@@ -106,6 +106,13 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//TabOrientation/HORIZONTAL"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//TabOrientation/VERTICAL"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//DialogSize">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DialogSize/XS"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DialogSize/SM"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DialogSize/MD"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DialogSize/LG"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//DialogSize/XL"/>
+    </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/sourceId"/>
@@ -170,6 +177,7 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/hiddenBy"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/enabledBy"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//VisualElement/customImplementation"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//VisualElement/requiredBy"/>
       <genOperations ecoreOperation="ui.ecore#//VisualElement/getPageDefinition" body="org.eclipse.emf.ecore.EObject parent = this.eContainer();&#xA;while (parent != null &amp;&amp; !hu.blackbelt.judo.meta.ui.PageDefinition.class.equals(parent.eClass().getInstanceClass())) {&#xA;    parent = parent.eContainer();&#xA;}&#xA;return parent != null ? ((hu.blackbelt.judo.meta.ui.PageDefinition) parent) : null;&#xA;&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//VisualElement/getPageContainer" body="org.eclipse.emf.ecore.EObject parent = this.eContainer();&#xA;while (parent != null &amp;&amp; !hu.blackbelt.judo.meta.ui.PageContainer.class.equals(parent.eClass().getInstanceClass())) {&#xA;    parent = parent.eContainer();&#xA;}&#xA;return parent != null ? ((hu.blackbelt.judo.meta.ui.PageContainer) parent) : null;&#xA;&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//VisualElement/isHorizontalGrow" body="return this.getStretch().equals(hu.blackbelt.judo.meta.ui.Stretch.HORIZONTAL) || this.getStretch().equals(hu.blackbelt.judo.meta.ui.Stretch.BOTH);"/>
@@ -245,6 +253,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/titleFrom"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/titleAttribute"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/openInDialog"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/dialogSize"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeCreate"
           body="return hu.blackbelt.judo.meta.ui.PageType.CREATE.equals(this.getPageType());"/>
       <genOperations ecoreOperation="ui.ecore#//PageDefinition/getIsPageTypeView"
