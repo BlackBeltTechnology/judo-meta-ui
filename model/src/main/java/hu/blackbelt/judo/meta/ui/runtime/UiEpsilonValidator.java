@@ -34,21 +34,21 @@ import java.util.Collection;
 import org.eclipse.epsilon.common.util.UriUtil;
 
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.ScriptExecutionException;
 import hu.blackbelt.judo.meta.ui.runtime.UiModel.UiValidationException;
 
 public class UiEpsilonValidator {
 
-    public static void validateUi(Log log,
+    public static void validateUi(Logger log,
                                    UiModel uiModel,
                                    URI scriptRoot) throws ScriptExecutionException, URISyntaxException, UiValidationException
     {
         validateUi(log, uiModel, scriptRoot, emptyList(), emptyList());
     }
 
-    public static void validateUi(Log log,
+    public static void validateUi(Logger log,
                                    UiModel uiModel,
                                    URI scriptRoot,
                                    Collection<String> expectedErrors,

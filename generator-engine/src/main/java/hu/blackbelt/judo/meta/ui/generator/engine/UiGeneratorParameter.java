@@ -21,7 +21,7 @@ package hu.blackbelt.judo.meta.ui.generator.engine;
  */
 
 import com.google.common.collect.ImmutableMap;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.judo.generator.commons.ModelGeneratorContext;
 import hu.blackbelt.judo.meta.ui.Application;
 import hu.blackbelt.judo.meta.ui.runtime.UiModel;
@@ -51,7 +51,7 @@ public final class UiGeneratorParameter {
     @NonNull
     Supplier<File> targetDirectoryResolver;
 
-    Log log;
+    Logger log;
 
     @Builder.Default
     Supplier<Map<String, ?>> extraContextVariables = () -> ImmutableMap.of();
