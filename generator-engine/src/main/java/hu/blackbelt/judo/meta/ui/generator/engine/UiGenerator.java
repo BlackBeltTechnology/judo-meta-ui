@@ -23,7 +23,7 @@ package hu.blackbelt.judo.meta.ui.generator.engine;
 import com.github.jknack.handlebars.Context;
 import com.github.jknack.handlebars.ValueResolver;
 import com.google.common.collect.ImmutableMap;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.generator.commons.*;
 import hu.blackbelt.judo.meta.ui.Application;
@@ -80,7 +80,7 @@ public class UiGenerator {
 
     public static GeneratorResult<Application> execute(UiGeneratorParameter parameter) throws RuntimeException {
         final AtomicBoolean loggerToBeClosed = new AtomicBoolean(false);
-        Log log = Objects.requireNonNullElseGet(parameter.log,
+        Logger log = Objects.requireNonNullElseGet(parameter.log,
                                                 () -> {
                                                     loggerToBeClosed.set(true);
                                                     return new BufferedSlf4jLogger(UiGenerator.log);
@@ -92,7 +92,9 @@ public class UiGenerator {
         } finally {
             if (loggerToBeClosed.get()) {
                 try {
-                    log.close();
+                    if (log instanceof Closeable) {
+                        ((Closeable) log).close();
+                    }
                 } catch (Exception e) {
                     //noinspection ThrowFromFinallyBlock
                     throw new RuntimeException(e);
@@ -101,7 +103,7 @@ public class UiGenerator {
         }
     }
 
-    private static GeneratorResult<Application> execute(UiModel uiModel, GeneratorParameter<Application> parameter, Log log) throws InterruptedException, ExecutionException {
+    private static GeneratorResult<Application> execute(UiModel uiModel, GeneratorParameter<Application> parameter, Logger log) throws InterruptedException, ExecutionException {
         GeneratorResult<Application> result = GeneratorResult.<Application>generatorResult().build();
 
         UiModelResourceSupport modelResourceSupport = UiModelResourceSupport.uiModelResourceSupportBuilder()
