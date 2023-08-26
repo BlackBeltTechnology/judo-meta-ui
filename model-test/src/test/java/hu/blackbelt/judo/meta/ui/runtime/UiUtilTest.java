@@ -20,7 +20,7 @@ package hu.blackbelt.judo.meta.ui.runtime;
  * #L%
  */
 
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.ui.*;
@@ -44,7 +44,7 @@ public class UiUtilTest {
     private final int rowHeight = 56;
 
     private void validateModel() throws Exception {
-        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+        try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
             bufferedLog.info("UI diagnostics: " + uiModel.getDiagnosticsAsString());
             Assertions.assertTrue(uiModel.isValid());
             UiEpsilonValidator.validateUi(bufferedLog, uiModel, UiEpsilonValidator.calculateUiValidationScriptURI(),
