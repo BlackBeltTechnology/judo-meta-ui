@@ -306,6 +306,7 @@
     <genClasses ecoreClass="ui.ecore#//NavigationItem">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/items"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/target"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NavigationItem/hiddenBy"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//PasswordInput">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PasswordInput/maxLength"/>
