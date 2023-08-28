@@ -126,6 +126,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="enabledBy" eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="customImplementation" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="requiredBy" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="onBlur" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//BooleanObject"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Icon" eSuperTypes="#//NamedElement"/>
   <eClassifiers xsi:type="ecore:EClass" name="TabController" eSuperTypes="#//VisualElement">
