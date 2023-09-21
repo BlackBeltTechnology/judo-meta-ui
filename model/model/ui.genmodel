@@ -420,6 +420,7 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/targetPageDefinition"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/targetDataElement"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Action/ownerDataElement"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Action/isBulk"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsFilterAction" body="return this.getActionDefinition().getIsFilterAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsOpenPageAction" body="return this.getActionDefinition().getIsOpenPageAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsRefreshRelationAction"
