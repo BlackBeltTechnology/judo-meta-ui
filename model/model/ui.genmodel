@@ -87,6 +87,10 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//TitleFrom/LABEL"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//TitleFrom/ATTRIBUTE"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//TabOrientation">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//TabOrientation/HORIZONTAL"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//TabOrientation/VERTICAL"/>
+    </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/sourceId"/>
@@ -160,6 +164,7 @@
     <genClasses ecoreClass="ui.ecore#//TabController">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TabController/tabs"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TabController/controllerRow"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TabController/orientation"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Tab">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Tab/element"/>
