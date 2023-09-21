@@ -39,7 +39,7 @@
             <email>jozsef.borcsok@blackbelt.hu</email>
             <url>https://github.com/borcsokj</url>
             <organization>BlackBelt Technology</organization>
-            <organizationUrl>https://www.blackbelt.hu</organizationUrl>
+            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
         </developer>
         <developer>
             <id>robson</id>
@@ -47,7 +47,7 @@
             <email>robert.csakany@blackbelt.hu</email>
             <url>https://github.com/robertcsakany</url>
             <organization>BlackBelt Technology</organization>
-            <organizationUrl>https://www.blackbelt.hu</organizationUrl>
+            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
         </developer>
 		<developer>
 			<id>noherczeg</id>
@@ -61,17 +61,16 @@
 
 	<properties>
 	    <revision>1.1.0-SNAPSHOT</revision>
-		<qualifier>-SNAPSHOT</qualifier>
+        <qualifier>-SNAPSHOT</qualifier>
 		<maven>3.9.4</maven>
         <project-shortname>judo-meta-ui</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-meta-ui</project-repositoryId>
-		<osgi-default-import>
-			org.osgi.framework;version="[1.8,2.0)",
-			!lombok,
-			javax.annotation;version="[1.0,2)",
-			org.slf4j;version="[1.6,3)"
-		</osgi-default-import>
-
+        <osgi-default-import>
+            org.osgi.framework;version="[1.8,2.0)",
+            !lombok,
+            javax.annotation;version="[1.0,2)",
+            org.slf4j;version="[1.6,3)"
+        </osgi-default-import>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
@@ -611,7 +610,6 @@
 					<groupId>org.eclipse.tycho</groupId>
 					<artifactId>tycho-source-plugin</artifactId>
 					<version>${tycho-version}</version>
-
 					<executions>
 						<execution>
 							<id>plugin-source</id>
