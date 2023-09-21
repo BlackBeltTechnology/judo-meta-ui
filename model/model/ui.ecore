@@ -276,6 +276,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
         eType="#//NavigationItem" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//PageDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="hiddenBy" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PasswordInput" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxLength" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
