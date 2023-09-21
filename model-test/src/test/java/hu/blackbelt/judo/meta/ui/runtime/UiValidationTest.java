@@ -154,8 +154,11 @@ public class UiValidationTest {
                 .withContainer(aggregationRelationPageContainer)
                 .build();
 
+        Theme theme = newThemeBuilder().build();
+
         Application app = newApplicationBuilder()
                 .withName("APP")
+                .withTheme(theme)
                 .withDataTypes(str)
                 .withDataElements(actor, class1, class2, class3)
                 .withActor(actor)
