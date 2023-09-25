@@ -584,7 +584,7 @@ public class UiUtils {
         if (page.getMask().getMaskRelations().isEmpty()) {
             formattedMask += "}";
             return formattedMask;
-        } else {
+        } else if (!page.getMask().getAttributeTypes().isEmpty()) {
             formattedMask += ",";
         }
 
