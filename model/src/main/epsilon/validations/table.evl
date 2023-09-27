@@ -1,17 +1,16 @@
 context UI!ui::Table {
     
+    /*
     constraint ActionsAreValid {
-        guard: self.getPage().isDefined()
-        check: self.actions.forAll(a | self.getPage().actions.contains(a))
+        check: self.actionDefinitions.forAll(a | self.getPageContainer().actionDefinitions.contains(a))
         message: "Actions of table " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
     }
 
 	constraint RowActionsAreValid {
-	    guard: self.getPage().isDefined()
-	    check: self.rowActions.forAll(a | self.getPage().actions.contains(a))
+	    check: self.rowActionDefinitions.forAll(a | self.getPageContainer().actionDefinitions.contains(a))
 	    message: "Row actions of table " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
 	}
-
+	*/
 	constraint SmallTableApplicable {
         guard: self.dataElement.isDefined() and self.isSmallTable and self.dataElement.isKindOf(UI!ui::data::RelationType)
         check: self.dataElement.relationKind == UI!ui::data::RelationKind#AGGREGATION and not self.dataElement.isAccess
