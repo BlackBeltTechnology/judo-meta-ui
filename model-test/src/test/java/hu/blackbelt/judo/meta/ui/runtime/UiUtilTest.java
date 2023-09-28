@@ -104,6 +104,7 @@ public class UiUtilTest {
 
         Application app = newApplicationBuilder()
                 .withName("APP")
+                .withModelName("UiUtilTest")
                 .withTheme(theme)
                 .withDataElements(actor, type)
                 .withActor(actor)
