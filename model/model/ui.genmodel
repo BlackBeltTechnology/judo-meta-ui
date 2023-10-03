@@ -321,10 +321,6 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.CustomActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsUpdateAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.UpdateActionDefinition);"/>
-      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsPaginateAction"
-          body="return (this instanceof hu.blackbelt.judo.meta.ui.PaginateActionDefinition);"/>
-      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsSortAction"
-          body="return (this instanceof hu.blackbelt.judo.meta.ui.SortActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsGetTemplateAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.GetTemplateActionDefinition);"/>
     </genClasses>
@@ -439,8 +435,6 @@
       <genOperations ecoreOperation="ui.ecore#//Action/getIsBackAction" body="return this.getActionDefinition().getIsBackAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsCustomAction" body="return this.getActionDefinition().getIsCustomAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsUpdateAction" body="return this.getActionDefinition().getIsUpdateAction();"/>
-      <genOperations ecoreOperation="ui.ecore#//Action/getIsPaginateAction" body="return this.getActionDefinition().getIsPaginateAction();"/>
-      <genOperations ecoreOperation="ui.ecore#//Action/getIsSortAction" body="return this.getActionDefinition().getIsSortAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsGetTemplateAction" body="return this.getActionDefinition().getIsGetTemplateAction();"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AttributeBased">
@@ -459,8 +453,6 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//CustomActionDefinition/actionName"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//UpdateActionDefinition"/>
-    <genClasses ecoreClass="ui.ecore#//SortActionDefinition"/>
-    <genClasses ecoreClass="ui.ecore#//PaginateActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//GetTemplateActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//Theme">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Theme/textPrimaryColor"/>
