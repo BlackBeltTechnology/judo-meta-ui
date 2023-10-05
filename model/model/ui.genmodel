@@ -241,7 +241,6 @@
     <genClasses ecoreClass="ui.ecore#//PageDefinition">
       <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/container"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/actions"/>
-      <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/onInit"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/openInDialog"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/dialogSize"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageDefinition/dashboard"/>
