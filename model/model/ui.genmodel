@@ -295,6 +295,7 @@
     <genClasses ecoreClass="ui.ecore#//ActionDefinition">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/isTransient"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/isBulk"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ActionDefinition/targetType"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsAddAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.AddActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsDeleteAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.DeleteActionDefinition);"/>

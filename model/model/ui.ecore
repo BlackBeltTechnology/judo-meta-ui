@@ -337,6 +337,7 @@
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isBulk" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="targetType" eType="#//data/ClassType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="RemoveActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="AddActionDefinition" eSuperTypes="#//ActionDefinition"/>
