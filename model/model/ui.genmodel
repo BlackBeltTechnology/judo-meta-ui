@@ -331,6 +331,10 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.BulkDeleteActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsBulkRemoveAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.BulkRemoveActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsOpenFormAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenFormActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsOpenSelectorAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenSelectorActionDefinition);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AddActionDefinition"/>
@@ -451,6 +455,8 @@
       <genOperations ecoreOperation="ui.ecore#//Action/getIsGetTemplateAction" body="return this.getActionDefinition().getIsGetTemplateAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsBulkDeleteAction" body="return this.getActionDefinition().getIsBulkDeleteAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsBulkRemoveAction" body="return this.getActionDefinition().getIsBulkRemoveAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsOpenFormAction" body="return this.getActionDefinition().getIsOpenFormAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsOpenSelectorAction" body="return this.getActionDefinition().getIsOpenSelectorAction();"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AttributeBased">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeBased/attributeType"/>
@@ -479,6 +485,8 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//BulkRemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//BulkDeleteActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//OpenFormActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//OpenSelectorActionDefinition"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
