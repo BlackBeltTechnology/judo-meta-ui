@@ -1,4 +1,0 @@
-@cached
-operation UI!ui::VisualElement getPage() : UI!ui::PageDefinition {
-    return self.getPageDefinition();
-}
