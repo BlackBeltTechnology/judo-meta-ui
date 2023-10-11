@@ -364,8 +364,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="transferPageName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="titleAttribute" eType="#//data/AttributeType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="titleFrom" eType="#//TitleFrom"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="onInit" eType="#//ActionDefinition"
-        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="onInit" eType="#//ActionDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isSelector" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="#//PageContainerType"/>
   </eClassifiers>
