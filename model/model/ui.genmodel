@@ -344,6 +344,8 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.PreFetchActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsSelectorRangeAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.SelectorRangeActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsCancelAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.CancelActionDefinition);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AddActionDefinition"/>
@@ -472,6 +474,7 @@
           body="return this.getActionDefinition().getIsAutocompleteRangeAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsPreFetchAction" body="return this.getActionDefinition().getIsPreFetchAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSelectorRangeAction" body="return this.getActionDefinition().getIsSelectorRangeAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsCancelAction" body="return this.getActionDefinition().getIsCancelAction();"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AttributeBased">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeBased/attributeType"/>
@@ -505,6 +508,7 @@
     <genClasses ecoreClass="ui.ecore#//AutocompleteRangeActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//PreFetchActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//SelectorRangeActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//CancelActionDefinition"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
