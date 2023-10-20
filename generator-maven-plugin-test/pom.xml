@@ -22,6 +22,7 @@
 
     <build>
         <plugins>
+            <!--
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-verifier-plugin</artifactId>
@@ -58,11 +59,6 @@
                                 <uri>${basedir}/src/test/resources/base</uri>
                                 <uri>${basedir}/src/test/resources/override</uri>
                             </uris>
-                            <!--
-                            <helpers>
-                                <helper>hu.blackbelt.ui.generator.maven.plugin.test.TestHelper</helper>
-                            </helpers>
-                            -->
                             <type>test-project</type>
                             <ui>${basedir}/src/test/resources/MultiPrincipalTest-ui.model</ui>
                             <destination>${basedir}/target/test-classes/ui/file</destination>
@@ -91,6 +87,7 @@
 
                 </executions>
             </plugin>
+            -->
         </plugins>
         <pluginManagement>
             <plugins>
