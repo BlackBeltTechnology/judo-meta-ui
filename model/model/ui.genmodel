@@ -301,6 +301,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/isBulk"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ActionDefinition/targetType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/isContainedRelationAction"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ActionDefinition/isBulkCapable"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsAddAction" body="return (this instanceof hu.blackbelt.judo.meta.ui.AddActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsDeleteAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.DeleteActionDefinition);"/>
@@ -349,6 +350,8 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.SelectorRangeActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsCancelAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.CancelActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsBulkCallOperationAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.BulkCallOperationActionDefinition);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AddActionDefinition"/>
@@ -479,6 +482,8 @@
       <genOperations ecoreOperation="ui.ecore#//Action/getIsPreFetchAction" body="return this.getActionDefinition().getIsPreFetchAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsSelectorRangeAction" body="return this.getActionDefinition().getIsSelectorRangeAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsCancelAction" body="return this.getActionDefinition().getIsCancelAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsBulkCallOperationAction"
+          body="return this.getActionDefinition().getIsBulkCallOperationAction();"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AttributeBased">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeBased/attributeType"/>
@@ -505,14 +510,21 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Theme/secondaryColor"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Theme/backgroundColor"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//BulkRemoveActionDefinition"/>
-    <genClasses ecoreClass="ui.ecore#//BulkDeleteActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//BulkRemoveActionDefinition">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//BulkRemoveActionDefinition/bulkOf"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//BulkDeleteActionDefinition">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//BulkDeleteActionDefinition/bulkOf"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//OpenFormActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//OpenSelectorActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AutocompleteRangeActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//PreFetchActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//SelectorRangeActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//CancelActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//BulkCallOperationActionDefinition">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//BulkCallOperationActionDefinition/bulkOf"/>
+    </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
