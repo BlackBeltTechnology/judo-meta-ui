@@ -204,6 +204,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/isEager"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/isRelationSelectorTable"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/allowSelectMultiple"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/relationName"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getDefaultSortColumn" body="return this.getColumns().stream()&#xA;&#x9;.filter(column -> !hu.blackbelt.judo.meta.ui.Sort.NONE.equals(column.getSort()))&#xA;&#x9;.findFirst()&#xA;&#x9;.orElse(null);&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getTableActionDefinitions" body="        Table pc = this;&#xA;&#xA;        org.eclipse.emf.common.util.EList list = org.eclipse.emf.common.util.ECollections.newBasicEList();&#xA;&#xA;        if (pc.getTableActionButtonGroup() != null) {&#xA;            list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Button>) pc.getTableActionButtonGroup().getButtons())&#xA;                    .stream()&#xA;                    .map(t -> t.getActionDefinition())&#xA;                    .collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;        }&#xA;        return org.eclipse.emf.common.util.ECollections.newBasicEList(list&#xA;                .stream()&#xA;                .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;                .iterator());&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getRowActionDefinitions" body="        Table pc = this;&#xA;&#xA;        org.eclipse.emf.common.util.EList list = org.eclipse.emf.common.util.ECollections.newBasicEList();&#xA;&#xA;        if (pc.getRowActionButtonGroup() != null) {&#xA;            list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Button>) pc.getRowActionButtonGroup().getButtons())&#xA;                    .stream()&#xA;                    .map(t -> t.getActionDefinition())&#xA;                    .collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;        }&#xA;        return org.eclipse.emf.common.util.ECollections.newBasicEList(list&#xA;                .stream()&#xA;                .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;                .iterator());&#xA;"/>
@@ -294,6 +295,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Button/buttonStyle"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/confirmation"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/preFetchActionDefinition"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Button/relationName"/>
       <genOperations ecoreOperation="ui.ecore#//Button/isCustomButton" body="return this.getActionDefinition() != null &amp;&amp; hu.blackbelt.judo.meta.ui.CustomActionDefinition.class.equals(this.getActionDefinition().eClass().getInstanceClass());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//ActionDefinition">
@@ -406,6 +408,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/parts"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/actionButtonGroup"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/autocompleteRangeActionDefinition"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Link/relationName"/>
       <genOperations ecoreOperation="ui.ecore#//Link/getColumns" body="return this.getParts();"/>
       <genOperations ecoreOperation="ui.ecore#//Link/getDefaultSortColumn" body="return this.getParts().stream()&#xA;&#x9;.filter(column -> !hu.blackbelt.judo.meta.ui.Sort.NONE.equals(column.getSort()))&#xA;&#x9;.findFirst()&#xA;&#x9;.orElse(null);"/>
       <genOperations ecoreOperation="ui.ecore#//Link/getActionDefinitions" body="        Link pc = this;&#xA;&#xA;        org.eclipse.emf.common.util.EList list = org.eclipse.emf.common.util.ECollections.newBasicEList();&#xA;&#xA;&#x9;&#x9;if (pc.getAutocompleteRangeActionDefinition() != null) {&#xA;&#x9;&#x9;&#x9;&#x9;list.add(pc.getAutocompleteRangeActionDefinition());&#xA;&#x9;&#x9;}&#xA;&#xA;        if (pc.getActionButtonGroup() != null) {&#xA;            list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Button>) pc.getActionButtonGroup().getButtons())&#xA;                    .stream()&#xA;                    .map(t -> t.getActionDefinition())&#xA;                    .collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;        }&#xA;        return org.eclipse.emf.common.util.ECollections.newBasicEList(list&#xA;                .stream()&#xA;                .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;                .iterator());&#xA;"/>
@@ -516,8 +519,12 @@
     <genClasses ecoreClass="ui.ecore#//BulkDeleteActionDefinition">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//BulkDeleteActionDefinition/bulkOf"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//OpenFormActionDefinition"/>
-    <genClasses ecoreClass="ui.ecore#//OpenSelectorActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//OpenFormActionDefinition">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//OpenFormActionDefinition/formFor"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//OpenSelectorActionDefinition">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//OpenSelectorActionDefinition/selectorFor"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//AutocompleteRangeActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//PreFetchActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//SelectorRangeActionDefinition"/>

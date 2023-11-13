@@ -203,6 +203,7 @@
         <details key="documentation" value=""/>
       </eAnnotations>
     </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="relationName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//VisualElement #//AttributeBased">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
@@ -330,6 +331,7 @@
         containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="preFetchActionDefinition"
         eType="#//ActionDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="relationName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ActionDefinition" abstract="true" eSuperTypes="#//NamedElement">
     <eOperations name="getIsAddAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
@@ -441,6 +443,8 @@
         containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="autocompleteRangeActionDefinition"
         eType="#//ActionDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="relationName" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="ConfirmationType">
     <eLiterals name="NONE"/>
@@ -604,8 +608,12 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="bulkOf" lowerBound="1"
         eType="#//DeleteActionDefinition"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="OpenFormActionDefinition" eSuperTypes="#//ActionDefinition"/>
-  <eClassifiers xsi:type="ecore:EClass" name="OpenSelectorActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="OpenFormActionDefinition" eSuperTypes="#//ActionDefinition">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="formFor" eType="#//ActionDefinition"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="OpenSelectorActionDefinition" eSuperTypes="#//ActionDefinition">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="selectorFor" eType="#//ActionDefinition"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AutocompleteRangeActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="PreFetchActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="SelectorRangeActionDefinition" eSuperTypes="#//ActionDefinition"/>
