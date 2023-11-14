@@ -1,3 +1,4 @@
+import "actionDefinition.evl";
 import "action.evl";
 import "actionGroup.evl";
 import "button.evl";
@@ -10,3 +11,9 @@ import "navigationItem.evl";
 import "pageDefinition.evl";
 import "tab.evl";
 import "table.evl";
+
+
+@cached
+operation Any getId() : String {
+     return self.eResource.getId(self);
+}
