@@ -174,7 +174,9 @@
       <genOperations ecoreOperation="ui.ecore#//VisualElement/isVerticalGrow" body="return this.getStretch().equals(hu.blackbelt.judo.meta.ui.Stretch.VERTICAL) || this.getStretch().equals(hu.blackbelt.judo.meta.ui.Stretch.BOTH);"/>
       <genOperations ecoreOperation="ui.ecore#//VisualElement/getIsFitTight" body="return this.getFit().equals(hu.blackbelt.judo.meta.ui.Fit.TIGHT);"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//Icon"/>
+    <genClasses ecoreClass="ui.ecore#//Icon">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Icon/iconName"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//TabController">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//TabController/tabs"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TabController/controllerRow"/>

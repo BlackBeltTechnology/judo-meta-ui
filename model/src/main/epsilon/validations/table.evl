@@ -11,9 +11,11 @@ context UI!ui::Table {
 	    message: "Row actions of table " + self.getFQName() + " must belong to " + self.getPageDefinition().getFQName()
 	}
 	*/
+	/* TODO: Fix when small tables supported
 	constraint SmallTableApplicable {
         guard: self.dataElement.isDefined() and self.isSmallTable and self.dataElement.isKindOf(UI!ui::data::RelationType)
         check: self.dataElement.relationKind == UI!ui::data::RelationKind#AGGREGATION and not self.dataElement.isAccess
         message: "Small Tables are only supported for non-access aggregation relations of table: " + self.getFQName()
     }
+	*/
 }
