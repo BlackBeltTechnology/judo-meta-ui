@@ -1,7 +1,9 @@
 context UI!ui::Action {
 
-    constraint ActionHasLabelOrIcon {
-        check: (self.label.isDefined() and self.label.trim().length() > 0) or self.icon.isDefined()
-        message: "Action " + self.getFQName() + " must either have a label or an icon defined."
+    constraint ActionContainerSameWithActionDefinition {
+        check: self.eContainer.container == self?.actionDefinition?.eContainer or self.eContainer.container == self?.actionDefinition?.eContainer?.getPageContainer()
+        message: "Page Container of action ID: " + self.getId() + 
+        	" Name: " + self.getFQName() + " have to match with the referenced actionDefinition's page container. (" + 
+        	self.eContainer.container?.name + " -- " + self?.actionDefinition?.eContainer?.getPageContainer()?.name + ")"
     }
 }
