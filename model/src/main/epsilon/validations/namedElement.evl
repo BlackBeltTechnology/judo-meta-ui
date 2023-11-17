@@ -7,7 +7,7 @@ context UI!ui::NamedElement {
 	}
 
 	constraint NamedElementHaveToBeInApplication {
-		check: self.eContainer.isDefined() or self.isTypeOf(UI!ui::Application)
+		check: self.eContainer.isDefined() or self.isTypeOf(UI!ui::Application) or (ignoreRootElementValidation ?: false)
 		message: "Named element " + self.getName() + " have to be presented in container "
 	}
 
