@@ -24,12 +24,13 @@ import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionC
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
 import static java.util.Collections.emptyList;
-import static java.util.Collections.singletonMap;
 
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.eclipse.epsilon.common.util.UriUtil;
 
@@ -45,15 +46,39 @@ public class UiEpsilonValidator {
                                    UiModel uiModel,
                                    URI scriptRoot) throws ScriptExecutionException, URISyntaxException, UiValidationException
     {
-        validateUi(log, uiModel, scriptRoot, emptyList(), emptyList());
+        validateUi(log, uiModel, scriptRoot, false, emptyList(), emptyList());
+    }
+
+    public static void validateUi(Logger log,
+                                  UiModel uiModel,
+                                  URI scriptRoot,
+                                  boolean ignoreRootElementValidation
+                                  ) throws ScriptExecutionException, URISyntaxException, UiValidationException
+    {
+        validateUi(log, uiModel, scriptRoot, ignoreRootElementValidation, emptyList(), emptyList());
+    }
+
+    public static void validateUi(Logger log,
+                                  UiModel uiModel,
+                                  URI scriptRoot,
+                                  Collection<String> expectedErrors,
+                                  Collection<String> expectedWarnings) throws ScriptExecutionException, URISyntaxException, UiValidationException
+    {
+        validateUi(log, uiModel, scriptRoot, false, expectedErrors, expectedWarnings);
+
     }
 
     public static void validateUi(Logger log,
                                    UiModel uiModel,
                                    URI scriptRoot,
+                                   boolean ignoreRootElementValidation,
                                    Collection<String> expectedErrors,
                                    Collection<String> expectedWarnings) throws ScriptExecutionException, URISyntaxException, UiValidationException
     {
+    	Map<String, Object> contextValues = new HashMap<>();
+    	contextValues.put("uiUtils", new UiUtils());
+    	contextValues.put("ignoreRootElementValidation", ignoreRootElementValidation);
+    	
         ExecutionContext executionContext = executionContextBuilder()
                 .log(log)
                 .resourceSet(uiModel.getResourceSet())
@@ -65,7 +90,7 @@ public class UiEpsilonValidator {
                                 .validateModel(false)
                                 .resource(uiModel.getResource())
                                 .build()))
-                .injectContexts(singletonMap("uiUtils", new UiUtils()))
+                .injectContexts(contextValues)
                 .build();
 
          try {

@@ -41,7 +41,6 @@ public class UiUtilTest {
 
     private final String createdSourceModelName = "urn:Ui.model";
     private UiModel uiModel;
-    private final int rowHeight = 56;
 
     private void validateModel() throws Exception {
         try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
@@ -71,14 +70,11 @@ public class UiUtilTest {
                 .withTarget(type).build();
         useClassType(actor).withRelations(relation).build();
 
-        //2*12 horizontal in 1*8 page
-        LayoutType layoutType = newLayoutTypeBuilder().withName("test").withCols(8).withOriginal(true).build();
+        PageDefinition page = newPageDefinitionBuilder().withName("page").withDataElement(relation).build();
 
-        PageDefinition page = newPageDefinitionBuilder().withName("page").withDataElement(relation).withPageType(PageType.VIEW).build();
-
-        PageContainer pageContainer = newPageContainerBuilder().withLayoutType(layoutType).withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
-
-        usePageDefinition(page).withContainers(pageContainer).build();
+        PageContainer pageContainer = newPageContainerBuilder().withName("pageFlex").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        
+        usePageDefinition(page).withContainer(pageContainer).build();
 
         Flex pageFlexCh1 = newFlexBuilder().withName("pageFlexCh1").withCol(6).withRow(3).withDirection(Axis.HORIZONTAL).build();
         Flex pageFlexCh2 = newFlexBuilder().withName("pageFlexCh2").withCol(2).withRow(2).withDirection(Axis.VERTICAL).build();
@@ -106,22 +102,20 @@ public class UiUtilTest {
 
         Theme theme = newThemeBuilder().build();
 
-        Application app = newApplicationBuilder().
-                withName("APP")
+        Application app = newApplicationBuilder()
+                .withName("APP")
+                .withModelName("UiUtilTest")
                 .withTheme(theme)
-                .withLayoutTypes(layoutType)
                 .withDataElements(actor, type)
                 .withActor(actor)
                 .withPages(page)
-                .withDashboard(page)
+                .withPageContainers(pageContainer)
                 .build();
 
         uiModel.addContent(app);
 
         validateModel();
 
-        EList<Table> tablesOfLayout = layoutType.getTables();
-        assertEquals(3, tablesOfLayout.size());
         EList<Table> tablesOfPageContainer = pageContainer.getTables();
         assertEquals(3, tablesOfPageContainer.size());
     }
