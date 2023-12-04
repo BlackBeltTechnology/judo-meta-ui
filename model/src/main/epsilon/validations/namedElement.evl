@@ -5,4 +5,10 @@ context UI!ui::NamedElement {
 		check: not self.eContainer.eContents.excluding(self).select(c | c.isKindOf(UI!ui::NamedElement)).exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
 		message: "Named element " + self.getFQName() + " is not unique in its container " + self.eContainer.getFQName()
 	}
+
+	constraint NamedElementHaveToBeInApplication {
+		check: self.eContainer.isDefined() or self.isTypeOf(UI!ui::Application) or (ignoreRootElementValidation ?: false)
+		message: "Named element " + self.getName() + " have to be presented in container "
+	}
+
 }

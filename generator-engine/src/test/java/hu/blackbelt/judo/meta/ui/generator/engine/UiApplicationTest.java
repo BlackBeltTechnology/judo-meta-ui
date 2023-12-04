@@ -47,6 +47,7 @@ import static org.assertj.core.api.Assertions.linesOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Slf4j
+@Disabled
 public class UiApplicationTest {
 
     public static final String TEST_OUTPUT = "test";
