@@ -103,6 +103,13 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageContainerType/FORM"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//PageContainerType/VIEW"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Placement">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Placement/TOP"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Placement/BOTTOM"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Placement/END"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Placement/START"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Placement/DEFAULT"/>
+    </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/sourceId"/>
@@ -240,9 +247,11 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Checkbox">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Checkbox/checked"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Checkbox/valueLabelPlacement"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Switch">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Switch/switched"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Switch/valueLabelPlacement"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//PageDefinition">
       <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference ui.ecore#//PageDefinition/container"/>
