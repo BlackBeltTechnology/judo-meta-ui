@@ -242,9 +242,13 @@
   <eClassifiers xsi:type="ecore:EClass" name="Checkbox" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="checked" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="valueLabelPlacement" eType="#//Placement"
+        defaultValueLiteral="DEFAULT"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Switch" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="switched" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="valueLabelPlacement" eType="#//Placement"
+        defaultValueLiteral="DEFAULT"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageDefinition" eSuperTypes="#//NamedElement #//ReferenceTypedVisualElement #//LabeledElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="container" lowerBound="1"
@@ -628,6 +632,13 @@
   <eClassifiers xsi:type="ecore:EClass" name="OpenSetSelectorActionDefinition" eSuperTypes="#//OpenSelectorActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="OpenOperationInputSelectorActionDefinition"
       eSuperTypes="#//OpenSelectorActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EEnum" name="Placement">
+    <eLiterals name="TOP"/>
+    <eLiterals name="BOTTOM" value="1"/>
+    <eLiterals name="END" value="2"/>
+    <eLiterals name="START" value="3"/>
+    <eLiterals name="DEFAULT" value="4"/>
+  </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
