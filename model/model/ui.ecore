@@ -722,6 +722,7 @@
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="originalRelationType"
           eType="#//data/RelationType"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isInlineCreatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="AttributeType" eSuperTypes="#//data/DataElement">
       <eOperations name="getIsMemberTypeMapped" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
