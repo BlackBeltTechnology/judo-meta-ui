@@ -583,6 +583,7 @@
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/VALIDATE_UPDATE"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/DELETE"/>
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/REFRESH"/>
+        <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/RelationBehaviourType/EXPORT"/>
       </genEnums>
       <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//data/ClassBehaviourType">
         <genEnumLiterals ecoreEnumLiteral="ui.ecore#//data/ClassBehaviourType/REFRESH"/>
@@ -687,6 +688,8 @@
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsClearable"
             body="return this.getBehaviours().contains(RelationBehaviourType.SET);"/>
         <genOperations ecoreOperation="ui.ecore#//data/RelationType/getOriginal" body="if (this.getOriginalRelationType() != null) {&#xA;&#x9;return this.getOriginalRelationType();&#xA;} else {&#xA;&#x9;return this;&#xA;}"/>
+        <genOperations ecoreOperation="ui.ecore#//data/RelationType/getIsExportable"
+            body="return this.getBehaviours().contains(RelationBehaviourType.EXPORT);"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/AttributeType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/AttributeType/memberType"/>
@@ -807,6 +810,8 @@
         <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsDeletable"
             body="return false;"/>
         <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsTemplateable"
+            body="return false;"/>
+        <genOperations ecoreOperation="ui.ecore#//data/ReferenceType/getIsExportable"
             body="return false;"/>
       </genClasses>
       <genClasses ecoreClass="ui.ecore#//data/BinaryType">

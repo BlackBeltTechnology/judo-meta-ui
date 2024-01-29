@@ -711,6 +711,7 @@
       <eOperations name="getOwnerPackageNameTokens" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
       <eOperations name="getIsClearable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getOriginal" eType="#//data/RelationType"/>
+      <eOperations name="getIsExportable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="relationKind" lowerBound="1"
           eType="#//data/RelationKind" defaultValueLiteral="ASSOCIATION"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
@@ -839,6 +840,7 @@
       <eLiterals name="VALIDATE_UPDATE" value="2"/>
       <eLiterals name="DELETE" value="3"/>
       <eLiterals name="REFRESH"/>
+      <eLiterals name="EXPORT" value="13"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="ClassBehaviourType">
       <eLiterals name="REFRESH"/>
@@ -865,6 +867,7 @@
       <eOperations name="getIsUpdateValidatable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getIsDeletable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eOperations name="getIsTemplateable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+      <eOperations name="getIsExportable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isCollection" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
           defaultValueLiteral="true"/>
