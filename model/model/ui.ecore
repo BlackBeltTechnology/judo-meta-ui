@@ -207,6 +207,8 @@
     </eStructuralFeatures>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="relationName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="selectorRowsPerPage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskAttributes"
+        upperBound="-1" eType="#//data/AttributeType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//VisualElement #//AttributeBased">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
@@ -412,6 +414,8 @@
         <details key="documentation" value=""/>
       </eAnnotations>
     </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskAttributes"
+        upperBound="-1" eType="#//data/AttributeType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="CallOperationActionDefinition" eSuperTypes="#//ActionDefinition">
     <eStructuralFeatures xsi:type="ecore:EReference" name="operation" lowerBound="1"
@@ -455,6 +459,8 @@
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="selectorRowsPerPage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="autoCompleteRows" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskAttributes"
+        upperBound="-1" eType="#//data/AttributeType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="ConfirmationType">
     <eLiterals name="NONE"/>
