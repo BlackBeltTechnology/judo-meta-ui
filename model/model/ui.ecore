@@ -387,7 +387,9 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="RemoveActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="AddActionDefinition" eSuperTypes="#//ActionDefinition"/>
-  <eClassifiers xsi:type="ecore:EClass" name="CreateActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CreateActionDefinition" eSuperTypes="#//ActionDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="autoOpenAfterCreate" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PageContainer" eSuperTypes="#//Flex">
     <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
     <eOperations name="getLinks">
@@ -597,7 +599,9 @@
   <eClassifiers xsi:type="ecore:EClass" name="CustomActionDefinition" eSuperTypes="#//ActionDefinition">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="actionName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="UpdateActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="UpdateActionDefinition" eSuperTypes="#//ActionDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="autoCloseOnSave" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="GetTemplateActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EEnum" name="TabOrientation">
     <eLiterals name="HORIZONTAL"/>

@@ -374,7 +374,9 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AddActionDefinition"/>
-    <genClasses ecoreClass="ui.ecore#//CreateActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//CreateActionDefinition">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//CreateActionDefinition/autoOpenAfterCreate"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//PageContainer">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageContainer/transferPackageNameTokens"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PageContainer/transferPageName"/>
@@ -525,7 +527,9 @@
     <genClasses ecoreClass="ui.ecore#//CustomActionDefinition">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//CustomActionDefinition/actionName"/>
     </genClasses>
-    <genClasses ecoreClass="ui.ecore#//UpdateActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//UpdateActionDefinition">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//UpdateActionDefinition/autoCloseOnSave"/>
+    </genClasses>
     <genClasses ecoreClass="ui.ecore#//GetTemplateActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//Theme">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Theme/textPrimaryColor"/>
