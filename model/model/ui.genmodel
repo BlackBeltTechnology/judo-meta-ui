@@ -248,6 +248,7 @@
     <genClasses ecoreClass="ui.ecore#//NumericInput">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NumericInput/scale"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NumericInput/precision"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NumericInput/formatValue"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//Checkbox">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Checkbox/checked"/>
@@ -455,6 +456,7 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Column/attributeType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/sort"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/width"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/formatValue"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//ButtonGroup">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ButtonGroup/buttons"/>
