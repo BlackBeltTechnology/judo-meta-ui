@@ -378,6 +378,11 @@
     <eOperations name="getIsCancelAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsBulkCallOperationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsExportAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsOpenAddSelectorAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsOpenSetSelectorAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsOpenOperationInputSelectorAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsOpenCreateFormAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsOpenOperationInputFormAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isTransient" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
@@ -580,6 +585,11 @@
     <eOperations name="getIsCancelAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsBulkCallOperationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsExportAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="isOpenAddSelectorAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="isOpenSetSelectorAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="isOpenOperationInputSelectorAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="isOpenCreateFormAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="isOpenOperationInputFormAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actionDefinition" lowerBound="1"
         eType="#//ActionDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="targetPageDefinition" eType="#//PageDefinition"/>
@@ -665,6 +675,9 @@
     <eLiterals name="DEFAULT" value="4"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ExportActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="OpenCreateFormActionDefinition" eSuperTypes="#//OpenFormActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="OpenOperationInputFormActionDefinition"
+      eSuperTypes="#//OpenFormActionDefinition"/>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">

@@ -372,6 +372,16 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.BulkCallOperationActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsExportAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.ExportActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsOpenAddSelectorAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenAddSelectorActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsOpenSetSelectorAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenSetSelectorActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsOpenOperationInputSelectorAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenOperationInputSelectorActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsOpenCreateFormAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenCreateFormActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsOpenOperationInputFormAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenOperationInputFormActionDefinition);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AddActionDefinition"/>
@@ -513,6 +523,13 @@
       <genOperations ecoreOperation="ui.ecore#//Action/getIsBulkCallOperationAction"
           body="return this.getActionDefinition().getIsBulkCallOperationAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsExportAction" body="return this.getActionDefinition().getIsExportAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/isOpenAddSelectorAction" body="return this.getActionDefinition().getIsOpenAddSelectorAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/isOpenSetSelectorAction" body="return this.getActionDefinition().getIsOpenSetSelectorAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/isOpenOperationInputSelectorAction"
+          body="return this.getActionDefinition().getIsOpenOperationInputSelectorAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/isOpenCreateFormAction" body="return this.getActionDefinition().getIsOpenCreateFormAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/isOpenOperationInputFormAction"
+          body="return this.getActionDefinition().getIsOpenOperationInputFormAction();"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AttributeBased">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeBased/attributeType"/>
@@ -564,6 +581,8 @@
     <genClasses ecoreClass="ui.ecore#//OpenSetSelectorActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//OpenOperationInputSelectorActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//ExportActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//OpenCreateFormActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//OpenOperationInputFormActionDefinition"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
