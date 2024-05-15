@@ -390,6 +390,10 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenCreateFormActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsOpenOperationInputFormAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenOperationInputFormActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsBulkOpenOperationInputSelectorAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.BulkOpenOperationInputSelectorActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsBulkOpenOperationInputFormAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.BulkOpenOperationInputFormActionDefinition);"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AddActionDefinition"/>
@@ -539,6 +543,10 @@
       <genOperations ecoreOperation="ui.ecore#//Action/isOpenCreateFormAction" body="return this.getActionDefinition().getIsOpenCreateFormAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/isOpenOperationInputFormAction"
           body="return this.getActionDefinition().getIsOpenOperationInputFormAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsBulkOpenOperationInputSelectorAction"
+          body="return this.getActionDefinition().getIsBulkOpenOperationInputSelectorAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsBulkOpenOperationInputFormAction"
+          body="return this.getActionDefinition().getIsBulkOpenOperationInputFormAction();"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AttributeBased">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeBased/attributeType"/>
@@ -592,6 +600,12 @@
     <genClasses ecoreClass="ui.ecore#//ExportActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//OpenCreateFormActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//OpenOperationInputFormActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//BulkOpenOperationInputFormActionDefinition">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//BulkOpenOperationInputFormActionDefinition/bulkOf"/>
+    </genClasses>
+    <genClasses ecoreClass="ui.ecore#//BulkOpenOperationInputSelectorActionDefinition">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//BulkOpenOperationInputSelectorActionDefinition/bulkOf"/>
+    </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
