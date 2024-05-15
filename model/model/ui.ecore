@@ -481,6 +481,8 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="autoCompleteRows" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskAttributes"
         upperBound="-1" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="refreshActionDefinition"
+        eType="#//ActionDefinition" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="ConfirmationType">
     <eLiterals name="NONE"/>
