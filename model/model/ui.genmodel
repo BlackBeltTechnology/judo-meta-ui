@@ -390,6 +390,8 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenCreateFormActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsOpenOperationInputFormAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenOperationInputFormActionDefinition);"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsAutocompleteSetAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.AutocompleteSetActionDefinition);&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AddActionDefinition"/>
@@ -452,9 +454,11 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Link/autoCompleteRows"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Link/additionalMaskAttributes"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Link/refreshActionDefinition"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Link/autocompleteSetActionDefinition"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Link/isEager"/>
       <genOperations ecoreOperation="ui.ecore#//Link/getColumns" body="return this.getParts();"/>
       <genOperations ecoreOperation="ui.ecore#//Link/getDefaultSortColumn" body="return this.getParts().stream()&#xA;&#x9;.filter(column -> !hu.blackbelt.judo.meta.ui.Sort.NONE.equals(column.getSort()))&#xA;&#x9;.findFirst()&#xA;&#x9;.orElse(null);"/>
-      <genOperations ecoreOperation="ui.ecore#//Link/getActionDefinitions" body="        Link pc = this;&#xA;&#xA;        org.eclipse.emf.common.util.EList list = org.eclipse.emf.common.util.ECollections.newBasicEList();&#xA;&#xA;&#x9;&#x9;if (pc.getAutocompleteRangeActionDefinition() != null) {&#xA;&#x9;&#x9;&#x9;&#x9;list.add(pc.getAutocompleteRangeActionDefinition());&#xA;&#x9;&#x9;}&#xA;&#xA;&#x9;&#x9;if (pc.getRefreshActionDefinition() != null) {&#xA;&#x9;&#x9;&#x9;&#x9;list.add(pc.getRefreshActionDefinition());&#xA;&#x9;&#x9;}&#xA;&#xA;        if (pc.getActionButtonGroup() != null) {&#xA;            list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Button>) pc.getActionButtonGroup().getButtons())&#xA;                    .stream()&#xA;                    .map(t -> t.getActionDefinition())&#xA;                    .collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;        }&#xA;        return org.eclipse.emf.common.util.ECollections.newBasicEList(list&#xA;                .stream()&#xA;                .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;                .iterator());&#xA;"/>
+      <genOperations ecoreOperation="ui.ecore#//Link/getActionDefinitions" body="        Link pc = this;&#xA;&#xA;        org.eclipse.emf.common.util.EList list = org.eclipse.emf.common.util.ECollections.newBasicEList();&#xA;&#xA;&#x9;&#x9;if (pc.getAutocompleteRangeActionDefinition() != null) {&#xA;&#x9;&#x9;&#x9;&#x9;list.add(pc.getAutocompleteRangeActionDefinition());&#xA;&#x9;&#x9;}&#xA;&#xA;&#x9;&#x9;if (pc.getRefreshActionDefinition() != null) {&#xA;&#x9;&#x9;&#x9;&#x9;list.add(pc.getRefreshActionDefinition());&#xA;&#x9;&#x9;}&#xA;&#xA;&#x9;&#x9;if (pc.getAutocompleteSetActionDefinition() != null) {&#xA;&#x9;&#x9;&#x9;&#x9;list.add(pc.getAutocompleteSetActionDefinition());&#xA;&#x9;&#x9;}&#xA;&#xA;        if (pc.getActionButtonGroup() != null) {&#xA;            list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Button>) pc.getActionButtonGroup().getButtons())&#xA;                    .stream()&#xA;                    .map(t -> t.getActionDefinition())&#xA;                    .collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;        }&#xA;        return org.eclipse.emf.common.util.ECollections.newBasicEList(list&#xA;                .stream()&#xA;                .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;                .iterator());&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RefreshActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//FilterActionDefinition"/>
@@ -539,6 +543,8 @@
       <genOperations ecoreOperation="ui.ecore#//Action/isOpenCreateFormAction" body="return this.getActionDefinition().getIsOpenCreateFormAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/isOpenOperationInputFormAction"
           body="return this.getActionDefinition().getIsOpenOperationInputFormAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsAutocompleteSetAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.AutocompleteSetActionDefinition);&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AttributeBased">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeBased/attributeType"/>
@@ -592,6 +598,7 @@
     <genClasses ecoreClass="ui.ecore#//ExportActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//OpenCreateFormActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//OpenOperationInputFormActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//AutocompleteSetActionDefinition"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
