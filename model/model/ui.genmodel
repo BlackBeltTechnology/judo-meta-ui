@@ -392,6 +392,8 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.OpenOperationInputFormActionDefinition);"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsAutocompleteSetAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.AutocompleteSetActionDefinition);&#xA;"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsRowDeleteAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.RowDeleteActionDefinition);&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AddActionDefinition"/>
@@ -545,7 +547,8 @@
       <genOperations ecoreOperation="ui.ecore#//Action/isOpenOperationInputFormAction"
           body="return this.getActionDefinition().getIsOpenOperationInputFormAction();"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsAutocompleteSetAction"
-          body="return (this instanceof hu.blackbelt.judo.meta.ui.AutocompleteSetActionDefinition);&#xA;"/>
+          body="return this.getActionDefinition().getIsAutocompleteSetAction();"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsRowDeleteAction" body="return this.getActionDefinition().getIsRowDeleteAction();&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AttributeBased">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeBased/attributeType"/>
@@ -601,6 +604,7 @@
     <genClasses ecoreClass="ui.ecore#//OpenCreateFormActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//OpenOperationInputFormActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AutocompleteSetActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//RowDeleteActionDefinition"/>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
