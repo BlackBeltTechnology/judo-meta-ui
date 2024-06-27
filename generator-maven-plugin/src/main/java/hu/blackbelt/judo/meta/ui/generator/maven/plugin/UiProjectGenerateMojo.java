@@ -20,6 +20,8 @@ package hu.blackbelt.judo.meta.ui.generator.maven.plugin;
  * #L%
  */
 
+import com.google.common.base.Charsets;
+import com.google.common.collect.Maps;
 import hu.blackbelt.judo.generator.commons.ModelGenerator;
 import hu.blackbelt.judo.generator.commons.TemplateHelperFinder;
 import hu.blackbelt.judo.meta.ui.generator.engine.UiGeneratorTemplateMixin;
@@ -62,6 +64,16 @@ public class UiProjectGenerateMojo extends AbstractUiProjectMojo {
 
     @Parameter(property="scanPackages")
     private List<String> scanPackages;
+
+
+    @Parameter(property = "parameterDirectory", defaultValue = "${project.basedir}")
+    protected File parameterDirectory;
+
+    @Parameter(property="parameterFiles", defaultValue = "generator-parameter.properties")
+    private List<File> parameterFiles;
+
+    @Parameter(property="variablePrecedence", defaultValue = "projectProperties,templateVariables,propertiesFiles,environmentVariables,systemProperties")
+    private List<String> variablePrecedence;
 
     @Override
     public void performExecutionOnUiParameters(UiGeneratorParameter.UiGeneratorParameterBuilder uiGeneratorParameterBuilder) throws Exception {
@@ -115,15 +127,58 @@ public class UiProjectGenerateMojo extends AbstractUiProjectMojo {
             }
         }
 
-        Map<String, Object> extras = project.getProperties().entrySet().stream().collect(
-                Collectors.toMap(
-                        e -> String.valueOf(e.getKey()),
-                        e -> e.getValue(),
-                        (prev, next) -> next, HashMap::new
-                ));
+        Map<String, Object> extras = new LinkedHashMap<>();
 
-        extras.putAll(repoSession.getConfigProperties());
-        extras.putAll(templateParameters);
+        for (String precedence : variablePrecedence) {
+
+            if (precedence.equalsIgnoreCase("environmentVariables")) {
+                extras.putAll(generalizeTemplateVariableNames(System.getenv().entrySet().stream().collect(
+                        Collectors.toMap(
+                                e -> String.valueOf(e.getKey()),
+                                e -> e.getValue(),
+                                (prev, next) -> next, HashMap::new
+                        ))));
+            } else if (precedence.equalsIgnoreCase("systemVariables")) {
+                extras.putAll(generalizeTemplateVariableNames(System.getenv().entrySet().stream().collect(
+                        Collectors.toMap(
+                                e -> String.valueOf(e.getKey()),
+                                e -> e.getValue(),
+                                (prev, next) -> next, HashMap::new
+                        ))));
+            } else if (precedence.equalsIgnoreCase("projectProperties")) {
+                extras.putAll(generalizeTemplateVariableNames(project.getProperties().entrySet().stream().collect(
+                        Collectors.toMap(
+                                e -> String.valueOf(e.getKey()),
+                                e -> (String) e.getValue(),
+                                (prev, next) -> next, HashMap::new
+                        ))));
+
+            } else if (precedence.equalsIgnoreCase("propertiesFiles")) {
+                if (parameterFiles != null && parameterFiles.size() > 0) {
+                    for (File parameterFile : parameterFiles) {
+                        if (parameterFile != null) {
+                            if (!parameterFile.exists() && parameterDirectory != null) {
+                                parameterFile = new File(parameterDirectory, parameterFile.getName());
+                            }
+                            if (!parameterFile.exists()) {
+                                parameterFile = new File(destination, parameterFile.getName());
+                            }
+                            if (parameterFile.exists()) {
+                                Properties prop = new Properties();
+                                prop.load(new FileReader(parameterFile, Charsets.UTF_8));
+                                extras.putAll(generalizeTemplateVariableNames(Maps.fromProperties(prop)));
+                            } else {
+                                getLog().warn("File is missing:" + parameterFile.getAbsolutePath());
+                            }
+                        }
+                    }
+                }
+            } else if (precedence.equalsIgnoreCase("templateVariables")) {
+                if (templateParameters != null) {
+                    extras.putAll(generalizeTemplateVariableNames(templateParameters));
+                }
+            }
+        }
 
         uiGeneratorParameterBuilder.generatorContext(ModelGenerator.createGeneratorContext(
                 ModelGenerator.CreateGeneratorContextArgument.builder()
@@ -137,8 +192,16 @@ public class UiProjectGenerateMojo extends AbstractUiProjectMojo {
                 .extraContextVariables(() -> extras);
 
         UiGenerator.generateToDirectory(uiGeneratorParameterBuilder);
+    }
 
 
+    private Map<String, String> generalizeTemplateVariableNames(Map<String, String> parametrers) {
+        return parametrers.entrySet().stream().filter(e -> e.getKey() != null && e.getValue() != null).collect(
+                Collectors.toMap(
+                        e -> UiGenerator.generalizeName(String.valueOf(e.getKey())),
+                        e -> e.getValue(),
+                        (prev, next) -> next, HashMap::new
+                ));
     }
 
 }
