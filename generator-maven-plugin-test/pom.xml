@@ -22,7 +22,6 @@
 
     <build>
         <plugins>
-            <!--
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-verifier-plugin</artifactId>
@@ -40,7 +39,6 @@
                     </execution>
                 </executions>
             </plugin>
-            -->
             <plugin>
                 <groupId>hu.blackbelt.judo.meta</groupId>
                 <artifactId>judo-ui-generator-maven-plugin</artifactId>
@@ -60,7 +58,7 @@
                                 <uri>${basedir}/src/test/resources/override</uri>
                             </uris>
                             <type>test-project</type>
-                            <ui>${basedir}/src/test/resources/ApplicationSelectionTest-ui.model</ui>
+                            <ui>${basedir}/src/test/resources/ActionGroupTest-ui.model</ui>
                             <destination>${basedir}/target/test-classes/ui/file</destination>
                             <parameterDirectory>${basedir}/src/test/resources/ui/file</parameterDirectory>
                             <templateParameters>
@@ -81,7 +79,7 @@
                         </goals>
 
                         <configuration>
-                            <ui>${basedir}/src/test/resources/ApplicationSelectionTest-ui.model</ui>
+                            <ui>${basedir}/src/test/resources/ActionGroupTest-ui.model</ui>
                             <destination>${basedir}/target/test-classes/ui/file</destination>
                         </configuration>
                     </execution>
