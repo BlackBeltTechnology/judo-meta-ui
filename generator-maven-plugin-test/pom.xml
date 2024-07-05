@@ -22,7 +22,6 @@
 
     <build>
         <plugins>
-            <!--
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-verifier-plugin</artifactId>
@@ -60,7 +59,7 @@
                                 <uri>${basedir}/src/test/resources/override</uri>
                             </uris>
                             <type>test-project</type>
-                            <ui>${basedir}/src/test/resources/MultiPrincipalTest-ui.model</ui>
+                            <ui>${basedir}/src/test/resources/ActionGroupTest-ui.model</ui>
                             <destination>${basedir}/target/test-classes/ui/file</destination>
                             <templateParameters>
                                 <groupId>${project.groupId}</groupId>
@@ -80,14 +79,13 @@
                         </goals>
 
                         <configuration>
-                            <ui>${basedir}/src/test/resources/MultiPrincipalTest-ui.model</ui>
+                            <ui>${basedir}/src/test/resources/ActionGroupTest-ui.model</ui>
                             <destination>${basedir}/target/test-classes/ui/file</destination>
                         </configuration>
                     </execution>
 
                 </executions>
             </plugin>
-            -->
         </plugins>
         <pluginManagement>
             <plugins>
