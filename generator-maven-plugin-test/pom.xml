@@ -39,7 +39,7 @@
                     </execution>
                 </executions>
             </plugin>
-
+            -->
             <plugin>
                 <groupId>hu.blackbelt.judo.meta</groupId>
                 <artifactId>judo-ui-generator-maven-plugin</artifactId>
@@ -61,6 +61,7 @@
                             <type>test-project</type>
                             <ui>${basedir}/src/test/resources/ActionGroupTest-ui.model</ui>
                             <destination>${basedir}/target/test-classes/ui/file</destination>
+                            <parameterDirectory>${basedir}/src/test/resources/ui/file</parameterDirectory>
                             <templateParameters>
                                 <groupId>${project.groupId}</groupId>
                                 <artifactId>${project.artifactId}</artifactId>
