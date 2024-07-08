@@ -22,11 +22,11 @@
                xsi:schemaLocation="http://maven.apache.org/verifications/1.0.0 http://maven.apache.org/xsd/verifications-1.0.0.xsd">
     <files>
         <file>
-            <location>target/test-classes/ui/file/multi_principal_test__admin__admin/applicationToOverride</location>
+            <location>target/test-classes/ui/file/god/applicationToOverride</location>
             <contains>DECORATED</contains>
         </file>
         <file>
-            <location>target/test-classes/ui/file/multi_principal_test__admin__admin/applicationReplaced</location>
+            <location>target/test-classes/ui/file/god/applicationReplaced</location>
             <contains>REPLACED</contains>
         </file>
 
