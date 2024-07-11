@@ -243,6 +243,66 @@ public class UiGenerator {
         recalculateChecksumForDirectory(builder.build());
     }
 
+    public static void resetChecksumsInDirectory(UiGeneratorParameter.UiGeneratorParameterBuilder builder) throws Exception {
+        resetChecksumsInDirectory(builder.build());
+    }
+
+    public static void resetChecksumsInDirectory(UiGeneratorParameter parameter) throws Exception {
+
+        GeneratorParameter<Application> genericParams = mapUiParameters(parameter);
+
+        UiModelResourceSupport modelResourceSupport = UiModelResourceSupport.uiModelResourceSupportBuilder()
+                .resourceSet(parameter.uiModel.getResourceSet())
+                .build();
+
+        Set<Application> applications = modelResourceSupport
+                .getStreamOfUiApplication()
+                .filter(genericParams.getDiscriminatorPredicate())
+                .collect(Collectors.toSet());
+
+        ModelGenerator.resetChecksumsInDirectory(genericParams, applications);
+    }
+
+    public static void cleanGeneratedFromChecksumInDirectory(UiGeneratorParameter.UiGeneratorParameterBuilder builder) throws Exception {
+        cleanGeneratedFromChecksumInDirectory(builder.build());
+    }
+
+    public static void cleanGeneratedFromChecksumInDirectory(UiGeneratorParameter parameter) throws Exception {
+
+        GeneratorParameter<Application> genericParams = mapUiParameters(parameter);
+
+        UiModelResourceSupport modelResourceSupport = UiModelResourceSupport.uiModelResourceSupportBuilder()
+                .resourceSet(parameter.uiModel.getResourceSet())
+                .build();
+
+        Set<Application> applications = modelResourceSupport
+                .getStreamOfUiApplication()
+                .filter(genericParams.getDiscriminatorPredicate())
+                .collect(Collectors.toSet());
+
+        ModelGenerator.cleanGeneratedFromChecksumInDirectory(genericParams, applications);
+    }
+
+    public static void synchronizeGitignoreInDirectory(UiGeneratorParameter.UiGeneratorParameterBuilder builder) throws Exception {
+        synchronizeGitignoreInDirectory(builder.build());
+    }
+
+    public static void synchronizeGitignoreInDirectory(UiGeneratorParameter parameter) throws Exception {
+
+        GeneratorParameter<Application> genericParams = mapUiParameters(parameter);
+
+        UiModelResourceSupport modelResourceSupport = UiModelResourceSupport.uiModelResourceSupportBuilder()
+                .resourceSet(parameter.uiModel.getResourceSet())
+                .build();
+
+        Set<Application> applications = modelResourceSupport
+                .getStreamOfUiApplication()
+                .filter(genericParams.getDiscriminatorPredicate())
+                .collect(Collectors.toSet());
+
+        ModelGenerator.synchronizeGitignoreInDirectory(genericParams, applications);
+    }
+
     public static void recalculateChecksumForDirectory(UiGeneratorParameter parameter) throws Exception {
 
         GeneratorParameter<Application> genericParams = mapUiParameters(parameter);
