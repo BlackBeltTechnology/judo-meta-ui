@@ -33,7 +33,7 @@ public class UiProjectSynchronizeGitignoreMojo extends AbstractUiProjectMojo {
 
     @Override
     public void performExecutionOnUiParameters(UiGeneratorParameter.UiGeneratorParameterBuilder parameter) throws Exception {
-        UiGenerator.resetChecksumsInDirectory(parameter);
+        UiGenerator.synchronizeGitignoreInDirectory(parameter);
     }
 
 }
