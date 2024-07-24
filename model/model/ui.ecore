@@ -394,6 +394,7 @@
     <eOperations name="getIsInputFormCallOperationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsInputSelectorCallOperationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsParameterlessCallOperationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsRowOpenPageAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isTransient" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
@@ -528,6 +529,11 @@
         defaultValueLiteral="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="sortPrecedence" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
         defaultValueLiteral="0"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="representsRelation" eType="#//data/RelationType">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="documentation" value="In certain source models we support inline single aggregations for columns, In such cases we transform a derived column for the representation, and we add a  reference to the actual data relation which we can use to extend e.g. the mask to contain signed ids for nested relations.&#xA;"/>
+      </eAnnotations>
+    </eStructuralFeatures>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="Sort">
     <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -616,6 +622,7 @@
     <eOperations name="getIsInputFormCallOperationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsInputSelectorCallOperationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsParameterlessCallOperationAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
+    <eOperations name="getIsRowOpenPageAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="actionDefinition" lowerBound="1"
         eType="#//ActionDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="targetPageDefinition" eType="#//PageDefinition"/>
@@ -712,6 +719,13 @@
   <eClassifiers xsi:type="ecore:EEnum" name="MenuLayout">
     <eLiterals name="VERTICAL"/>
     <eLiterals name="HORIZONTAL" value="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RowOpenPageActionDefinition" eSuperTypes="#//ActionDefinition">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value="Primariliy used for JSL-based models where the navigation info is retrieved via an extra jump in the data structure.&#xA;"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="linkRelation" lowerBound="1"
+        eType="#//data/DataElement"/>
   </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
