@@ -404,6 +404,8 @@
           body="return (this instanceof hu.blackbelt.judo.meta.ui.InputSelectorCallOperationActionDefinition);&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsParameterlessCallOperationAction"
           body="return (this instanceof hu.blackbelt.judo.meta.ui.ParameterlessCallOperationActionDefinition);&#xA;"/>
+      <genOperations ecoreOperation="ui.ecore#//ActionDefinition/getIsRowOpenPageAction"
+          body="return (this instanceof hu.blackbelt.judo.meta.ui.RowOpenPageActionDefinition);&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//RemoveActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//AddActionDefinition"/>
@@ -493,6 +495,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/width"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/formatValue"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/sortPrecedence"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Column/representsRelation"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//ButtonGroup">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ButtonGroup/buttons"/>
@@ -565,6 +568,7 @@
           body="return this.getActionDefinition().getIsInputSelectorCallOperationAction();&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Action/getIsParameterlessCallOperationAction"
           body="return this.getActionDefinition().getIsParameterlessCallOperationAction();&#xA;"/>
+      <genOperations ecoreOperation="ui.ecore#//Action/getIsRowOpenPageAction" body="return this.getActionDefinition().getIsRowOpenPageAction();&#xA;"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AttributeBased">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//AttributeBased/attributeType"/>
@@ -618,6 +622,9 @@
     <genClasses ecoreClass="ui.ecore#//InputFormCallOperationActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//InputSelectorCallOperationActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//ParameterlessCallOperationActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//RowOpenPageActionDefinition">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//RowOpenPageActionDefinition/linkRelation"/>
+    </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
