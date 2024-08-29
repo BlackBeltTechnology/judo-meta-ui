@@ -219,6 +219,7 @@
         defaultValueLiteral="ENABLED"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskRelations"
         upperBound="-1" eType="#//data/RelationType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isInlineEditable" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//VisualElement #//AttributeBased">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
