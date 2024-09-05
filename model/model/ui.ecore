@@ -219,6 +219,8 @@
         defaultValueLiteral="ENABLED"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskRelations"
         upperBound="-1" eType="#//data/RelationType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="representationComponent"
+        eType="#//TableRepresentation" defaultValueLiteral="TABLE"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Input" abstract="true" eSuperTypes="#//VisualElement #//AttributeBased">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
@@ -730,6 +732,10 @@
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="linkRelation" lowerBound="1"
         eType="#//data/DataElement"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="TableRepresentation">
+    <eLiterals name="TABLE"/>
+    <eLiterals name="TAG" value="1"/>
   </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>

@@ -119,6 +119,10 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//MenuLayout/VERTICAL"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//MenuLayout/HORIZONTAL"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//TableRepresentation">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//TableRepresentation/TABLE"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//TableRepresentation/TAG"/>
+    </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/sourceId"/>
@@ -229,6 +233,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/showTotalCount"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/checkboxSelection"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Table/additionalMaskRelations"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Table/representationComponent"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getDefaultSortColumn" body="return this.getColumns().stream()&#xA;&#x9;.filter(column -> !hu.blackbelt.judo.meta.ui.Sort.NONE.equals(column.getSort()))&#xA;&#x9;.findFirst()&#xA;&#x9;.orElse(null);&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getTableActionDefinitions" body="        Table pc = this;&#xA;&#xA;        org.eclipse.emf.common.util.EList list = org.eclipse.emf.common.util.ECollections.newBasicEList();&#xA;&#xA;        if (pc.getTableActionButtonGroup() != null) {&#xA;            list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Button>) pc.getTableActionButtonGroup().getButtons())&#xA;                    .stream()&#xA;                    .map(t -> t.getActionDefinition())&#xA;                    .collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;        }&#xA;        return org.eclipse.emf.common.util.ECollections.newBasicEList(list&#xA;                .stream()&#xA;                .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;                .iterator());&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Table/getRowActionDefinitions" body="        Table pc = this;&#xA;&#xA;        org.eclipse.emf.common.util.EList list = org.eclipse.emf.common.util.ECollections.newBasicEList();&#xA;&#xA;        if (pc.getRowActionButtonGroup() != null) {&#xA;            list.addAll(((java.util.Collection&lt;hu.blackbelt.judo.meta.ui.Button>) pc.getRowActionButtonGroup().getButtons())&#xA;                    .stream()&#xA;                    .map(t -> t.getActionDefinition())&#xA;                    .collect(java.util.stream.Collectors.&lt;hu.blackbelt.judo.meta.ui.ActionDefinition>toList()));&#xA;        }&#xA;        return org.eclipse.emf.common.util.ECollections.newBasicEList(list&#xA;                .stream()&#xA;                .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;                .iterator());&#xA;"/>
