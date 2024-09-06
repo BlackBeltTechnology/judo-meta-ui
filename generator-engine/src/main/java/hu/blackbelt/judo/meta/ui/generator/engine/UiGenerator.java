@@ -183,46 +183,55 @@ public class UiGenerator {
                     if (templateEvaulator.getFactoryExpression() != null) {
                         processingList = templateEvaulator.getFactoryExpressionResultOrValue(generatorTemplate, actorType, Collection.class);
                     }
-                    for (Object element : templateEvaulator.getFactoryExpressionResultOrValue(generatorTemplate, processingList, Collection.class)) {
-                        tasks.add(CompletableFuture.supplyAsync(() -> {
-                            StandardEvaluationContext templateContext = defaultSpringELContextProvider.apply(element);
-                            templateContext.setVariable(APPLICATION, actorType);
+                    if (processingList == null) {
+                        log.warn("Factory expression is defined, but returns null - " + generatorTemplate.toString());
+                    } else {
+                        for (Object element : processingList) {
+                            tasks.add(CompletableFuture.supplyAsync(() -> {
+                                StandardEvaluationContext templateContext = defaultSpringELContextProvider.apply(element);
+                                templateContext.setVariable(APPLICATION, actorType);
 
-                            Context.Builder contextBuilder = defaultHandlebarsContextBuilder.apply(element)
-                                    .combine(APPLICATION, actorType);
+                                Context.Builder contextBuilder = defaultHandlebarsContextBuilder.apply(element)
+                                        .combine(APPLICATION, actorType);
 
-                            callBindContextForTypeIfCan(parameter.getGeneratorContext(), StandardEvaluationContext.class, templateContext);
-                            callBindContextForTypeIfCan(parameter.getGeneratorContext(), Map.class, parameter.getExtraContextVariables().get());
+                                callBindContextForTypeIfCan(parameter.getGeneratorContext(), StandardEvaluationContext.class, templateContext);
+                                callBindContextForTypeIfCan(parameter.getGeneratorContext(), Map.class, parameter.getExtraContextVariables().get());
 
-                            generatorTemplate.evalToContextBuilder(templateEvaulator, contextBuilder, templateContext);
-                            GeneratedFile generatedFile = generateFile(parameter.getGeneratorContext(), templateContext, templateEvaulator, generatorTemplate, contextBuilder, log);
-                            result.getGeneratedByDiscriminator().get(actorType).add(generatedFile);
-                            return generatedFile;
-                        }));
+                                generatorTemplate.evalToContextBuilder(templateEvaulator, contextBuilder, templateContext);
+                                GeneratedFile generatedFile = generateFile(parameter.getGeneratorContext(), templateContext, templateEvaulator, generatorTemplate, contextBuilder, log);
+                                result.getGeneratedByDiscriminator().get(actorType).add(generatedFile);
+                                return generatedFile;
+                            }));
+                        }
                     }
                 });
             } else {
                 evaluationContext.setVariable(TEMPLATE, generatorTemplate);
-                Set<?> iterableCollection = new HashSet<>(List.of(generatorTemplate));
-
+                Collection<?> processingList = new HashSet<>(Collections.singletonList(generatorTemplate));
                 if (templateEvaulator.getTemplate() != null) {
-                    iterableCollection = new HashSet<>(Collections.singletonList(uiModel));
+                    processingList = new HashSet<>(Collections.singletonList(uiModel));
                 }
+                if (templateEvaulator.getFactoryExpression() != null) {
+                    processingList = templateEvaulator.getFactoryExpressionResultOrValue(generatorTemplate, uiModel, Collection.class);
+                }
+                if (processingList == null) {
+                    log.warn("Factory expression is defined, but returns null - " + generatorTemplate.toString());
+                } else {
+                    for (Object element : processingList) {
+                        tasks.add(CompletableFuture.supplyAsync(() -> {
 
-                for (Object element : templateEvaulator.getFactoryExpressionResultOrValue(generatorTemplate, iterableCollection, Collection.class)) {
-                    tasks.add(CompletableFuture.supplyAsync(() -> {
+                            StandardEvaluationContext templateContext = defaultSpringELContextProvider.apply(element);
+                            Context.Builder contextBuilder = defaultHandlebarsContextBuilder.apply(element);
 
-                        StandardEvaluationContext templateContext = defaultSpringELContextProvider.apply(element);
-                        Context.Builder contextBuilder = defaultHandlebarsContextBuilder.apply(element);
+                            callBindContextForTypeIfCan(parameter.getGeneratorContext(), StandardEvaluationContext.class, templateContext);
+                            callBindContextForTypeIfCan(parameter.getGeneratorContext(), Map.class, parameter.getExtraContextVariables().get());
 
-                        callBindContextForTypeIfCan(parameter.getGeneratorContext(), StandardEvaluationContext.class, templateContext);
-                        callBindContextForTypeIfCan(parameter.getGeneratorContext(), Map.class, parameter.getExtraContextVariables().get());
-
-                        generatorTemplate.evalToContextBuilder(templateEvaulator, contextBuilder, evaluationContext);
-                        GeneratedFile generatedFile = generateFile(parameter.getGeneratorContext(), templateContext, templateEvaulator, generatorTemplate, contextBuilder, log);
-                        result.getGenerated().add(generatedFile);
-                        return generatedFile;
-                    }));
+                            generatorTemplate.evalToContextBuilder(templateEvaulator, contextBuilder, evaluationContext);
+                            GeneratedFile generatedFile = generateFile(parameter.getGeneratorContext(), templateContext, templateEvaulator, generatorTemplate, contextBuilder, log);
+                            result.getGenerated().add(generatedFile);
+                            return generatedFile;
+                        }));
+                    }
                 }
             }
         });
