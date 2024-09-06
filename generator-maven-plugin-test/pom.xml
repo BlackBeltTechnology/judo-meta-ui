@@ -66,7 +66,7 @@
                                 <artifactId>${project.artifactId}</artifactId>
                                 <version>${project.version}</version>
                                 <projectPostfix>-custom</projectPostfix>
-                                <languages></languages>
+                                <languages>hu,en</languages>
                             </templateParameters>
                         </configuration>
                     </execution>

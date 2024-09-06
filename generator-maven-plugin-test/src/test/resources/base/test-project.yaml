@@ -13,3 +13,15 @@ templates:
     pathExpression: "#pathName(#application.name) + '/applicationToDelete'"
     templateName: test1/applicationToDelete.hbs
     applicationBased: true
+
+  - name: baseFactory
+    factoryExpression: "#stringListFactory"
+    pathExpression: "#self + '.baseFactory'"
+    templateName: test1/baseFactory.hbs
+    applicationBased: false
+
+  - name: language
+    factoryExpression: "#languages"
+    pathExpression: "#pathName(#application.name) + '/lang_' + #self + '.properties'"
+    templateName: test1/language.hbs
+    applicationBased: true
