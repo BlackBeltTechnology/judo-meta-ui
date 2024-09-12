@@ -2027,7 +2027,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#//data"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_JuvwcO9qEeqiIJk6qP4yTQ" name="action diagram" repPath="#_JunNkO9qEeqiIJk6qP4yTQ" changeId="1726074081348">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_JuvwcO9qEeqiIJk6qP4yTQ" name="action diagram" repPath="#_JunNkO9qEeqiIJk6qP4yTQ" changeId="1726145676831">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -26830,9 +26830,9 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_MYAjaHBfEe-J4MVAAJ0J9w" name="getInlineCreateRowAction() : Boolean" tooltipText="getInlineCreateRowAction() : Boolean">
-        <target xmi:type="ecore:EOperation" href="model/ui.ecore#//ActionDefinition/getInlineCreateRowAction"/>
-        <semanticElements xmi:type="ecore:EOperation" href="model/ui.ecore#//ActionDefinition/getInlineCreateRowAction"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_MYAjaHBfEe-J4MVAAJ0J9w" name="getIsInlineCreateRowAction() : Boolean" tooltipText="getIsInlineCreateRowAction() : Boolean">
+        <target xmi:type="ecore:EOperation" href="model/ui.ecore#//ActionDefinition/getIsInlineCreateRowAction"/>
+        <semanticElements xmi:type="ecore:EOperation" href="model/ui.ecore#//ActionDefinition/getIsInlineCreateRowAction"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_MYAjaXBfEe-J4MVAAJ0J9w" labelAlignment="LEFT">
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
         </ownedStyle>
@@ -27809,9 +27809,9 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_X8QCt3BfEe-J4MVAAJ0J9w" name="getInlineCreateRowAction() : Boolean" tooltipText="getInlineCreateRowAction() : Boolean">
-        <target xmi:type="ecore:EOperation" href="model/ui.ecore#//Action/getInlineCreateRowAction"/>
-        <semanticElements xmi:type="ecore:EOperation" href="model/ui.ecore#//Action/getInlineCreateRowAction"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_X8QCt3BfEe-J4MVAAJ0J9w" name="getIsInlineCreateRowAction() : Boolean" tooltipText="getIsInlineCreateRowAction() : Boolean">
+        <target xmi:type="ecore:EOperation" href="model/ui.ecore#//Action/getIsInlineCreateRowAction"/>
+        <semanticElements xmi:type="ecore:EOperation" href="model/ui.ecore#//Action/getIsInlineCreateRowAction"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_X8QCuHBfEe-J4MVAAJ0J9w" labelAlignment="LEFT">
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
         </ownedStyle>
