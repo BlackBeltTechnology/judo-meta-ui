@@ -24,17 +24,22 @@ import hu.blackbelt.judo.meta.ui.generator.engine.UiGenerator;
 import hu.blackbelt.judo.meta.ui.generator.engine.UiGeneratorParameter;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
+
+import java.util.List;
 
 @Mojo(name = "synchronizeGitignore",
         defaultPhase = LifecyclePhase.PROCESS_RESOURCES,
         requiresDependencyResolution = ResolutionScope.COMPILE,
         threadSafe = true)
 public class UiProjectSynchronizeGitignoreMojo extends AbstractUiProjectMojo {
+    @Parameter(name = "ignoredFiles", property = "ignoredFiles", defaultValue = "")
+    protected List<String> ignoredFiles;
 
     @Override
     public void performExecutionOnUiParameters(UiGeneratorParameter.UiGeneratorParameterBuilder parameter) throws Exception {
-        UiGenerator.synchronizeGitignoreInDirectory(parameter);
+        UiGenerator.synchronizeGitignoreInDirectory(parameter, ignoredFiles);
     }
 
 }
