@@ -292,11 +292,11 @@ public class UiGenerator {
         ModelGenerator.cleanGeneratedFromChecksumInDirectory(genericParams, applications);
     }
 
-    public static void synchronizeGitignoreInDirectory(UiGeneratorParameter.UiGeneratorParameterBuilder builder) throws Exception {
-        synchronizeGitignoreInDirectory(builder.build());
+    public static void synchronizeGitignoreInDirectory(UiGeneratorParameter.UiGeneratorParameterBuilder builder, Collection<String> ignoredFiles) throws Exception {
+        synchronizeGitignoreInDirectory(builder.build(), ignoredFiles);
     }
 
-    public static void synchronizeGitignoreInDirectory(UiGeneratorParameter parameter) throws Exception {
+    public static void synchronizeGitignoreInDirectory(UiGeneratorParameter parameter, Collection<String> ignoredFiles) throws Exception {
 
         GeneratorParameter<Application> genericParams = mapUiParameters(parameter);
 
@@ -309,7 +309,7 @@ public class UiGenerator {
                 .filter(genericParams.getDiscriminatorPredicate())
                 .collect(Collectors.toSet());
 
-        ModelGenerator.synchronizeGitignoreInDirectory(genericParams, applications);
+        ModelGenerator.synchronizeGitignoreInDirectory(genericParams, applications, (f) -> ignoredFiles.contains(f));
     }
 
     public static void recalculateChecksumForDirectory(UiGeneratorParameter parameter) throws Exception {
