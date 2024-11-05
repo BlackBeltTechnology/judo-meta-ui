@@ -88,6 +88,7 @@ public class UiEpsilonValidator {
                                 .log(log)
                                 .name("UI")
                                 .validateModel(false)
+                                .useCache(true)
                                 .resource(uiModel.getResource())
                                 .build()))
                 .injectContexts(contextValues)
