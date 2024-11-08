@@ -46,7 +46,7 @@ public class UiEpsilonValidator {
                                    UiModel uiModel,
                                    URI scriptRoot) throws ScriptExecutionException, URISyntaxException, UiValidationException
     {
-        validateUi(log, uiModel, scriptRoot, false, emptyList(), emptyList());
+        validateUi(log, uiModel, scriptRoot, false, emptyList(), emptyList(), false);
     }
 
     public static void validateUi(Logger log,
@@ -55,7 +55,7 @@ public class UiEpsilonValidator {
                                   boolean ignoreRootElementValidation
                                   ) throws ScriptExecutionException, URISyntaxException, UiValidationException
     {
-        validateUi(log, uiModel, scriptRoot, ignoreRootElementValidation, emptyList(), emptyList());
+        validateUi(log, uiModel, scriptRoot, ignoreRootElementValidation, emptyList(), emptyList(), false);
     }
 
     public static void validateUi(Logger log,
@@ -64,7 +64,7 @@ public class UiEpsilonValidator {
                                   Collection<String> expectedErrors,
                                   Collection<String> expectedWarnings) throws ScriptExecutionException, URISyntaxException, UiValidationException
     {
-        validateUi(log, uiModel, scriptRoot, false, expectedErrors, expectedWarnings);
+        validateUi(log, uiModel, scriptRoot, false, expectedErrors, expectedWarnings, false);
 
     }
 
@@ -73,7 +73,7 @@ public class UiEpsilonValidator {
                                    URI scriptRoot,
                                    boolean ignoreRootElementValidation,
                                    Collection<String> expectedErrors,
-                                   Collection<String> expectedWarnings) throws ScriptExecutionException, URISyntaxException, UiValidationException
+                                   Collection<String> expectedWarnings, boolean useCache) throws ScriptExecutionException, URISyntaxException, UiValidationException
     {
     	Map<String, Object> contextValues = new HashMap<>();
     	contextValues.put("uiUtils", new UiUtils());
@@ -88,7 +88,7 @@ public class UiEpsilonValidator {
                                 .log(log)
                                 .name("UI")
                                 .validateModel(false)
-                                .useCache(true)
+                                .useCache(useCache)
                                 .resource(uiModel.getResource())
                                 .build()))
                 .injectContexts(contextValues)
