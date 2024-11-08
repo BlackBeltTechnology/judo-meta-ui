@@ -745,6 +745,7 @@
   <eClassifiers xsi:type="ecore:EEnum" name="TableRepresentation">
     <eLiterals name="TABLE"/>
     <eLiterals name="TAG" value="1"/>
+    <eLiterals name="CARD" value="2"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AutocompleteAddActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="InlineCreateRowActionDefinition" eSuperTypes="#//ActionDefinition"/>
