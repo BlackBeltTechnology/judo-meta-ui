@@ -268,6 +268,7 @@
     <genClasses ecoreClass="ui.ecore#//TextArea">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/maxLength"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/lines"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TextArea/countCharacters"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//NumericInput">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NumericInput/scale"/>
