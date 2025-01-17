@@ -127,6 +127,7 @@
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/sourceId"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NamedElement/annotations"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getSeparator" body="return &quot;::&quot;;"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getFQName" body="if (this.eContainer() != null &amp;&amp; (this.eContainer instanceof NamedElement))&#xA;     return ((NamedElement)this.eContainer()).getFQName() + this.getSeparator() + this.getName();&#xA;else&#xA;&#x9;return this.getName();"/>
       <genOperations ecoreOperation="ui.ecore#//NamedElement/getOwner" body="return (NamedElement) this.eContainer();"/>
@@ -312,6 +313,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/title"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/backgroundImage"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Application/supportGuestAccess"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Application/availableAnnotations"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getTables" body="return  org.eclipse.emf.common.util.ECollections.newBasicEList(this.getPageContainers().stream()&#xA;    .flatMap(p -> java.util.stream.StreamSupport.stream(java.util.Spliterators.spliteratorUnknownSize(p.eAllContents(), java.util.Spliterator.ORDERED), false)&#xA;    .filter(o -> hu.blackbelt.judo.meta.ui.Table.class.equals(o.eClass().getInstanceClass())))&#xA;    .map(d -> (hu.blackbelt.judo.meta.ui.Table) d)&#xA;    .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))    &#xA;    .collect(java.util.stream.Collectors.toList()));"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getRelationTypes" body="return org.eclipse.emf.common.util.ECollections.newBasicEList(this.getDataElements().stream()&#xA;        .filter(t -> t instanceof hu.blackbelt.judo.meta.ui.data.ClassType)&#xA;        .flatMap(t -> ((hu.blackbelt.judo.meta.ui.data.ClassType) t).getRelations().stream())&#xA;        .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
       <genOperations ecoreOperation="ui.ecore#//Application/getClassTypes" body="        return org.eclipse.emf.common.util.ECollections.newBasicEList(&#xA;                this.getDataElements().stream()&#xA;                        .filter(d -> d instanceof hu.blackbelt.judo.meta.ui.data.ClassType)&#xA;                        .map(d -> (hu.blackbelt.judo.meta.ui.data.ClassType) d)&#xA;                        .sorted(java.util.Comparator.comparing(hu.blackbelt.judo.meta.ui.NamedElement::getFQName))&#xA;                        .collect(java.util.stream.Collectors.toList()));&#xA;"/>
@@ -935,6 +937,9 @@
             ecoreFeature="ecore:EReference ui.ecore#//data/AccessBasedNavigation/accessRelation"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference ui.ecore#//data/AccessBasedNavigation/pageDefinition"/>
+      </genClasses>
+      <genClasses ecoreClass="ui.ecore#//data/Annotation">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//data/Annotation/name"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>
