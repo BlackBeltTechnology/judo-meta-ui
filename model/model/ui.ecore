@@ -376,6 +376,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="preFetchActionDefinition"
         eType="#//ActionDefinition" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="relationName" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="tooltipText" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ActionDefinition" abstract="true" eSuperTypes="#//NamedElement">
     <eOperations name="getIsAddAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>

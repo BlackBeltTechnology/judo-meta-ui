@@ -346,6 +346,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/confirmation"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//Button/preFetchActionDefinition"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Button/relationName"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Button/tooltipText"/>
       <genOperations ecoreOperation="ui.ecore#//Button/isCustomButton" body="return this.getActionDefinition() != null &amp;&amp; hu.blackbelt.judo.meta.ui.CustomActionDefinition.class.equals(this.getActionDefinition().eClass().getInstanceClass());"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//ActionDefinition">
