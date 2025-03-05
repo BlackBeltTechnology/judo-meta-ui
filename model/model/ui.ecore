@@ -340,6 +340,8 @@
         eType="#//NavigationItem" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="hiddenBy" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="openViewInDialog" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+        defaultValueLiteral="false"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PasswordInput" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxLength" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
@@ -478,6 +480,8 @@
     <eOperations name="getOperationParameterType" eType="#//data/OperationParameterType"/>
     <eOperations name="getIsOperationParameterType" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="dataElement" eType="#//data/DataElement"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="openViewInDialog" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+        defaultValueLiteral="false"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="OpenPageActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="EnumerationCombo" eSuperTypes="#//Input">
