@@ -530,6 +530,12 @@
   <eClassifiers xsi:type="ecore:EClass" name="FilterActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="Filter" eSuperTypes="#//VisualElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="alwaysShown" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        defaultValueLiteral="false"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="range" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        defaultValueLiteral="false"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="multiValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        defaultValueLiteral="false"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="LabeledElement" abstract="true">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
