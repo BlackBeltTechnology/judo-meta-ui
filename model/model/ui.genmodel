@@ -504,6 +504,9 @@
     <genClasses ecoreClass="ui.ecore#//FilterActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//Filter">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Filter/attributeType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Filter/alwaysShown"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Filter/range"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Filter/multiValue"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//LabeledElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/label"/>
