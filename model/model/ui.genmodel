@@ -124,6 +124,17 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//TableRepresentation/TAG"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//TableRepresentation/CARD"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//FilterOperationType">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//FilterOperationType/EQUAL"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//FilterOperationType/NOT_EQUAL"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//FilterOperationType/IS_EMPTY"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//FilterOperationType/IS_NOT_EMPTY"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//FilterOperationType/LESS"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//FilterOperationType/LESS_OR_EQUAL"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//FilterOperationType/GREATER"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//FilterOperationType/GREATER_OR_EQUAL"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//FilterOperationType/LIKE"/>
+    </genEnums>
     <genClasses ecoreClass="ui.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NamedElement/sourceId"/>
@@ -504,6 +515,10 @@
     <genClasses ecoreClass="ui.ecore#//FilterActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//Filter">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Filter/attributeType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Filter/alwaysShown"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Filter/range"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Filter/multiValue"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Filter/defaultOperation"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//LabeledElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//LabeledElement/label"/>
