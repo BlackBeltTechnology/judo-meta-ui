@@ -536,6 +536,7 @@
         defaultValueLiteral="false"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="multiValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
         defaultValueLiteral="false"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultOperation" eType="#//FilterOperationType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="LabeledElement" abstract="true">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
@@ -765,6 +766,17 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AutocompleteAddActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="InlineCreateRowActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EEnum" name="FilterOperationType">
+    <eLiterals name="EQUAL"/>
+    <eLiterals name="NOT_EQUAL" value="1"/>
+    <eLiterals name="IS_EMPTY" value="2"/>
+    <eLiterals name="IS_NOT_EMPTY" value="3"/>
+    <eLiterals name="LESS" value="4"/>
+    <eLiterals name="LESS_OR_EQUAL" value="5"/>
+    <eLiterals name="GREATER" value="6"/>
+    <eLiterals name="GREATER_OR_EQUAL" value="7"/>
+    <eLiterals name="LIKE" value="8"/>
+  </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassType" eSuperTypes="#//data/DataElement">
