@@ -328,6 +328,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/items"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//NavigationItem/target"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NavigationItem/hiddenBy"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//NavigationItem/openViewInDialog"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//PasswordInput">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//PasswordInput/maxLength"/>
@@ -467,6 +468,7 @@
     <genClasses ecoreClass="ui.ecore#//UnsetActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//ReferenceTypedVisualElement">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ReferenceTypedVisualElement/dataElement"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ReferenceTypedVisualElement/openViewInDialog"/>
       <genOperations ecoreOperation="ui.ecore#//ReferenceTypedVisualElement/getRelationType"
           body="if (this.getDataElement() instanceof hu.blackbelt.judo.meta.ui.data.RelationType) {&#xA;&#x9;return (hu.blackbelt.judo.meta.ui.data.RelationType) this.getDataElement();&#xA;} else {&#xA;&#x9;return null;&#xA;}"/>
       <genOperations ecoreOperation="ui.ecore#//ReferenceTypedVisualElement/getIsRelationType"
