@@ -657,6 +657,9 @@
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//AutocompleteAddActionDefinition"/>
     <genClasses ecoreClass="ui.ecore#//InlineCreateRowActionDefinition"/>
+    <genClasses ecoreClass="ui.ecore#//EnumerationToggleButtonbar">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference ui.ecore#//EnumerationToggleButtonbar/options"/>
+    </genClasses>
     <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.ui" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
         childCreationExtenders="true" fileExtensions="ui-data" ecorePackage="ui.ecore#//data">
