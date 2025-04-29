@@ -254,7 +254,7 @@
         defaultValueLiteral="1"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="countCharacters" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="NumericInput" eSuperTypes="#//Input">
+  <eClassifiers xsi:type="ecore:EClass" name="NumericInput" eSuperTypes="#//Input #//InputValueConstraint">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="scale" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="precision" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="formatValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
@@ -344,8 +344,8 @@
   <eClassifiers xsi:type="ecore:EClass" name="PasswordInput" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxLength" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="DateInput" eSuperTypes="#//Input"/>
-  <eClassifiers xsi:type="ecore:EClass" name="DateTimeInput" eSuperTypes="#//Input">
+  <eClassifiers xsi:type="ecore:EClass" name="DateInput" eSuperTypes="#//Input #//InputValueConstraint"/>
+  <eClassifiers xsi:type="ecore:EClass" name="DateTimeInput" eSuperTypes="#//Input #//InputValueConstraint">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="baseUnit" eType="#//DurationUnit"
         defaultValueLiteral="SECOND"/>
   </eClassifiers>
@@ -587,7 +587,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="featuredActions" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int" defaultValueLiteral="0"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="TimeInput" eSuperTypes="#//Input">
+  <eClassifiers xsi:type="ecore:EClass" name="TimeInput" eSuperTypes="#//Input #//InputValueConstraint">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="baseUnit" eType="#//DurationUnit"
         defaultValueLiteral="SECOND"/>
   </eClassifiers>
@@ -766,6 +766,10 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AutocompleteAddActionDefinition" eSuperTypes="#//ActionDefinition"/>
   <eClassifiers xsi:type="ecore:EClass" name="InlineCreateRowActionDefinition" eSuperTypes="#//ActionDefinition"/>
+  <eClassifiers xsi:type="ecore:EClass" name="InputValueConstraint">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="minValueBy" eType="#//data/AttributeType"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="maxValueBy" eType="#//data/AttributeType"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="EnumerationToggleButtonbar" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EReference" name="options" lowerBound="1"
         upperBound="-1" eType="#//Option" containment="true"/>
