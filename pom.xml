@@ -85,7 +85,7 @@
 		<maven.compiler.source>21</maven.compiler.source>
 		<maven.compiler.target>21</maven.compiler.target>
 
-		<tycho-version>4.0.9</tycho-version>
+		<tycho-version>4.0.13</tycho-version>
 		<jackson-version>2.17.2</jackson-version>
 
 		<emf-genmodel-generator-version>1.1.1.20250601_200006_4860bd0d_feature_JNG_6310_UpdateEpsilon</emf-genmodel-generator-version>
@@ -105,6 +105,7 @@
 		<!-- Pax exam dependencies -->
 		<karaf-version>4.4.7</karaf-version>
 		<cxf-version>3.4.4</cxf-version>
+		<spring-version>6.2.7</spring-version>
 
 		<osgi-utils-version>1.1.1.20250601_204920_01dd6d46_feature_JNG_6310_UpdateEpsilon</osgi-utils-version>
 		<karaf-features-version>2.0.2.20250601_200046_ae1bb67d_feature_JNG_6310_UpdateEpsilon</karaf-features-version>
@@ -326,7 +327,7 @@
 					<groupId>org.apache.felix</groupId>
 					<artifactId>maven-bundle-plugin</artifactId>
 					<extensions>true</extensions>
-					<version>5.1.8</version>
+					<version>6.0.0</version>
 					<configuration>
 						<obrRepository>NONE</obrRepository>
 						<instructions>
@@ -891,7 +892,7 @@
 					<plugin>
 						<groupId>org.simplify4u.plugins</groupId>
 						<artifactId>sign-maven-plugin</artifactId>
-						<version>1.0.1</version>
+						<version>1.1.0</version>
 						<executions>
 							<execution>
 								<goals>
