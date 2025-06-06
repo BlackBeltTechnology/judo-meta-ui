@@ -288,7 +288,6 @@
         <details key="documentation" value=""/>
       </eAnnotations>
     </eStructuralFeatures>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isMenu" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Application" eSuperTypes="#//NamedElement">
     <eOperations name="getTables" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EEList"/>
@@ -335,6 +334,8 @@
   <eClassifiers xsi:type="ecore:EClass" name="NavigationController" eSuperTypes="#//NamedElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
         eType="#//NavigationItem" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
+        eType="#//Action" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationItem" eSuperTypes="#//NamedElement #//LabeledElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
