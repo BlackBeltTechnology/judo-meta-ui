@@ -1,7 +1,9 @@
 context UI!ui::Action {
 
     constraint ActionContainerSameWithActionDefinition {
-        check: self.eContainer.container == self?.actionDefinition?.eContainer or self.eContainer.container == self?.actionDefinition?.eContainer?.getPageContainer()
+        check: self.eContainer.isKindOf(UI!ui::NavigationController) or
+        (self.eContainer.isKindOf(UI!ui::PageDefinition) and
+        (self.eContainer.container == self?.actionDefinition?.eContainer or self.eContainer.container == self?.actionDefinition?.eContainer?.getPageContainer()))
         message: "Page Container of action ID: " + self.getId() + 
         	" Name: " + self.getFQName() + " have to match with the referenced actionDefinition's page container. (" + 
         	self.eContainer.container?.name + " -- " + self?.actionDefinition?.eContainer?.getPageContainer()?.name + ")"
