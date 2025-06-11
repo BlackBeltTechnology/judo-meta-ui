@@ -423,7 +423,6 @@
     <eOperations name="getIsRowOpenPageAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsAutocompleteAddAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eOperations name="getIsInlineCreateRowAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
-    <eOperations name="getIsMenuAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isTransient" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
         defaultValueLiteral="false"/>
@@ -665,6 +664,8 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="targetPageDefinition" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="targetDataElement" eType="#//data/DataElement"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="ownerDataElement" eType="#//data/DataElement"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isMenuAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+        defaultValueLiteral="false"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AttributeBased" abstract="true">
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
@@ -789,10 +790,6 @@
     <eLiterals name="GREATER" value="6"/>
     <eLiterals name="GREATER_OR_EQUAL" value="7"/>
     <eLiterals name="LIKE" value="8"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="MenuActionDefinition" eSuperTypes="#//ActionDefinition">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="operation" lowerBound="1"
-        eType="#//data/OperationType"/>
   </eClassifiers>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/ui/data" nsPrefix="data">
     <eClassifiers xsi:type="ecore:EClass" name="DataElement" abstract="true" eSuperTypes="#//NamedElement"/>
