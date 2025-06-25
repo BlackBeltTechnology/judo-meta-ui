@@ -334,12 +334,16 @@
   <eClassifiers xsi:type="ecore:EClass" name="NavigationController" eSuperTypes="#//NamedElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
         eType="#//NavigationItem" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
+        eType="#//Action" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NavigationItem" eSuperTypes="#//NamedElement #//LabeledElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
         eType="#//NavigationItem" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="hiddenBy" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actionDefinition" eType="#//ActionDefinition"
+        containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PasswordInput" eSuperTypes="#//Input">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxLength" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int"/>
@@ -660,6 +664,8 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="targetPageDefinition" eType="#//PageDefinition"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="targetDataElement" eType="#//data/DataElement"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="ownerDataElement" eType="#//data/DataElement"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isMenuAction" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+        defaultValueLiteral="false"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AttributeBased" abstract="true">
     <eStructuralFeatures xsi:type="ecore:EReference" name="attributeType" eType="#//data/AttributeType"/>
