@@ -64,20 +64,10 @@ public class UiValidationTest {
         try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
             // TODO JNG-3508
             // uiModel.saveUiModel(uiSaveArgumentsBuilder().file(new File("target/test-classes", uiModel.getName() + "-ui.model")));
-            UiEpsilonValidator.validateUi(bufferedLog,
+            UiValidator.validateUi(bufferedLog,
                     uiModel,
-                    UiEpsilonValidator.calculateUiValidationScriptURI(),
                     expectedErrors,
                     expectedWarnings);
-        } catch (EvlScriptExecutionException ex) {
-            log.error("EVL failed", ex);
-            log.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
-            log.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
-            log.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
-            log.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
-            log.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
-            log.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
-            throw ex;
         }
     }
 
