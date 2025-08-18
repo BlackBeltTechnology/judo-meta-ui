@@ -45,7 +45,7 @@ public class UiUtilTest {
             bufferedLog.info("UI diagnostics: " + uiModel.getDiagnosticsAsString());
             Assertions.assertTrue(uiModel.isValid());
             UiValidator.validateUi(bufferedLog, uiModel,
-                    Collections.emptyList(), Collections.emptyList());
+                    Collections.emptyList(), Collections.emptyList(), false);
         }
     }
 

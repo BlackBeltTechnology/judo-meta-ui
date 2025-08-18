@@ -1,6 +1,5 @@
 package hu.blackbelt.judo.meta.ui.runtime;
 
-import org.eclipse.emf.ecore.resource.Resource;
 import org.slf4j.Logger;
 
 import java.util.*;
@@ -97,13 +96,19 @@ public class UiValidator {
         validate(log, expectedErrors, expectedWarnings, errors, warnings);
     }
 
-    public static void validateUi(Logger log, UiModel uiModel, Collection<String> expectedErrors, Collection<String> expectedWarnings) throws UiValidationException, UiModel.UiValidationException {
+    public static void validateUi(Logger log, UiModel uiModel) throws UiValidationException, UiModel.UiValidationException {
+        validateUi(log, uiModel, null, null, false);
+    }
+
+    public static void validateUi(Logger log, UiModel uiModel, boolean ignoreRootElementValidation) throws UiValidationException, UiModel.UiValidationException {
+        validateUi(log, uiModel, null, null, true);
+    }
+
+    public static void validateUi(Logger log, UiModel uiModel, Collection<String> expectedErrors, Collection<String> expectedWarnings, boolean ignoreRootElementValidation) throws UiValidationException, UiModel.UiValidationException {
         UiValidatorExecutor uiValidatorExecutor = ReflectiveUiValidatorFactory.createExecutor("hu.blackbelt.judo.meta.ui.runtime.UiEpsilonValidatorExecutor", () -> {
             validateUiInJava(log, uiModel, expectedErrors, expectedWarnings);
         });
-        uiValidatorExecutor.setSource(log, uiModel, false);
+        uiValidatorExecutor.setSource(log, uiModel, ignoreRootElementValidation);
         uiValidatorExecutor.execute(expectedErrors, expectedWarnings);
-
-
     }
 }

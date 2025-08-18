@@ -67,7 +67,7 @@ public class UiValidationTest {
             UiValidator.validateUi(bufferedLog,
                     uiModel,
                     expectedErrors,
-                    expectedWarnings);
+                    expectedWarnings, false);
         }
     }
 
