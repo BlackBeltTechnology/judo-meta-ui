@@ -20,9 +20,6 @@ package hu.blackbelt.judo.meta.ui.runtime;
  * #L%
  */
 
-import org.slf4j.Logger;
-import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.ui.*;
 import hu.blackbelt.judo.meta.ui.data.*;
 import lombok.extern.slf4j.Slf4j;
@@ -30,6 +27,7 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.*;
 
+import java.io.IOException;
 import java.util.Collections;
 
 import static hu.blackbelt.judo.meta.ui.data.util.builder.DataBuilders.*;
@@ -42,16 +40,12 @@ public class UiUtilTest {
     private final String createdSourceModelName = "urn:Ui.model";
     private UiModel uiModel;
 
-    private void validateModel() throws Exception {
+    private void validateModel() throws IOException, UiValidationException, UiModel.UiValidationException {
         try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
             bufferedLog.info("UI diagnostics: " + uiModel.getDiagnosticsAsString());
             Assertions.assertTrue(uiModel.isValid());
-            UiEpsilonValidator.validateUi(bufferedLog, uiModel, UiEpsilonValidator.calculateUiValidationScriptURI(),
+            UiValidator.validateUi(bufferedLog, uiModel,
                     Collections.emptyList(), Collections.emptyList());
-        } catch (EvlScriptExecutionException ex) {
-            log.error("EVL failed", ex);
-            log.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
-            log.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
         }
     }
 
