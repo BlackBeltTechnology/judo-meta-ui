@@ -539,6 +539,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/formatValue"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/sortPrecedence"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Column/representsRelation"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Column/representationOfRelation"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//ButtonGroup">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ButtonGroup/buttons"/>

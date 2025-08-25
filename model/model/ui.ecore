@@ -568,6 +568,8 @@
         <details key="documentation" value="In certain source models we support inline single aggregations for columns, In such cases we transform a derived column for the representation, and we add a  reference to the actual data relation which we can use to extend e.g. the mask to contain signed ids for nested relations.&#xA;"/>
       </eAnnotations>
     </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="representationOfRelation"
+        eType="#//data/AttributeType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="Sort">
     <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
