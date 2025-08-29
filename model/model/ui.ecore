@@ -1048,6 +1048,7 @@
       <eLiterals name="REFRESH"/>
       <eLiterals name="UPDATE" value="1"/>
       <eLiterals name="DELETE" value="2"/>
+      <eLiterals name="VALIDATE_INPUT" value="3"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TimeType" eSuperTypes="#//data/DataType"/>
     <eClassifiers xsi:type="ecore:EClass" name="AccessBasedNavigation">

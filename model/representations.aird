@@ -2019,7 +2019,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#/"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_jRRDcdTGEeqL4vnJuIAR0A" name="data diagram" repPath="#_jRPOQNTGEeqL4vnJuIAR0A" changeId="1749220410422">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_jRRDcdTGEeqL4vnJuIAR0A" name="data diagram" repPath="#_jRPOQNTGEeqL4vnJuIAR0A" changeId="1756473211469">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="model/ui.ecore#//data"/>
       </ownedRepresentationDescriptors>
@@ -21139,6 +21139,10 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_dCmUcSBPEeyvuNANYsHQ1g" fontName="Ubuntu" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_dCmUciBPEeyvuNANYsHQ1g"/>
             </children>
+            <children xmi:type="notation:Node" xmi:id="_8jiXEITZEfCHKqv1gY2zlA" type="3010" element="_8e7j4ITZEfCHKqv1gY2zlA">
+              <styles xmi:type="notation:FontStyle" xmi:id="_8jiXEYTZEfCHKqv1gY2zlA" fontName=".AppleSystemUIFont" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_8jiXEoTZEfCHKqv1gY2zlA"/>
+            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_dClGVSBPEeyvuNANYsHQ1g"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_dClGViBPEeyvuNANYsHQ1g"/>
           </children>
@@ -23893,6 +23897,14 @@
         <target xmi:type="ecore:EEnumLiteral" href="model/ui.ecore#//data/OperationTargetBehaviourType/DELETE"/>
         <semanticElements xmi:type="ecore:EEnumLiteral" href="model/ui.ecore#//data/OperationTargetBehaviourType/DELETE"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_dCe_tCBPEeyvuNANYsHQ1g" labelAlignment="LEFT">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EEnum']/@subNodeMappings[name='EC%20EEnumLiteral']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EEnum']/@subNodeMappings[name='EC%20EEnumLiteral']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_8e7j4ITZEfCHKqv1gY2zlA" name="VALIDATE_INPUT" tooltipText="">
+        <target xmi:type="ecore:EEnumLiteral" href="model/ui.ecore#//data/OperationTargetBehaviourType/VALIDATE_INPUT"/>
+        <semanticElements xmi:type="ecore:EEnumLiteral" href="model/ui.ecore#//data/OperationTargetBehaviourType/VALIDATE_INPUT"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_8e7j4YTZEfCHKqv1gY2zlA" labelAlignment="LEFT">
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EEnum']/@subNodeMappings[name='EC%20EEnumLiteral']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EEnum']/@subNodeMappings[name='EC%20EEnumLiteral']"/>
