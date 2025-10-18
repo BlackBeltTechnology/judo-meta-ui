@@ -23,6 +23,10 @@
       <pluginExecutionFilter>
         <goals>
           <goal>generate</goal>
+          <goal>synchronizeGitignore</goal>
+          <goal>resetChecksum</goal>
+          <goal>checksum</goal>
+          <goal>clean</goal>
         </goals>
       </pluginExecutionFilter>
         <action>
