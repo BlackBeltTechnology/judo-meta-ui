@@ -2,13 +2,13 @@
 	<modelVersion>4.0.0</modelVersion>
 
     <groupId>hu.blackbelt.judo.meta</groupId>
-    <artifactId>hu.blackbelt.judo.meta.ui</artifactId>
+    <artifactId>hu.blackbelt.judo.meta.rdbms</artifactId>
 	<packaging>pom</packaging>
-    <version>${revision}</version>
+	<version>${revision}</version>
 
-	<name>Judo :: Ui :: Model</name>
+	<name>JUDO :: Rdbms :: Model</name>
 
-	<description>Judo Ui Model Parent</description>
+	<description>JUDO Rdbms Model Parent</description>
 
 	<url>http://github.com/${project-repositoryId}</url>
 
@@ -33,44 +33,29 @@
 	</licenses>
 
 	<developers>
-        <developer>
-            <id>borcsokj</id>
-            <name>Börcsök József</name>
-            <email>jozsef.borcsok@blackbelt.hu</email>
-            <url>https://github.com/borcsokj</url>
-            <organization>BlackBelt Technology</organization>
-            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
-        </developer>
-        <developer>
-            <id>robson</id>
-            <name>Róbert Csákány</name>
-            <email>robert.csakany@blackbelt.hu</email>
-            <url>https://github.com/robertcsakany</url>
-            <organization>BlackBelt Technology</organization>
-            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
-        </developer>
 		<developer>
-			<id>noherczeg</id>
-			<name>Norbert Herczeg</name>
-			<email>norbert.herczeg@blackbelt.hu</email>
-			<url>https://github.com/noherczeg</url>
+			<id>robson</id>
+			<name>Róbert Csákány</name>
+			<email>robert.csakany@blackbelt.hu</email>
+			<url>https://github.com/robertcsakany</url>
 			<organization>BlackBelt Technology</organization>
-			<organizationUrl>https://www.blackbelt.hu</organizationUrl>
+			<organizationUrl>http://www.blackbelt.hu</organizationUrl>
 		</developer>
-    </developers>
+	</developers>
 
 	<properties>
-	    <revision>1.1.0-SNAPSHOT</revision>
-        <qualifier>-SNAPSHOT</qualifier>
 		<maven>3.9.4</maven>
-        <project-shortname>judo-meta-ui</project-shortname>
-        <project-repositoryId>BlackBeltTechnology/judo-meta-ui</project-repositoryId>
+		<revision>1.0.2-SNAPSHOT</revision>
+        <qualifier>-SNAPSHOT</qualifier>
+        <project-shortname>judo-meta-rdbms</project-shortname>
+        <project-repositoryId>BlackBeltTechnology/judo-meta-rdbms</project-repositoryId>
         <osgi-default-import>
             org.osgi.framework;version="[1.8,2.0)",
             !lombok,
             javax.annotation;version="[1.0,2)",
             org.slf4j;version="[1.6,3)",
 			org.eclipse.emf.common.notify;version="[2.30,3)",
+			org.eclipse.emf.common.notify.impl;version="[2.30,3)",
 			org.eclipse.emf.common.util;version="[2.30,3)",
 			org.eclipse.emf.ecore;version="[2.21,3)",
 			org.eclipse.emf.ecore.plugin;version="[2.21,3)",
@@ -81,7 +66,6 @@
 		</osgi-default-import>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-
 		<timestamp>${maven.build.timestamp}</timestamp>
 		<maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
 
@@ -92,14 +76,11 @@
 
 		<maven.compiler.source>21</maven.compiler.source>
 		<maven.compiler.target>21</maven.compiler.target>
-
 		<tycho-version>4.0.13</tycho-version>
-		<jackson-version>2.17.2</jackson-version>
 
-		<emf-genmodel-generator-version>1.1.1.20250605_190907_e367833f_develop</emf-genmodel-generator-version>
-		<judo-genmodel-generator-version>1.1.2.20250606_070133_196de678_develop</judo-genmodel-generator-version>
+		<emf-genmodel-generator-version>1.1.1.20251205_144303_04125fa3_develop</emf-genmodel-generator-version>
+		<judo-genmodel-generator-version>1.1.2.20251205_154407_83ad88a7_develop</judo-genmodel-generator-version>
 		<judo-epp-common-version>4.35.0.20250605_190936_39ca7ff3_develop</judo-epp-common-version>
-		<judo-generator-commons-version>1.0.0.20250605_191430_179b355a_develop</judo-generator-commons-version>
 
 		<xtext-version>2.39.0</xtext-version>
 		<emf-mwe2-launch-version>2.13.0</emf-mwe2-launch-version>
@@ -113,7 +94,6 @@
 		<!-- Pax exam dependencies -->
 		<karaf-version>4.4.7</karaf-version>
 		<cxf-version>3.4.4</cxf-version>
-		<spring-version>6.2.7</spring-version>
 
 		<osgi-utils-version>1.1.1.20251022_091331_32e8ad08_develop</osgi-utils-version>
 		<karaf-features-version>2.0.2.20251022_061140_127091e3_develop</karaf-features-version>
@@ -132,7 +112,13 @@
 		<sonar.language>java</sonar.language>
 		<sonar.java.source>${java.version}</sonar.java.source>
 		<jacoco.version>0.8.12</jacoco.version>
+
+		<!-- Zeta validation framework -->
+		<judo-zeta-version>1.0.0.20260107_002619_f839417a_feature_JNG_6349_AddZetaValidatiob</judo-zeta-version>
+
+		<judo-cli-api-version>1.0.0.20260108_122217_1b5b40eb_develop</judo-cli-api-version>
 	</properties>
+
 
 	<repositories>
 		<repository>
@@ -170,7 +156,7 @@
 				<extensions>true</extensions>
 			</plugin>
 
-			<plugin>
+            <plugin>
 				<groupId>org.eclipse.tycho</groupId>
 				<artifactId>target-platform-configuration</artifactId>
 				<version>${tycho-version}</version>
@@ -207,34 +193,34 @@
 			</plugin>
 
 			<plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>flatten-maven-plugin</artifactId>
-                <version>1.3.0</version>
-                <configuration>
-                    <updatePomFile>true</updatePomFile>
-                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>flatten-maven-plugin</artifactId>
+				<version>1.3.0</version>
+				<configuration>
+					<updatePomFile>true</updatePomFile>
+					<flattenMode>resolveCiFriendliesOnly</flattenMode>
 					<pomElements>
 						<dependencies>flatten</dependencies>
 						<repositories>flatten</repositories>
 					</pomElements>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>flatten</id>
-                        <phase>process-resources</phase>
-                        <goals>
-                            <goal>flatten</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>flatten.clean</id>
-                        <phase>clean</phase>
-                        <goals>
-                            <goal>clean</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
+				</configuration>
+				<executions>
+					<execution>
+						<id>flatten</id>
+						<phase>process-resources</phase>
+						<goals>
+							<goal>flatten</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>flatten.clean</id>
+						<phase>clean</phase>
+						<goals>
+							<goal>clean</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
 
 			<plugin>
 				<groupId>org.jacoco</groupId>
@@ -258,15 +244,13 @@
 					</execution>
 				</executions>
 			</plugin>
-
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-javadoc-plugin</artifactId>
 				<version>3.4.1</version>
 				<configuration>
-					<source>11</source>
+					<source>8</source>
 					<detectJavaApiLink>false</detectJavaApiLink>
-					<sourcepath>${project.basedir}/target/delombok</sourcepath>
 					<tags>
 						<tag>
 							<name>model</name>
@@ -306,14 +290,14 @@
 			<plugins>
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-resources-plugin</artifactId>
-					<version>3.3.0</version>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>3.10.1</version>
 				</plugin>
 
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-compiler-plugin</artifactId>
-					<version>3.10.1</version>
+					<artifactId>maven-resources-plugin</artifactId>
+					<version>3.3.0</version>
 				</plugin>
 
 				<plugin>
@@ -330,24 +314,26 @@
 					<!-- <configuration> <deployAtEnd>true</deployAtEnd> </configuration> -->
 				</plugin>
 
-
 				<plugin>
-					<groupId>org.apache.felix</groupId>
-					<artifactId>maven-bundle-plugin</artifactId>
-					<extensions>true</extensions>
-					<version>6.0.0</version>
+					<groupId>org.projectlombok</groupId>
+					<artifactId>lombok-maven-plugin</artifactId>
+					<version>1.18.24.0</version>
 					<configuration>
-						<obrRepository>NONE</obrRepository>
-						<instructions>
-							<Import-Package>
-								${osgi-default-import},
-								*
-							</Import-Package>
-						</instructions>
+						<sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+						<outputDirectory>${project.basedir}/target/delombok</outputDirectory>
+						<addOutputDirectory>false</addOutputDirectory>
 					</configuration>
+					<executions>
+						<execution>
+							<phase>generate-sources</phase>
+							<goals>
+								<goal>delombok</goal>
+							</goals>
+						</execution>
+					</executions>
 				</plugin>
 
-				<!--This plugin's configuration is used to store Eclipse m2e settings 
+				<!--This plugin's configuration is used to store Eclipse m2e settings
 					only. It has no influence on the Maven build itself. -->
 				<plugin>
 					<groupId>org.eclipse.m2e</groupId>
@@ -356,25 +342,25 @@
 					<configuration>
 						<lifecycleMappingMetadata>
 							<pluginExecutions>
-                                <pluginExecution>
-                                    <pluginExecutionFilter>
-                                        <groupId>
-                                            com.google.code.maven-replacer-plugin
-                                        </groupId>
-                                        <artifactId>
-                                            replacer
-                                        </artifactId>
-                                        <versionRange>
-                                            [1.5.3,)
-                                        </versionRange>
-                                        <goals>
-                                            <goal>replace</goal>
-                                        </goals>
-                                    </pluginExecutionFilter>
-                                    <action>
-                                        <ignore />
-                                    </action>
-                                </pluginExecution>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											com.google.code.maven-replacer-plugin
+										</groupId>
+										<artifactId>
+											replacer
+										</artifactId>
+										<versionRange>
+											[1.5.3,)
+										</versionRange>
+										<goals>
+											<goal>replace</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore />
+									</action>
+								</pluginExecution>
 								<pluginExecution>
 									<pluginExecutionFilter>
 										<groupId>
@@ -532,83 +518,83 @@
 										<ignore />
 									</action>
 								</pluginExecution>
-                                <pluginExecution>
-                                    <pluginExecutionFilter>
-                                        <groupId>
-                                            de.smartics.maven.plugin
-                                        </groupId>
-                                        <artifactId>
-                                            buildmetadata-maven-plugin
-                                        </artifactId>
-                                        <versionRange>
-                                            [1,)
-                                        </versionRange>
-                                        <goals>
-                                            <goal>provide-buildmetadata</goal>
-                                        </goals>
-                                    </pluginExecutionFilter>
-                                    <action>
-                                        <ignore />
-                                    </action>
-                                </pluginExecution>
-                                
-                                <pluginExecution>
-                                    <pluginExecutionFilter>
-                                        <groupId>
-                                            org.codehaus.mojo
-                                        </groupId>
-                                        <artifactId>
-                                            properties-maven-plugin
-                                        </artifactId>
-                                        <versionRange>
-                                            [1,)
-                                        </versionRange>
-                                        <goals>
-                                            <goal>read-project-properties</goal>
-                                        </goals>
-                                    </pluginExecutionFilter>
-                                    <action>
-                                        <ignore />
-                                    </action>
-                                </pluginExecution>
-                                <pluginExecution>
-                                	<pluginExecutionFilter>
-                                		<groupId>
-                                			org.eclipse.tycho
-                                		</groupId>
-                                		<artifactId>
-                                			target-platform-configuration
-                                		</artifactId>
-                                		<versionRange>
-                                			[2.4.0,)
-                                		</versionRange>
-                                		<goals>
-                                			<goal>target-platform</goal>
-                                		</goals>
-                                	</pluginExecutionFilter>
-                                	<action>
-                                		<ignore />
-                                	</action>
-                                </pluginExecution>
-                                <pluginExecution>
-                                	<pluginExecutionFilter>
-                                		<groupId>
-                                			org.codehaus.mojo
-                                		</groupId>
-                                		<artifactId>
-                                			flatten-maven-plugin
-                                		</artifactId>
-                                		<versionRange>
-                                			[1.1.0,)
-                                		</versionRange>
-                                		<goals>
-                                			<goal>flatten</goal>
-                                		</goals>
-                                	</pluginExecutionFilter>
-                                	<action>
-                                		<ignore />
-                                	</action>
-                                </pluginExecution>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											de.smartics.maven.plugin
+										</groupId>
+										<artifactId>
+											buildmetadata-maven-plugin
+										</artifactId>
+										<versionRange>
+											[1,)
+										</versionRange>
+										<goals>
+											<goal>provide-buildmetadata</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore />
+									</action>
+								</pluginExecution>
+
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											org.codehaus.mojo
+										</groupId>
+										<artifactId>
+											properties-maven-plugin
+										</artifactId>
+										<versionRange>
+											[1,)
+										</versionRange>
+										<goals>
+											<goal>read-project-properties</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore />
+									</action>
+								</pluginExecution>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											org.eclipse.tycho
+										</groupId>
+										<artifactId>
+											target-platform-configuration
+										</artifactId>
+										<versionRange>
+											[2.4.0,)
+										</versionRange>
+										<goals>
+											<goal>target-platform</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore />
+									</action>
+								</pluginExecution>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											org.codehaus.mojo
+										</groupId>
+										<artifactId>
+											flatten-maven-plugin
+										</artifactId>
+										<versionRange>
+											[1.1.0,)
+										</versionRange>
+										<goals>
+											<goal>flatten</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore />
+									</action>
+								</pluginExecution>
 							</pluginExecutions>
 						</lifecycleMappingMetadata>
 					</configuration>
@@ -726,26 +712,6 @@
 						</argLine>
 					</configuration>
 				</plugin>
-
-				<plugin>
-					<groupId>org.projectlombok</groupId>
-					<artifactId>lombok-maven-plugin</artifactId>
-					<version>1.18.24.0</version>
-					<configuration>
-						<sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
-						<outputDirectory>${project.basedir}/target/delombok</outputDirectory>
-						<addOutputDirectory>false</addOutputDirectory>
-					</configuration>
-					<executions>
-						<execution>
-							<phase>generate-sources</phase>
-							<goals>
-								<goal>delombok</goal>
-							</goals>
-						</execution>
-					</executions>
-				</plugin>
-
 			</plugins>
 		</pluginManagement>
 	</build>
@@ -758,18 +724,12 @@
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
+
 			<dependency>
 				<groupId>hu.blackbelt.judo.meta</groupId>
-				<artifactId>hu.blackbelt.judo.meta.ui.model</artifactId>
+				<artifactId>hu.blackbelt.judo.meta.rdbms.model</artifactId>
 				<version>${project.version}</version>
 			</dependency>
-			<dependency>
-				<groupId>hu.blackbelt.judo.meta</groupId>
-				<artifactId>hu.blackbelt.judo.meta.ui.osgi</artifactId>
-				<version>${project.version}</version>
-			</dependency>
-
-
 			<dependency>
 				<groupId>hu.blackbelt.osgi.utils</groupId>
 				<artifactId>osgi-api</artifactId>
@@ -793,7 +753,6 @@
 				<groupId>org.slf4j</groupId>
 				<artifactId>slf4j-api</artifactId>
 				<version>${slf4j-version}</version>
-				<scope>provided</scope>
 			</dependency>
 			<dependency>
 				<groupId>org.slf4j</groupId>
@@ -807,14 +766,25 @@
 				<version>${logback-version}</version>
 			</dependency>
 
+			<!-- Zeta validation framework -->
 			<dependency>
-				<groupId>hu.blackbelt.judo.generator</groupId>
-				<artifactId>judo-generator-commons</artifactId>
-				<version>${judo-generator-commons-version}</version>
+				<groupId>hu.blackbelt.judo.zeta</groupId>
+				<artifactId>hu.blackbelt.judo.zeta.annotations</artifactId>
+				<version>${judo-zeta-version}</version>
 			</dependency>
-
+			<dependency>
+				<groupId>hu.blackbelt.judo.zeta</groupId>
+				<artifactId>hu.blackbelt.judo.zeta.common</artifactId>
+				<version>${judo-zeta-version}</version>
+			</dependency>
+			<dependency>
+				<groupId>hu.blackbelt.judo.zeta</groupId>
+				<artifactId>hu.blackbelt.judo.zeta.validation-core</artifactId>
+				<version>${judo-zeta-version}</version>
+			</dependency>
 		</dependencies>
 	</dependencyManagement>
+
 	<dependencies>
 		<dependency>
 			<groupId>ch.qos.logback</groupId>
@@ -832,29 +802,29 @@
 			<version>2.41.0</version>
 		</dependency>
 		<dependency>
-            <groupId>org.osgi</groupId>
-            <artifactId>osgi.core</artifactId>
-            <version>7.0.0</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.osgi</groupId>
-            <artifactId>osgi.cmpn</artifactId>
-            <version>7.0.0</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.osgi</groupId>
-            <artifactId>osgi.annotation</artifactId>
-            <version>7.0.0</version>
-            <scope>provided</scope>
-        </dependency>
+			<groupId>org.osgi</groupId>
+			<artifactId>osgi.core</artifactId>
+			<version>7.0.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.osgi</groupId>
+			<artifactId>osgi.cmpn</artifactId>
+			<version>7.0.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.osgi</groupId>
+			<artifactId>osgi.annotation</artifactId>
+			<version>7.0.0</version>
+			<scope>provided</scope>
+		</dependency>
 
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <version>${lombok-version}</version>
-        </dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>${lombok-version}</version>
+		</dependency>
 
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
@@ -862,13 +832,14 @@
 			<version>5.9.1</version>
 			<scope>test</scope>
 		</dependency>
-        <dependency>
-            <groupId>com.jcabi</groupId>
-            <artifactId>jcabi-log</artifactId>
-            <version>0.22.0</version>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
+
+		<dependency>
+			<groupId>com.jcabi</groupId>
+			<artifactId>jcabi-log</artifactId>
+			<version>0.22.0</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
 
 
 	<profiles>
@@ -885,9 +856,6 @@
                 <module>model-test</module>
                 <module>osgi</module>
 				<module>osgi-itest</module>
-				<module>generator-engine</module>
-				<module>generator-maven-plugin</module>
-				<module>generator-maven-plugin-test</module>
                 <module>feature</module>
                 <module>site</module>
             </modules>
@@ -913,7 +881,7 @@
 			</build>
 		</profile>
 
-        <profile>
+		<profile>
 			<id>release-dummy</id>
 			<distributionManagement>
 				<snapshotRepository>
@@ -944,7 +912,7 @@
 		</profile>
 
 		<profile>
-            <id>release-central</id>
+			<id>release-central</id>
 			<build>
 				<plugins>
 					<plugin>
@@ -1127,5 +1095,5 @@
 			</build>
 		</profile>
 
-	</profiles>
+    </profiles>
 </project>
