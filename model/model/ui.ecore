@@ -590,6 +590,8 @@
         eType="#//Button" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="featuredActions" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int" defaultValueLiteral="0"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subGroups" upperBound="-1"
+        eType="#//ButtonGroup" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="TimeInput" eSuperTypes="#//Input #//InputValueConstraint">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="baseUnit" eType="#//DurationUnit"
