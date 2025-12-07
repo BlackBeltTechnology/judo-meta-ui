@@ -2,6 +2,8 @@
 
 This skill helps create Zeta validation rules and tests for judo-meta-ui EMF models.
 
+**IMPORTANT: Always use constants for constraint names, critique names, guard method names, and satisfies constraint references. Never use string literals directly in annotations or ValidationResult calls.**
+
 ## When to Use
 
 Use this skill when the user asks to:
@@ -10,6 +12,19 @@ Use this skill when the user asks to:
 - Write validation tests
 - Migrate EVL validation to Java
 - Document validation rules
+
+## Constants Naming Convention
+
+Always define constants for all names used in annotations and validation results:
+
+| Type | Constant Prefix | Example EVL Name | Constant Name |
+|------|-----------------|------------------|---------------|
+| Constraint | `CONSTRAINT_` | `ButtonHasLabelOrIcon` | `CONSTRAINT_BUTTON_HAS_LABEL_OR_ICON` |
+| Critique | `CRITIQUE_` | `ElementShouldHaveDescription` | `CRITIQUE_ELEMENT_SHOULD_HAVE_DESCRIPTION` |
+| Guard | `GUARD_` | `isInTable` | `GUARD_IS_IN_TABLE` |
+| Satisfies | Use referenced `CONSTRAINT_` | `HasName` | `CONSTRAINT_HAS_NAME` |
+
+**Conversion rule:** PascalCase → UPPER_SNAKE_CASE
 
 ## Project Structure
 
@@ -77,8 +92,11 @@ import hu.blackbelt.judo.zeta.validation.core.ValidationRule;
 @ValidationContext(YourType.class)
 public class YourTypeValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_YOUR_CONSTRAINT_NAME = "YourConstraintName";
+
     @Constraint(
-        name = "YourConstraintName",
+        name = CONSTRAINT_YOUR_CONSTRAINT_NAME,
         message = "Error message"
     )
     public ValidationRule yourConstraintName() {
@@ -91,7 +109,7 @@ public class YourTypeValidations {
             
             String fqName = ctx.call(self, "getFQName");
             return ValidationResult.fail(
-                "YourConstraintName",
+                CONSTRAINT_YOUR_CONSTRAINT_NAME,
                 "Message for " + fqName,
                 Severity.ERROR,
                 self
@@ -156,7 +174,7 @@ void testYourConstraintName(ValidatorType type) throws Exception {
     uiModel.addContent(app);
 
     runValidation(
-            ImmutableList.of("YourConstraintName"),
+            ImmutableList.of(YourTypeValidations.CONSTRAINT_YOUR_CONSTRAINT_NAME),
             ImmutableList.of()
     );
 }
@@ -171,60 +189,221 @@ Create/update `docs/validation/your-type.md`.
 | Annotation | Purpose | Example |
 |------------|---------|---------|
 | `@ValidationContext` | Element type for validator | `@ValidationContext(Button.class)` |
-| `@Constraint` | Error-level rule | `@Constraint(name = "...", message = "...")` |
-| `@Critique` | Warning-level rule | `@Critique(name = "...", message = "...")` |
-| `@Guard` | Conditional execution | `@Guard(method = "guardMethodName")` |
-| `@Satisfies` | Rule dependency | `@Satisfies(constraints = {"OtherRule"})` |
+| `@Constraint` | Error-level rule | `@Constraint(name = CONSTRAINT_NAME, message = "...")` |
+| `@Critique` | Warning-level rule | `@Critique(name = CRITIQUE_NAME, message = "...")` |
+| `@Guard` | Conditional execution | `@Guard(method = GUARD_METHOD_NAME)` |
+| `@Satisfies` | Rule dependency | `@Satisfies(constraints = {CONSTRAINT_OTHER_RULE})` |
 
 ## Common Patterns
 
 ### Label or Icon Required
 ```java
-String label = self.getLabel();
-boolean hasLabel = label != null && !label.trim().isEmpty();
-boolean hasIcon = self.getIcon() != null;
-return (hasLabel || hasIcon) ? ValidationResult.pass() : ValidationResult.fail(...);
+public static final String CONSTRAINT_ELEMENT_HAS_LABEL_OR_ICON = "ElementHasLabelOrIcon";
+
+@Constraint(
+    name = CONSTRAINT_ELEMENT_HAS_LABEL_OR_ICON,
+    message = "Element must have label or icon"
+)
+public ValidationRule elementHasLabelOrIcon() {
+    return (element, ctx) -> {
+        MyElement self = (MyElement) element;
+        
+        String label = self.getLabel();
+        boolean hasLabel = label != null && !label.trim().isEmpty();
+        boolean hasIcon = self.getIcon() != null;
+        
+        if (hasLabel || hasIcon) {
+            return ValidationResult.pass();
+        }
+        
+        String fqName = ctx.call(self, "getFQName");
+        return ValidationResult.fail(
+            CONSTRAINT_ELEMENT_HAS_LABEL_OR_ICON,
+            "Element " + fqName + " must have label or icon.",
+            Severity.ERROR,
+            self
+        );
+    };
+}
 ```
 
 ### Required Property
 ```java
-return self.getProperty() != null ? ValidationResult.pass() : ValidationResult.fail(...);
+public static final String CONSTRAINT_ELEMENT_HAS_PROPERTY = "ElementHasProperty";
+
+@Constraint(
+    name = CONSTRAINT_ELEMENT_HAS_PROPERTY,
+    message = "Element must have property defined"
+)
+public ValidationRule elementHasProperty() {
+    return (element, ctx) -> {
+        MyElement self = (MyElement) element;
+        
+        if (self.getProperty() != null) {
+            return ValidationResult.pass();
+        }
+        
+        String fqName = ctx.call(self, "getFQName");
+        return ValidationResult.fail(
+            CONSTRAINT_ELEMENT_HAS_PROPERTY,
+            "Element " + fqName + " must have property defined.",
+            Severity.ERROR,
+            self
+        );
+    };
+}
 ```
 
 ### Guarded (Conditional)
 ```java
-@Guard(method = "isInTable")
-public ValidationRule rule() { ... }
+public static final String CONSTRAINT_COLUMN_HAS_LABEL = "ColumnHasLabel";
+public static final String GUARD_IS_IN_TABLE = "isInTable";
 
-public boolean isInTable(EObject element, ValidationContext ctx) {
+@Constraint(
+    name = CONSTRAINT_COLUMN_HAS_LABEL,
+    message = "Column must have label"
+)
+@Guard(method = GUARD_IS_IN_TABLE)
+public ValidationRule columnHasLabel() {
+    return (element, ctx) -> {
+        // Only runs when guard returns true
+        Column self = (Column) element;
+        // ... validation logic
+    };
+}
+
+public boolean isInTable(EObject element, hu.blackbelt.judo.zeta.validation.core.ValidationContext ctx) {
     return element.eContainer() instanceof Table;
+}
+```
+
+### With Dependencies (@Satisfies)
+```java
+public static final String CONSTRAINT_HAS_NAME = "HasName";
+public static final String CONSTRAINT_NAME_IS_UNIQUE = "NameIsUnique";
+
+@Constraint(
+    name = CONSTRAINT_HAS_NAME,
+    message = "Element must have name"
+)
+public ValidationRule hasName() {
+    return (element, ctx) -> {
+        // ... check name exists
+    };
+}
+
+@Constraint(
+    name = CONSTRAINT_NAME_IS_UNIQUE,
+    message = "Name must be unique"
+)
+@Satisfies(constraints = {CONSTRAINT_HAS_NAME})
+public ValidationRule nameIsUnique() {
+    return (element, ctx) -> {
+        // Safe - hasName already passed
+        // ... check uniqueness
+    };
 }
 ```
 
 ### Uniqueness Check
 ```java
-for (EObject sibling : self.eContainer().eContents()) {
-    if (sibling != self && sibling instanceof NamedElement) {
-        if (((NamedElement) sibling).getName().equalsIgnoreCase(self.getName())) {
-            return ValidationResult.fail(...);
+public static final String CONSTRAINT_NAMED_ELEMENT_IS_UNIQUE = "NamedElementIsUnique";
+
+@Constraint(
+    name = CONSTRAINT_NAMED_ELEMENT_IS_UNIQUE,
+    message = "Named element must be unique in container"
+)
+public ValidationRule namedElementIsUnique() {
+    return (element, ctx) -> {
+        NamedElement self = (NamedElement) element;
+        
+        if (self.eContainer() == null || self.getName() == null) {
+            return ValidationResult.pass();
         }
-    }
+        
+        String selfNameLower = self.getName().toLowerCase();
+        
+        for (EObject sibling : self.eContainer().eContents()) {
+            if (sibling == self) continue;
+            if (sibling instanceof NamedElement) {
+                NamedElement other = (NamedElement) sibling;
+                if (other.getName() != null && 
+                    other.getName().toLowerCase().equals(selfNameLower)) {
+                    return ValidationResult.fail(
+                        CONSTRAINT_NAMED_ELEMENT_IS_UNIQUE,
+                        "Duplicate name: " + self.getName(),
+                        Severity.ERROR,
+                        self
+                    );
+                }
+            }
+        }
+        return ValidationResult.pass();
+    };
 }
-return ValidationResult.pass();
+```
+
+### Warning (Critique)
+```java
+public static final String CRITIQUE_ELEMENT_SHOULD_HAVE_DESCRIPTION = "ElementShouldHaveDescription";
+
+@Critique(
+    name = CRITIQUE_ELEMENT_SHOULD_HAVE_DESCRIPTION,
+    message = "Element should have description"
+)
+public ValidationRule elementShouldHaveDescription() {
+    return (element, ctx) -> {
+        MyElement self = (MyElement) element;
+        
+        if (self.getDescription() != null && !self.getDescription().isEmpty()) {
+            return ValidationResult.pass();
+        }
+        
+        String fqName = ctx.call(self, "getFQName");
+        return ValidationResult.warn(
+            CRITIQUE_ELEMENT_SHOULD_HAVE_DESCRIPTION,
+            "Element " + fqName + " should have description.",
+            self
+        );
+    };
+}
 ```
 
 ## Test Assertions
 
 ```java
-// Expect specific errors
-runValidation(ImmutableList.of("ConstraintName"), ImmutableList.of());
+// Expect specific errors (use constants)
+runValidation(
+    ImmutableList.of(ButtonValidations.CONSTRAINT_BUTTON_HAS_LABEL_OR_ICON),
+    ImmutableList.of()
+);
 
 // Expect no errors (valid model)
 runValidation(ImmutableList.of(), ImmutableList.of());
 
-// Expect warnings
-runValidation(ImmutableList.of(), ImmutableList.of("CritiqueName"));
+// Expect warnings (use constants)
+runValidation(
+    ImmutableList.of(),
+    ImmutableList.of(MyValidations.CRITIQUE_ELEMENT_SHOULD_HAVE_DESCRIPTION)
+);
 ```
+
+## Best Practices
+
+1. **Always use constants** - Define `public static final String` constants for all constraint names, critique names, guard method names
+2. **Use UPPER_SNAKE_CASE** - Convert PascalCase names to UPPER_SNAKE_CASE constants
+3. **Prefix appropriately** - Use `CONSTRAINT_`, `CRITIQUE_`, `GUARD_` prefixes
+4. **Reference constants in tests** - Import validation classes and use their constants
+5. **Match EVL names exactly** - The constant value must match the EVL constraint name
+
+## EVL Migration Quick Reference
+
+| EVL | Java with Constants |
+|-----|---------------------|
+| `constraint ButtonHasLabel { }` | `public static final String CONSTRAINT_BUTTON_HAS_LABEL = "ButtonHasLabel";`<br>`@Constraint(name = CONSTRAINT_BUTTON_HAS_LABEL, ...)` |
+| `critique ShouldHaveDesc { }` | `public static final String CRITIQUE_SHOULD_HAVE_DESC = "ShouldHaveDesc";`<br>`@Critique(name = CRITIQUE_SHOULD_HAVE_DESC, ...)` |
+| `guard: self.satisfies("HasName")` | `public static final String CONSTRAINT_HAS_NAME = "HasName";`<br>`@Satisfies(constraints = {CONSTRAINT_HAS_NAME})` |
+| `guard: self.isInTable()` | `public static final String GUARD_IS_IN_TABLE = "isInTable";`<br>`@Guard(method = GUARD_IS_IN_TABLE)` |
 
 ## References
 
