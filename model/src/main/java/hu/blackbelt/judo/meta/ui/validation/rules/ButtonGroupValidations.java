@@ -35,6 +35,9 @@ import hu.blackbelt.judo.zeta.validation.core.ValidationRule;
 @ValidationContext(ButtonGroup.class)
 public class ButtonGroupValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_BUTTON_GROUP_HAS_LABEL_OR_ICON = "ButtonGroupHasLabelOrIcon";
+
     /**
      * Constraint: ButtonGroupHasLabelOrIcon
      * 
@@ -42,7 +45,7 @@ public class ButtonGroupValidations {
      * <p>Check: has label or icon</p>
      */
     @Constraint(
-        name = "ButtonGroupHasLabelOrIcon",
+        name = CONSTRAINT_BUTTON_GROUP_HAS_LABEL_OR_ICON,
         message = "Button Group has hidden actions, so it must either have a label or an icon defined"
     )
     public ValidationRule buttonGroupHasLabelOrIcon() {
@@ -69,7 +72,7 @@ public class ButtonGroupValidations {
             
             String fqName = ctx.call(self, "getFQName");
             return ValidationResult.fail(
-                "ButtonGroupHasLabelOrIcon",
+                CONSTRAINT_BUTTON_GROUP_HAS_LABEL_OR_ICON,
                 "Button Group " + fqName + " has hidden actions, so it must either have a label or an icon defined.",
                 Severity.ERROR,
                 self

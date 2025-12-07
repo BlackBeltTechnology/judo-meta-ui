@@ -35,13 +35,16 @@ import hu.blackbelt.judo.zeta.validation.core.ValidationRule;
 @ValidationContext(NavigationItem.class)
 public class NavigationItemValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_NAVIGATION_ITEM_HAS_LABEL_OR_ICON = "NavigationItemHasLabelOrIcon";
+
     /**
      * Constraint: NavigationItemHasLabelOrIcon
      * 
      * <p>Check: has label or icon</p>
      */
     @Constraint(
-        name = "NavigationItemHasLabelOrIcon",
+        name = CONSTRAINT_NAVIGATION_ITEM_HAS_LABEL_OR_ICON,
         message = "Navigation item must either have a label or an icon"
     )
     public ValidationRule navigationItemHasLabelOrIcon() {
@@ -58,7 +61,7 @@ public class NavigationItemValidations {
             
             String fqName = ctx.call(self, "getFQName");
             return ValidationResult.fail(
-                "NavigationItemHasLabelOrIcon",
+                CONSTRAINT_NAVIGATION_ITEM_HAS_LABEL_OR_ICON,
                 "Navigation item " + fqName + " must either have a label or an icon.",
                 Severity.ERROR,
                 self

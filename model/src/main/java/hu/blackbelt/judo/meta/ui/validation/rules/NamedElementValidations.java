@@ -24,6 +24,7 @@ import hu.blackbelt.judo.meta.ui.Application;
 import hu.blackbelt.judo.meta.ui.NamedElement;
 import hu.blackbelt.judo.zeta.annotation.Constraint;
 import hu.blackbelt.judo.zeta.annotation.ValidationContext;
+import hu.blackbelt.judo.zeta.validation.core.Severity;
 import hu.blackbelt.judo.zeta.validation.core.ValidationResult;
 import hu.blackbelt.judo.zeta.validation.core.ValidationRule;
 import org.eclipse.emf.ecore.EObject;
@@ -36,6 +37,10 @@ import org.eclipse.emf.ecore.EObject;
 @ValidationContext(NamedElement.class)
 public class NamedElementValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_NAMED_ELEMENT_IS_UNIQUE_IN_ITS_CONTAINER = "NamedElementIsUniqueInItsContainer";
+    public static final String CONSTRAINT_NAMED_ELEMENT_HAVE_TO_BE_IN_APPLICATION = "NamedElementHaveToBeInApplication";
+
     /**
      * Constraint: NamedElementIsUniqueInItsContainer
      * 
@@ -43,7 +48,7 @@ public class NamedElementValidations {
      * <p>Check: no other NamedElement in container has the same name (case-insensitive)</p>
      */
     @Constraint(
-        name = "NamedElementIsUniqueInItsContainer",
+        name = CONSTRAINT_NAMED_ELEMENT_IS_UNIQUE_IN_ITS_CONTAINER,
         message = "Named element is not unique in its container"
     )
     public ValidationRule namedElementIsUniqueInItsContainer() {
@@ -73,9 +78,9 @@ public class NamedElementValidations {
                         String selfFQName = ctx.call(self, "getFQName");
                         String containerFQName = ctx.call((NamedElement) self.eContainer(), "getFQName");
                         return ValidationResult.fail(
-                            "NamedElementIsUniqueInItsContainer",
+                            CONSTRAINT_NAMED_ELEMENT_IS_UNIQUE_IN_ITS_CONTAINER,
                             "Named element " + selfFQName + " is not unique in its container " + containerFQName,
-                            hu.blackbelt.judo.zeta.validation.core.Severity.ERROR,
+                            Severity.ERROR,
                             self
                         );
                     }
@@ -92,7 +97,7 @@ public class NamedElementValidations {
      * <p>Check: has container OR is Application</p>
      */
     @Constraint(
-        name = "NamedElementHaveToBeInApplication",
+        name = CONSTRAINT_NAMED_ELEMENT_HAVE_TO_BE_IN_APPLICATION,
         message = "Named element have to be presented in container"
     )
     public ValidationRule namedElementHaveToBeInApplication() {
@@ -105,9 +110,9 @@ public class NamedElementValidations {
             }
             
             return ValidationResult.fail(
-                "NamedElementHaveToBeInApplication",
+                CONSTRAINT_NAMED_ELEMENT_HAVE_TO_BE_IN_APPLICATION,
                 "Named element " + self.getName() + " have to be presented in container",
-                hu.blackbelt.judo.zeta.validation.core.Severity.ERROR,
+                Severity.ERROR,
                 self
             );
         };

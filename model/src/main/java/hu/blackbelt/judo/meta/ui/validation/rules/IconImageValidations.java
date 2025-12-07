@@ -35,13 +35,16 @@ import hu.blackbelt.judo.zeta.validation.core.ValidationRule;
 @ValidationContext(IconImage.class)
 public class IconImageValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_ICON_IMAGE_HAS_ICON = "IconImageHasIcon";
+
     /**
      * Constraint: IconImageHasIcon
      * 
      * <p>Check: has icon defined</p>
      */
     @Constraint(
-        name = "IconImageHasIcon",
+        name = CONSTRAINT_ICON_IMAGE_HAS_ICON,
         message = "Icon image must have an icon defined"
     )
     public ValidationRule iconImageHasIcon() {
@@ -54,7 +57,7 @@ public class IconImageValidations {
             
             String fqName = ctx.call(self, "getFQName");
             return ValidationResult.fail(
-                "IconImageHasIcon",
+                CONSTRAINT_ICON_IMAGE_HAS_ICON,
                 "Icon image " + fqName + " must have an icon defined.",
                 Severity.ERROR,
                 self

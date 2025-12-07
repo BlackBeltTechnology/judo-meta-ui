@@ -36,6 +36,9 @@ import hu.blackbelt.judo.zeta.validation.core.ValidationRule;
 @ValidationContext(Column.class)
 public class ColumnValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_COLUMN_HAS_LABEL = "ColumnHasLabel";
+
     /**
      * Constraint: ColumnHasLabel
      * 
@@ -43,7 +46,7 @@ public class ColumnValidations {
      * <p>Check: has label</p>
      */
     @Constraint(
-        name = "ColumnHasLabel",
+        name = CONSTRAINT_COLUMN_HAS_LABEL,
         message = "Column must have a label defined"
     )
     public ValidationRule columnHasLabel() {
@@ -64,7 +67,7 @@ public class ColumnValidations {
             
             String fqName = ctx.call(self, "getFQName");
             return ValidationResult.fail(
-                "ColumnHasLabel",
+                CONSTRAINT_COLUMN_HAS_LABEL,
                 "Column " + fqName + " must have a label defined.",
                 Severity.ERROR,
                 self
