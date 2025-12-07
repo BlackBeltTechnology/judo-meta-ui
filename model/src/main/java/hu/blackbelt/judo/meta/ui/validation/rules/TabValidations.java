@@ -37,13 +37,17 @@ import hu.blackbelt.judo.zeta.validation.core.ValidationRule;
 @ValidationContext(Tab.class)
 public class TabValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_TAB_ELEMENT_IS_FLEX = "TabElementIsFlex";
+    public static final String CONSTRAINT_TAB_ELEMENT_HAS_LABEL_OR_ICON = "TabElementHasLabelOrIcon";
+
     /**
      * Constraint: TabElementIsFlex
      * 
      * <p>Check: element is Flex type</p>
      */
     @Constraint(
-        name = "TabElementIsFlex",
+        name = CONSTRAINT_TAB_ELEMENT_IS_FLEX,
         message = "Element of tab must be of type Flex"
     )
     public ValidationRule tabElementIsFlex() {
@@ -57,7 +61,7 @@ public class TabValidations {
             }
             
             return ValidationResult.fail(
-                "TabElementIsFlex",
+                CONSTRAINT_TAB_ELEMENT_IS_FLEX,
                 "Element of tab " + self.getName() + " must be of type Flex.",
                 Severity.ERROR,
                 self
@@ -71,7 +75,7 @@ public class TabValidations {
      * <p>Check: element has label or icon</p>
      */
     @Constraint(
-        name = "TabElementHasLabelOrIcon",
+        name = CONSTRAINT_TAB_ELEMENT_HAS_LABEL_OR_ICON,
         message = "Tab group must either have a label or an icon"
     )
     public ValidationRule tabElementHasLabelOrIcon() {
@@ -93,7 +97,7 @@ public class TabValidations {
             
             String fqName = ctx.call(self, "getFQName");
             return ValidationResult.fail(
-                "TabElementHasLabelOrIcon",
+                CONSTRAINT_TAB_ELEMENT_HAS_LABEL_OR_ICON,
                 "Tab group " + fqName + " must either have a label or an icon.",
                 Severity.ERROR,
                 self

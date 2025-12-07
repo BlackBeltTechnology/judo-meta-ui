@@ -35,13 +35,16 @@ import hu.blackbelt.judo.zeta.validation.core.ValidationRule;
 @ValidationContext(Button.class)
 public class ButtonValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_BUTTON_HAS_LABEL_OR_ICON = "ButtonHasLabelOrIcon";
+
     /**
      * Constraint: ButtonHasLabelOrIcon
      * 
      * <p>Check: has label or icon</p>
      */
     @Constraint(
-        name = "ButtonHasLabelOrIcon",
+        name = CONSTRAINT_BUTTON_HAS_LABEL_OR_ICON,
         message = "Button must either have a label or an icon defined"
     )
     public ValidationRule buttonHasLabelOrIcon() {
@@ -58,7 +61,7 @@ public class ButtonValidations {
             
             String fqName = ctx.call(self, "getFQName");
             return ValidationResult.fail(
-                "ButtonHasLabelOrIcon",
+                CONSTRAINT_BUTTON_HAS_LABEL_OR_ICON,
                 "Button " + fqName + " must either have a label or an icon defined.",
                 Severity.ERROR,
                 self

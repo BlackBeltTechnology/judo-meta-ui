@@ -36,13 +36,16 @@ import org.eclipse.emf.ecore.EObject;
 @ValidationContext(Action.class)
 public class ActionValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_ACTION_CONTAINER_SAME_WITH_ACTION_DEFINITION = "ActionContainerSameWithActionDefinition";
+
     /**
      * Constraint: ActionContainerSameWithActionDefinition
      * 
      * <p>Check: action container must match actionDefinition's container</p>
      */
     @Constraint(
-        name = "ActionContainerSameWithActionDefinition",
+        name = CONSTRAINT_ACTION_CONTAINER_SAME_WITH_ACTION_DEFINITION,
         message = "Page Container of action must match with the referenced actionDefinition's page container"
     )
     public ValidationRule actionContainerSameWithActionDefinition() {
@@ -93,7 +96,7 @@ public class ActionValidations {
                     ? actionDefPageContainerIndirect.getName() : "<null>";
                 
                 return ValidationResult.fail(
-                    "ActionContainerSameWithActionDefinition",
+                    CONSTRAINT_ACTION_CONTAINER_SAME_WITH_ACTION_DEFINITION,
                     "Page Container of action ID: " + selfId + " Name: " + selfFQName + 
                     " have to match with the referenced actionDefinition's page container. (" +
                     pageContainerName + " -- " + actionDefPageContainerName + ")",
