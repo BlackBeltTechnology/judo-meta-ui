@@ -20,12 +20,10 @@ package hu.blackbelt.judo.meta.ui.osgi.itest;
  * #L%
  */
 
-import org.slf4j.Logger;
-import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.ui.runtime.UiModel;
+import hu.blackbelt.judo.meta.ui.validation.UiJavaValidator;
 import hu.blackbelt.osgi.utils.osgi.api.BundleTrackerManager;
 import lombok.extern.slf4j.Slf4j;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.ops4j.pax.exam.Configuration;
@@ -38,16 +36,15 @@ import org.osgi.framework.Constants;
 
 import javax.inject.Inject;
 import java.io.*;
-import java.net.MalformedURLException;
 
 import static hu.blackbelt.judo.meta.ui.osgi.itest.KarafFeatureProvider.karafConfig;
 import static hu.blackbelt.judo.meta.ui.osgi.itest.KarafFeatureProvider.testTargetDir;
+import static hu.blackbelt.judo.meta.ui.runtime.UiModel.LoadArguments.uiLoadArgumentsBuilder;
 import static org.ops4j.pax.exam.CoreOptions.*;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 import static org.ops4j.pax.tinybundles.core.TinyBundles.bundle;
 import static org.ops4j.pax.tinybundles.core.TinyBundles.withBnd;
 
-@Ignore
 @RunWith(PaxExam.class)
 @ExamReactorStrategy(PerClass.class)
 @Slf4j
@@ -65,7 +62,7 @@ public class UiModelLoadITest {
     UiModel uiModel;
 
     @Configuration
-    public Option[] config() throws FileNotFoundException, MalformedURLException {
+    public Option[] config() throws IOException, UiModel.UiValidationException {
 
         return combine(karafConfig(this.getClass()),
                 mavenBundle(maven()
@@ -75,28 +72,32 @@ public class UiModelLoadITest {
                 getProvisonModelBundle());
     }
 
-    public Option getProvisonModelBundle() throws FileNotFoundException {
+    public Option getProvisonModelBundle() throws IOException, UiModel.UiValidationException {
         return provision(
                 getUiModelBundle()
         );
     }
 
-    private InputStream getUiModelBundle() throws FileNotFoundException {
+    private InputStream getUiModelBundle() throws IOException, UiModel.UiValidationException {
+
+        UiModel uiModel = UiModel.loadUiModel(uiLoadArgumentsBuilder()
+                .name("northwind")
+                .file(new File(testTargetDir(getClass()).getAbsolutePath(), "northwind-ui.model"))
+                .build());
+
         return bundle()
                 .add( "model/" + uiModel.getName() + "-ui.model",
                         new FileInputStream(new File(testTargetDir(getClass()).getAbsolutePath(),  "northwind-ui.model")))
                 .set( Constants.BUNDLE_MANIFESTVERSION, "2")
                 .set( Constants.BUNDLE_SYMBOLICNAME, uiModel.getName() + "-ui" )
-                //set( Constants.IMPORT_PACKAGE, "meta/psm;version=\"" + getConfiguration(META_PSM_IMPORT_RANGE) +"\"")
                 .set( "Ui-Models", "name=" + uiModel.getName() + ";file=model/" + uiModel.getName() + "-ui.model")
                 .build( withBnd());
     }
 
     @Test
     public void testModelValidation() throws Exception {
-        try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
-            //validateUi(bufferedLog, uiModel, calculateUiValidationScriptURI());
-
-        }
+        // Use Zeta Java validation framework
+        UiJavaValidator.validateUi(log, uiModel, null, null);
+        log.info("UI model validation completed successfully using Zeta Java validator");
     }
 }
