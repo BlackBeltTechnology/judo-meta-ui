@@ -195,21 +195,11 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Judo Zeta validation framework -->
+        <!-- Model CLI API for implementing ModelSchema interface -->
         <dependency>
-            <groupId>hu.blackbelt.judo.zeta</groupId>
-            <artifactId>hu.blackbelt.judo.zeta.common</artifactId>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>hu.blackbelt.judo.zeta</groupId>
-            <artifactId>hu.blackbelt.judo.zeta.annotations</artifactId>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>hu.blackbelt.judo.zeta</groupId>
-            <artifactId>hu.blackbelt.judo.zeta.validation-core</artifactId>
-            <scope>provided</scope>
+            <groupId>hu.blackbelt.judo</groupId>
+            <artifactId>judo-model-cli-api</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
         </dependency>
     </dependencies>
 </project>
