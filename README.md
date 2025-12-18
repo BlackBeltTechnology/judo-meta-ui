@@ -1,8 +1,41 @@
-# UI Meta Model
+# judo-meta-ui
 
-It contains UI meta model.
+[![Build](https://github.com/BlackBeltTechnology/judo-meta-ui/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/BlackBeltTechnology/judo-meta-ui/actions/workflows/build.yml)
+
+## Introduction
+
+This repository contains the UI meta model for JUDO applications.
 
 It acts as an eclipse plugin with features and sites, can be used standalone and in standard OSGi (without eclipse).
+
+Used for generating frontend applications (React, etc.) from JUDO models. Describes UI components, pages, actions, and data bindings.
+
+## CLI Integration
+
+This metamodel provides generated CLI support classes for use with [judo-model-cli](https://github.com/BlackBeltTechnology/judo-model-cli):
+
+**Generated Classes** (in `model/src-gen/`):
+- `UiFqnResolverImpl` - Resolves fully qualified names for UI elements
+- `UiValidatorImpl` - Validates UI models via CLI
+- `UiModelSchema` - GraphQL schema for querying UI models
+
+**FQN Format**: `application.PageName` (e.g., `myapp.CustomerListPage`)
+
+**Example CLI Queries**:
+```bash
+# Count pages in UI model
+judo-model-cli -m model.ui graphql '{ ui { count(type: "PageDefinition") } }'
+
+# List actions
+judo-model-cli -m model.ui graphql '{ ui { list(type: "Action", limit: 10) { __fqn __type } } }'
+
+# Get specific page by FQN
+judo-model-cli -m model.ui graphql '{ ui { get(fqn: "myapp.CustomerListPage") { __fqn ... on PageDefinition { name } } } }'
+```
+
+## Context
+
+This project is a building block of the [judo-community](https://github.com/BlackBeltTechnology/judo-community) aggregator project. In order to better understand how this module fits into our ecosystem, please check the corresponding documentation!
 
 ## Modules
 
