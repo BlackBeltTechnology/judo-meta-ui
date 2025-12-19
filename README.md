@@ -12,12 +12,12 @@ Used for generating frontend applications (React, etc.) from JUDO models. Descri
 
 ## CLI Integration
 
-This metamodel provides generated CLI support classes for use with [judo-model-cli](https://github.com/BlackBeltTechnology/judo-model-cli):
+This metamodel provides CLI support classes for use with [judo-model-cli](https://github.com/BlackBeltTechnology/judo-model-cli):
 
-**Generated Classes** (in `model/src-gen/`):
-- `UiFqnResolverImpl` - Resolves fully qualified names for UI elements
-- `UiValidatorImpl` - Validates UI models via CLI
-- `UiModelSchema` - GraphQL schema for querying UI models
+**CLI Classes**:
+- `UiFqnResolverImpl` - Resolves fully qualified names for UI elements (hand-written)
+- `UiValidatorImpl` - Validates UI models via CLI (hand-written)
+- `UiModelSchema` - GraphQL schema for querying UI models (generated in `model/src-gen/`)
 
 **FQN Format**: `application.PageName` (e.g., `myapp.CustomerListPage`)
 
