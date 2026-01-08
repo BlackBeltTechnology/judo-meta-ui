@@ -24,6 +24,7 @@
 					<instructions>
 						<Export-Package>
                             hu.blackbelt.judo.meta.ui*;version=${project.version},
+                            !hu.blackbelt.judo.meta.ui.cli,
                             hu.blackbelt.epsilon.runtime.execution;resolution:=optional,
                             hu.blackbelt.epsilon.runtime.execution.api;resolution:=optional,
                             hu.blackbelt.epsilon.runtime.execution.contexts;resolution:=optional,
@@ -87,6 +88,6 @@
             <artifactId>osgi-api</artifactId>
             <scope>compile</scope>
         </dependency>
-    
+
 	</dependencies>
 </project>
