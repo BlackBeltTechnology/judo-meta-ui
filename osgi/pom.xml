@@ -5,27 +5,25 @@
 
 	<parent>
 		<groupId>hu.blackbelt.judo.meta</groupId>
-		<artifactId>hu.blackbelt.judo.meta.rdbms</artifactId>
-		<version>${revision}</version>
+		<artifactId>hu.blackbelt.judo.meta.ui</artifactId>
+        <version>${revision}</version>
 	</parent>
-	<artifactId>hu.blackbelt.judo.meta.rdbms.osgi</artifactId>
+	<artifactId>hu.blackbelt.judo.meta.ui.osgi</artifactId>
 	<packaging>bundle</packaging>
 
-	<name>JUDO :: Rdbms :: Model :: OSGi</name>
-	<description>JUDO Rdbms Model OSGI Runtime</description>
+	<name>Judo :: Ui :: Model :: OSGi</name>
+	<description>Judo Ui Model OSGI Runtime</description>
 
 	<build>
 		<plugins>
 			<plugin>
 				<groupId>org.apache.felix</groupId>
 				<artifactId>maven-bundle-plugin</artifactId>
-				<version>6.0.0</version>
 				<extensions>true</extensions>
 				<configuration>
-					<obrRepository>NONE</obrRepository>
 					<instructions>
-						<Import-Package>
-                            ${osgi-default-import},
+						<Export-Package>
+                            hu.blackbelt.judo.meta.ui*;version=${project.version},
                             hu.blackbelt.epsilon.runtime.execution;resolution:=optional,
                             hu.blackbelt.epsilon.runtime.execution.api;resolution:=optional,
                             hu.blackbelt.epsilon.runtime.execution.contexts;resolution:=optional,
@@ -33,13 +31,8 @@
                             hu.blackbelt.epsilon.runtime.execution.impl;resolution:=optional,
                             hu.blackbelt.epsilon.runtime.execution.model.emf;resolution:=optional,
                             org.eclipse.epsilon.common.util;resolution:=optional,
-                            hu.blackbelt.judo.cli.api;resolution:=optional,
-							*
-						</Import-Package>
-						<Export-Package>
-                            hu.blackbelt.judo.meta.rdbms*;version=${project.version},
                         </Export-Package>
-						<Include-Resource>{maven-resources},meta/rdbms=../model/model,validations=../model/src/main/epsilon/validations,transformations=../model/src/main/epsilon/transformations</Include-Resource>
+						<Include-Resource>{maven-resources},meta/ui=../model/model,validations=../model/src/main/epsilon/validations</Include-Resource>
 					</instructions>
 				</configuration>
 			</plugin>
@@ -48,8 +41,8 @@
     <dependencies>
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
-            <artifactId>hu.blackbelt.judo.meta.rdbms.model</artifactId>
-        </dependency>
+            <artifactId>hu.blackbelt.judo.meta.ui.model</artifactId>
+		</dependency>
 
 		<dependency>
 			<groupId>hu.blackbelt.epsilon</groupId>
@@ -62,18 +55,38 @@
 			<artifactId>epsilon-runtime-execution</artifactId>
 			<scope>compile</scope>
 		</dependency>
-		<dependency>
-			<groupId>com.google.guava</groupId>
-			<artifactId>guava</artifactId>
-			<version>30.0-jre</version>
-			<scope>compile</scope>
-		</dependency>
 
-		<dependency>
-			<groupId>hu.blackbelt.osgi.utils</groupId>
-			<artifactId>osgi-api</artifactId>
-			<scope>compile</scope>
-		</dependency>
+
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>30.0-jre</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.eclipse.emf</groupId>
+            <artifactId>org.eclipse.emf.common</artifactId>
+			<version>2.12.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.emf</groupId>
+            <artifactId>org.eclipse.emf.ecore</artifactId>
+			<version>2.12.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.emf</groupId>
+            <artifactId>org.eclipse.emf.ecore.xmi</artifactId>
+			<version>2.12.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.osgi.utils</groupId>
+            <artifactId>osgi-api</artifactId>
+            <scope>compile</scope>
+        </dependency>
 
 	</dependencies>
 </project>
