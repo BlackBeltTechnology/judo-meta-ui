@@ -107,6 +107,12 @@ In URI-type parameters, the format can be file or mvn with the following coordin
 
 > **Recommendation:** Store context in `ThreadLocal`, because templating runs in multiple threads.
 
+### Additional Configuration Parameters
+
+10. **`<validateChecksum>`** - When `true` (default), the generator validates that existing generated files haven't been manually modified before overwriting them. Uses MD5 checksums tracked in `.generated-files`. Set to `false` to skip checksum validation.
+
+11. **`<scanPackages>`** - Packages to scan for template helpers and context accessors (used in conjunction with `scanDependencies`).
+
 ## Generation
 
 For code generation, Handlebars templates are used. The `<project type>.yaml` file describes what template is used and controls which parameters are passed. The UI model controls HOW the templates are used.
@@ -146,13 +152,47 @@ For expression processing, SpringEL expression language is used. Helpers are bou
 3. **`applicationBased`** - When true, the template is called for all application types and the `application` variable is defined.
 4. **`exclude`** - Used in an override to exclude the template from generation. Only `name` is effective with this parameter.
 5. **`pathExpression`** - Returns the path where the generated file is placed.
-6. **`templateName`** - Template used for generation.
+6. **`templateName`** - Template used for generation. Mutually exclusive with `template`.
 7. **`templateContext`** - Puts expression results into template variables.
 8. **`copy`** - Copies a binary file. The template file is used as binary (no templating). `factoryExpression` and `pathExpression` are still used.
+9. **`conditionExpression`** - A SpringEL expression that returns a boolean. When specified, the template is only generated if the expression evaluates to `true`. Evaluated in the same context as `pathExpression` and `factoryExpression`.
+10. **`template`** - Inline template content as a string. Use this instead of `templateName` for small, simple templates that don't warrant a separate `.hbs` file. Mutually exclusive with `templateName`.
+11. **`permission`** - POSIX file permission string (e.g., `"rwxr-xr-x"`, `"rw-r--r--"`) applied to the generated file. Overrides the model-level `permission` for this specific template entry.
+12. **`templateBaseUri`** - Base URI for resolving the template file. Normally set automatically from the YAML file's source URI. Can be overridden to load templates from a different location.
+
+### Model-Level YAML Fields
+
+In addition to the per-template fields above, the `<project type>.yaml` file supports model-level configuration:
+
+```yaml
+name: my-project                          # 1
+permission: "rw-r--r--"                   # 2
+normalizeContent: true                    # 3
+fileNormalizers:                           # 4
+  - preset: auto
+templates:
+  - name: ...
+    ...
+```
+
+1. **`name`** - Name of the generator model.
+2. **`permission`** - Default POSIX file permission string applied to all generated files. Individual template entries can override this with their own `permission` field.
+3. **`normalizeContent`** - Whether to normalize file content before checksum comparison (default: `true`). When enabled, formatting-only changes (whitespace, import order, quote style, trailing commas) are ignored during checksum validation, preventing unnecessary regeneration.
+4. **`fileNormalizers`** - File normalizers for content comparison. Defaults to the `auto` preset which covers common languages (Java, TypeScript, JavaScript, Rust, Go, Python, XML, HTML, CSS, JSON). Each normalizer can specify:
+   - **`preset`** - Use a built-in preset: `auto` (all languages), `none` (disable), or a specific language (`java`, `ts`, `js`, `rust`, `go`, `python`, `xml`, `html`, `css`, `json`)
+   - **`extensions`** - File extensions this normalizer applies to (e.g., `["ts", "tsx"]`)
+   - **`removeDoubleSpaces`** - Collapse multiple spaces to single
+   - **`removeTabs`** - Remove tab characters
+   - **`removeNewLines`** - Remove newline characters
+   - **`patterns`** - List of regex patterns for content normalization, each with `pattern`, `replacement`, and optional `flags`
 
 ## Ignore Files on Generation
 
 Sometimes a developer needs to replace a generated file with a custom-developed file. In that case, the generator must ignore the given file to keep the edited version. Use the `.generator-ignore` file for this. It uses glob format, same as `.gitignore`.
+
+## Ignore Files from Checksum Validation
+
+Use the `.generator-checksum-ignore` file to exclude specific generated files from checksum validation. Files matching the glob patterns in this file will be regenerated without checking whether they were manually modified. This is useful for files that are always safe to overwrite (e.g., lock files, auto-generated indices). Uses the same glob format as `.gitignore`.
 
 ## Override Example
 
@@ -208,3 +248,22 @@ Templates:
 Effective output:
 - `/applicationName/applicationToOverride` (with the content of `applicationToOverride.override.hbs`)
 - `/applicationName/applicationReplaced`
+
+## Recommended Fault-Tolerant Maven Lifecycle
+
+When using a code formatter (e.g., Biome for TypeScript/JavaScript) alongside the generator, the following Maven lifecycle ordering ensures checksums remain consistent even when the build fails:
+
+```
+generate-sources:   generate            → generate files from templates
+process-sources:    format (e.g. pnpm)  → formatter reformats generated files
+process-sources:    syncGitignore       → update .gitignore for generated files
+process-sources:    checksum            → checksums reflect formatted content
+compile:            build               → may fail without affecting checksums
+```
+
+Key principles:
+
+1. **Format before checksum** — Run the formatter in `process-sources` (not `compile`), so checksums are calculated on the final formatted content.
+2. **Checksum before compile** — Place the `checksum` goal in `process-sources` (not `package`), so checksums are always updated regardless of whether the build succeeds or fails.
+3. **No `resetChecksum` needed** — When checksums are calculated after formatting, the content normalizer handles the comparison between generated (unformatted) and existing (formatted) content, making `resetChecksum` unnecessary.
+4. **Enable `formatWithErrors: true`** — For Biome, set `formatWithErrors: true` in `biome.json` so formatting never fails due to TypeScript errors, making the format step itself fault-tolerant.

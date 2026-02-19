@@ -215,7 +215,7 @@ The release is made by CI. Every commit produces a version based on the branch n
 
 There is a problem with Eclipse and Tycho. The classpath does not contain JUnit.
 
-```
+```xml
 <classpathentry kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/5"/>
 ```
 

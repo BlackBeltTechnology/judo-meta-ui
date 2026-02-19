@@ -209,8 +209,12 @@ The generator engine (`generator-engine/`) provides Handlebars-based code genera
 - **Spring EL expressions** for dynamic content
 - **Parallel template processing** with CompletableFuture
 - **Checksum-based regeneration** - only regenerates changed files
+- **Content normalization** - whitespace-tolerant file comparison via `FileNormalizerRegistry`. Normalizers strip imports, collapse whitespace, normalize quote styles, and remove trailing commas before comparing checksums. The `auto` preset (default) covers Java, TypeScript, JavaScript, Rust, Go, Python, XML, HTML, CSS, and JSON. This prevents unnecessary regeneration when only formatting changes (e.g., from Biome or Prettier) are detected.
+- **File permissions** - POSIX file permissions can be set globally via `GeneratorModel.permission` or per-template via `GeneratorTemplate.permission` in the YAML descriptor
+- **Conditional generation** - `conditionExpression` on template entries allows conditional file generation based on SpringEL expressions
 - **Template override mechanism** (.override.hbs)
 - **Git ignore synchronization**
+- **Checksum ignore** - `.generator-checksum-ignore` file excludes specific files from checksum validation
 - **Template scanning and discovery**
 
 ## Generator Maven Plugin
@@ -322,6 +326,22 @@ mvn clean install
 - **Versioning:** SNAPSHOT-based development (currently 1.1.0-SNAPSHOT)
 - **Version Placeholder:** `$VERSION_PLACEHOLDER$` in model metadata
 - **Release Process:** CI/CD via GitHub Actions
+
+## Recommended Build Lifecycle for Consumer Projects
+
+When consumer projects use a code formatter (e.g., Biome) alongside the generator, the recommended Maven lifecycle ordering is:
+
+```
+generate-sources → generate (templates)
+process-sources  → format (e.g. pnpm format) → syncGitignore → checksum
+compile          → build (may fail without corrupting checksums)
+```
+
+This ordering ensures:
+- Checksums are always calculated on formatted content
+- Build failures do not leave stale checksums
+- The content normalizer handles comparison between generated and formatted content
+- `resetChecksum` is unnecessary with this ordering
 
 ## Important Notes
 
