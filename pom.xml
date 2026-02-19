@@ -97,10 +97,10 @@
 		<tycho-version>4.0.13</tycho-version>
 		<jackson-version>2.17.2</jackson-version>
 
-		<emf-genmodel-generator-version>1.1.1.20251205_144303_04125fa3_develop</emf-genmodel-generator-version>
-		<judo-genmodel-generator-version>1.1.2.20251205_154407_83ad88a7_develop</judo-genmodel-generator-version>
+		<emf-genmodel-generator-version>1.1.1.20260125_182755_4c7faa0b_develop</emf-genmodel-generator-version>
+		<judo-genmodel-generator-version>1.1.2.20260202_143510_ebcd57a5_develop</judo-genmodel-generator-version>
 		<judo-epp-common-version>4.35.0.20250605_190936_39ca7ff3_develop</judo-epp-common-version>
-		<judo-generator-commons-version>1.0.0.20251205_002803_8f2ad582_develop</judo-generator-commons-version>
+		<judo-generator-commons-version>1.0.0.20260219_141233_445dccad_feature_JNG_6357_AddContentComparison</judo-generator-commons-version>
 
 		<xtext-version>2.39.0</xtext-version>
 		<emf-mwe2-launch-version>2.13.0</emf-mwe2-launch-version>
@@ -133,6 +133,8 @@
 		<sonar.language>java</sonar.language>
 		<sonar.java.source>${java.version}</sonar.java.source>
 		<jacoco.version>0.8.12</jacoco.version>
+
+		<judo-cli-api-version>1.0.0.20260202_084947_12a6b76e_develop</judo-cli-api-version>
 	</properties>
 
 	<repositories>
@@ -348,7 +350,7 @@
 					</configuration>
 				</plugin>
 
-				<!--This plugin's configuration is used to store Eclipse m2e settings 
+				<!--This plugin's configuration is used to store Eclipse m2e settings
 					only. It has no influence on the Maven build itself. -->
 				<plugin>
 					<groupId>org.eclipse.m2e</groupId>
@@ -552,7 +554,7 @@
                                         <ignore />
                                     </action>
                                 </pluginExecution>
-                                
+
                                 <pluginExecution>
                                     <pluginExecutionFilter>
                                         <groupId>
@@ -814,6 +816,11 @@
 				<version>${judo-generator-commons-version}</version>
 			</dependency>
 
+			<dependency>
+				<groupId>hu.blackbelt.judo.cli</groupId>
+				<artifactId>judo-cli-api</artifactId>
+				<version>${judo-cli-api-version}</version>
+            </dependency>
 		</dependencies>
 	</dependencyManagement>
 	<dependencies>
