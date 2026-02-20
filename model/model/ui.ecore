@@ -592,6 +592,10 @@
         eType="#//Button" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="featuredActions" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Int" defaultValueLiteral="0"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isFab" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//Boolean"
+        defaultValueLiteral="false"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="alignment" eType="#//Alignment"
+        defaultValueLiteral="BOTTOM_RIGHT"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="TimeInput" eSuperTypes="#//Input #//InputValueConstraint">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="baseUnit" eType="#//DurationUnit"

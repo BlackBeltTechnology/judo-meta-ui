@@ -544,6 +544,8 @@
     <genClasses ecoreClass="ui.ecore#//ButtonGroup">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ButtonGroup/buttons"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ButtonGroup/featuredActions"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ButtonGroup/isFab"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ButtonGroup/alignment"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//TimeInput">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TimeInput/baseUnit"/>
