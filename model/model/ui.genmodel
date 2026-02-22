@@ -539,10 +539,13 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/formatValue"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/sortPrecedence"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Column/representsRelation"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Column/representationOfRelation"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//ButtonGroup">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//ButtonGroup/buttons"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ButtonGroup/featuredActions"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ButtonGroup/isFab"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//ButtonGroup/alignment"/>
     </genClasses>
     <genClasses ecoreClass="ui.ecore#//TimeInput">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//TimeInput/baseUnit"/>
