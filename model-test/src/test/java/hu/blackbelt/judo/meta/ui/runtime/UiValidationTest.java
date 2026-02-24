@@ -72,6 +72,103 @@ public class UiValidationTest {
     }
 
     @Test
+    void testFloatingButtonGroupOnTableProducesError() throws Exception {
+        ButtonGroup floatingOnTable = newButtonGroupBuilder().withName("floatingOnTable").withLabel("Actions").build();
+        floatingOnTable.setIsFab(true);
+        floatingOnTable.setAlignment(Alignment.BOTTOM_RIGHT);
+
+        Table table = newTableBuilder().withName("testTable")
+                .withColumns(newColumnBuilder().withName("col").withFormat("%s").withLabel("col").build())
+                .withTableActionButtonGroup(floatingOnTable)
+                .build();
+
+        PageContainer pageContainer = newPageContainerBuilder().withName("page1").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        useFlex(pageContainer).withChildren(table).build();
+
+        PageDefinition page = newPageDefinitionBuilder().withName("testPage").build();
+        usePageDefinition(page).withContainer(pageContainer).build();
+
+        Theme theme = newThemeBuilder().build();
+
+        Application app = newApplicationBuilder()
+                .withName("APP")
+                .withTheme(theme)
+                .withPages(page)
+                .withPageContainers(pageContainer)
+                .build();
+
+        uiModel.addContent(app);
+
+        runEpsilon(ImmutableList.of(
+                        "FloatingOnlyOnContainerActionButtonGroups|Floating Button Group APP::page1::testTable::floatingOnTable is only valid on Container action button groups, not on Table or Link."
+                ),
+                ImmutableList.of());
+    }
+
+    @Test
+    void testFloatingButtonGroupOnLinkProducesError() throws Exception {
+        ButtonGroup floatingOnLink = newButtonGroupBuilder().withName("floatingOnLink").withLabel("Actions").build();
+        floatingOnLink.setIsFab(true);
+
+        Link link = newLinkBuilder().withName("testLink")
+                .withParts(newColumnBuilder().withName("col").withFormat("%s").withLabel("col").build())
+                .withActionButtonGroup(floatingOnLink)
+                .build();
+
+        PageContainer pageContainer = newPageContainerBuilder().withName("page2").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL).build();
+        useFlex(pageContainer).withChildren(link).build();
+
+        PageDefinition page = newPageDefinitionBuilder().withName("testPage2").build();
+        usePageDefinition(page).withContainer(pageContainer).build();
+
+        Theme theme = newThemeBuilder().build();
+
+        Application app = newApplicationBuilder()
+                .withName("APP")
+                .withTheme(theme)
+                .withPages(page)
+                .withPageContainers(pageContainer)
+                .build();
+
+        uiModel.addContent(app);
+
+        runEpsilon(ImmutableList.of(
+                        "FloatingOnlyOnContainerActionButtonGroups|Floating Button Group APP::page2::testLink::floatingOnLink is only valid on Container action button groups, not on Table or Link."
+                ),
+                ImmutableList.of());
+    }
+
+    @Test
+    void testFloatingButtonGroupNonCornerPositionProducesWarning() throws Exception {
+        ButtonGroup floatingWithCenter = newButtonGroupBuilder().withName("floatingCenter").withLabel("Actions").build();
+        floatingWithCenter.setIsFab(true);
+        floatingWithCenter.setAlignment(Alignment.CENTER);
+
+        PageContainer pageContainer = newPageContainerBuilder().withName("page3").withCol(12).withRow(2).withDirection(Axis.HORIZONTAL)
+                .withActionButtonGroups(floatingWithCenter)
+                .build();
+
+        PageDefinition page = newPageDefinitionBuilder().withName("testPage3").build();
+        usePageDefinition(page).withContainer(pageContainer).build();
+
+        Theme theme = newThemeBuilder().build();
+
+        Application app = newApplicationBuilder()
+                .withName("APP")
+                .withTheme(theme)
+                .withPages(page)
+                .withPageContainers(pageContainer)
+                .build();
+
+        uiModel.addContent(app);
+
+        runEpsilon(ImmutableList.of(),
+                ImmutableList.of(
+                        "AlignmentMustBeCornerForFab|Floating Button Group APP::page3::floatingCenter has a non-corner alignment. It will default to BOTTOM_RIGHT."
+                ));
+    }
+
+    @Test
     @Disabled("TODO: When small table fixed")
     void testSmallTables() throws Exception {
         StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
