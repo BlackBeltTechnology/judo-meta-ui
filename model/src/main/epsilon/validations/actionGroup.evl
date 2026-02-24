@@ -1,8 +1,23 @@
 context UI!ui::ButtonGroup {
-    
+
      constraint ButtonGroupHasLabelOrIcon {
         guard: self.featuredActions < self.buttons.size()
         check: (self.label.isDefined() and self.label.trim().length() > 0) or self.icon.isDefined()
         message: "Button Group " + self.getFQName() + " has hidden actions, so it must either have a label or an icon defined."
+    }
+
+    constraint FloatingOnlyOnContainerActionButtonGroups {
+        guard: self.isFab
+        check: self.eContainer().isDefined() and self.eContainer().isKindOf(UI!ui::Container)
+        message: "Floating Button Group " + self.getFQName() + " is only valid on Container action button groups, not on Table or Link."
+    }
+
+    critique AlignmentMustBeCornerForFab {
+        guard: self.isFab and self.alignment.isDefined()
+        check: self.alignment == UI!ui::Alignment#TOP_LEFT
+            or self.alignment == UI!ui::Alignment#TOP_RIGHT
+            or self.alignment == UI!ui::Alignment#BOTTOM_LEFT
+            or self.alignment == UI!ui::Alignment#BOTTOM_RIGHT
+        message: "Floating Button Group " + self.getFQName() + " has a non-corner alignment. It will default to BOTTOM_RIGHT."
     }
 }

@@ -2242,7 +2242,7 @@
         <autocompleteSetActionDefinition xsi:type="ui:AutocompleteSetActionDefinition" xmi:id="God/(esm/_DpoUpc8xEe6U3KSieLrWmg)/TabularReferenceFieldLinkAutocompleteSetActionDefinition" name="BinaryTypeTest::GalaxyDocumentTransfer::GalaxyDocumentTransfer_Form::pictureInfo::AutocompleteSet" sourceId="_DpoUpc8xEe6U3KSieLrWmg" targetType="God/(esm/_Dqda5s8xEe6U3KSieLrWmg)/ClassType" isContainedRelationAction="true"/>
       </children>
     </children>
-    <actionButtonGroups xmi:id="God/(esm/_DpoUkM8xEe6U3KSieLrWmg)/TransferObjectFormButtonGroup" name="BinaryTypeTest::GalaxyDocumentTransfer::GalaxyDocumentTransfer_Form::PageActions" label="Actions">
+    <actionButtonGroups xmi:id="God/(esm/_DpoUkM8xEe6U3KSieLrWmg)/TransferObjectFormButtonGroup" name="BinaryTypeTest::GalaxyDocumentTransfer::GalaxyDocumentTransfer_Form::PageActions" label="Actions" isFab="true" alignment="BOTTOM_RIGHT">
       <buttons xmi:id="God/(esm/_DpoUkM8xEe6U3KSieLrWmg)/TransferObjectFormBackButton" name="BinaryTypeTest::GalaxyDocumentTransfer::GalaxyDocumentTransfer_Form::Back" label="Back" buttonStyle="text">
         <icon xmi:id="God/(esm/_DpoUkM8xEe6U3KSieLrWmg)/TransferObjectFormBackButtonIcon" name="GalaxyDocumentTransfer_Form::Icon" iconName="arrow-left"/>
         <actionDefinition xsi:type="ui:BackActionDefinition" xmi:id="God/(esm/_DpoUkM8xEe6U3KSieLrWmg)/TransferObjectFormBackActionDefinition" name="BinaryTypeTest::GalaxyDocumentTransfer::GalaxyDocumentTransfer_Form::Back" sourceId="_DpoUkM8xEe6U3KSieLrWmg"/>
@@ -3334,7 +3334,7 @@
         <icon xmi:id="God/(esm/_0wQwAORsEeuSU8xLq1yYbw)/VisualElementIcon" name="name::Icon" iconName="brightness-1"/>
       </children>
     </children>
-    <actionButtonGroups xmi:id="God/(esm/_iyRyYORqEeuSU8xLq1yYbw)/TransferObjectFormButtonGroup" name="Planet::Form::PageActions" label="Actions">
+    <actionButtonGroups xmi:id="God/(esm/_iyRyYORqEeuSU8xLq1yYbw)/TransferObjectFormButtonGroup" name="Planet::Form::PageActions" label="Actions" isFab="true">
       <buttons xmi:id="God/(esm/_iyRyYORqEeuSU8xLq1yYbw)/TransferObjectFormBackButton" name="Planet::Form::Back" label="Back" buttonStyle="text">
         <icon xmi:id="God/(esm/_iyRyYORqEeuSU8xLq1yYbw)/TransferObjectFormBackButtonIcon" name="Form::Icon" iconName="arrow-left"/>
         <actionDefinition xsi:type="ui:BackActionDefinition" xmi:id="God/(esm/_iyRyYORqEeuSU8xLq1yYbw)/TransferObjectFormBackActionDefinition" name="Planet::Form::Back" sourceId="_iyRyYORqEeuSU8xLq1yYbw"/>
@@ -6603,7 +6603,7 @@
         </children>
       </children>
     </children>
-    <actionButtonGroups xmi:id="God/(esm/_ePX5sE7rEeycO-gUAWxcVg)/TransferObjectFormButtonGroup" name="View::Star::Form::PageActions" label="Actions">
+    <actionButtonGroups xmi:id="God/(esm/_ePX5sE7rEeycO-gUAWxcVg)/TransferObjectFormButtonGroup" name="View::Star::Form::PageActions" label="Actions" isFab="true" alignment="TOP_LEFT">
       <buttons xmi:id="God/(esm/_ePX5sE7rEeycO-gUAWxcVg)/TransferObjectFormBackButton" name="View::Star::Form::Back" label="Back" buttonStyle="text">
         <icon xmi:id="God/(esm/_ePX5sE7rEeycO-gUAWxcVg)/TransferObjectFormBackButtonIcon" name="Form::Icon" iconName="arrow-left"/>
         <actionDefinition xsi:type="ui:BackActionDefinition" xmi:id="God/(esm/_ePX5sE7rEeycO-gUAWxcVg)/TransferObjectFormBackActionDefinition" name="View::Star::Form::Back" sourceId="_ePX5sE7rEeycO-gUAWxcVg"/>
