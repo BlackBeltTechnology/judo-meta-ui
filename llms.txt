@@ -1,0 +1,43 @@
+# JUDO Meta UI
+
+> UI metamodel for the JUDO platform — defines applications, pages, containers, tables, buttons, inputs, links, tabs, flex layouts, and their data bindings using EMF (Eclipse Modeling Framework), with a Handlebars-based code generator engine and Maven plugin.
+
+Key facts:
+- Java 21, Maven 3.9.4+ with Eclipse Tycho 4.0.13
+- EMF/Ecore metamodel with MWE2 code generation workflows
+- 9 modules: metamodel, tests, OSGi bundle, OSGi integration tests, generator engine, Maven plugin, plugin tests, Eclipse feature, P2 update site
+- Handlebars templates with SpringEL expressions, parallel execution, checksum-based incremental generation
+- Epsilon 2.8.0 for model validation (EVL scripts)
+- License: Eclipse Public License 2.0 (EPL-2.0)
+
+## Docs
+
+- [README.md](README.md): Project overview, build instructions, and architecture diagrams
+- [AGENTS.md](AGENTS.md): Comprehensive developer guide with build commands, module descriptions, technology stack, and coding conventions
+- [CI/CD Flow](.github/CIFLOW.md): Branching strategy (GitFlow), version numbering, and GitHub Actions pipeline
+- [Generator Maven Plugin](generator-maven-plugin/README.md): Plugin configuration, template system, goals, and override mechanism
+
+## Modules — Metamodel
+
+- [model/model/ui.ecore](model/model/ui.ecore): Core Ecore metamodel — single source of truth for all UI model types (pages, containers, inputs, tables, actions, data bindings)
+- [model/](model/): Eclipse plugin containing the Ecore metamodel, EMF-generated Java code (src-gen/), MWE2 workflows, and Epsilon EVL validation scripts
+- [model-test/](model-test/): JUnit 5 tests for UiModel loading, UiValidator (Epsilon EVL), UiExecutionContext builder API, and UiUtils layout utilities
+
+## Modules — Generator
+
+- [generator-engine/](generator-engine/): Core generation engine (UiGenerator) — loads UI model, processes Handlebars templates with SpringEL in parallel, supports checksum-based incremental generation and layered template overrides
+- [generator-maven-plugin/](generator-maven-plugin/): Maven Mojo (generate goal, generate-resources phase) — resolves UI model artifacts, scans for @TemplateHelper and @ContextAccessor classes, delegates to UiGenerator
+- [generator-maven-plugin-test/](generator-maven-plugin-test/): Integration tests for the generator Maven plugin
+
+## Modules — OSGi & Eclipse Distribution
+
+- [osgi/](osgi/): OSGi bundle repackaging for non-Eclipse environments — UiModelBundleTracker discovers bundles with Ui-Models manifest header and registers UiModel as OSGi services
+- [osgi-itest/](osgi-itest/): OSGi integration tests using PAX Exam with Apache Karaf 4.4.7 — verifies bundle activation and service registration
+- [feature/feature.xml](feature/feature.xml): Eclipse P2 feature definition for IDE installation
+- [site/](site/): Eclipse P2 update site — installable update site for all built versions
+
+## Optional
+
+- [LICENSE.txt](LICENSE.txt): EPL-2.0 license text
+- [.github/workflows/](.github/workflows/): GitHub Actions CI/CD workflows (JDK 21 Zulu)
+- [pom.xml](pom.xml): Parent POM with version management, dependency management, plugin configuration, and profile definitions
