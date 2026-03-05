@@ -38,19 +38,19 @@ Key facts:
 
 ## Depends on
 
-- [judo-cli-api](../judo-cli-api): models/judo-cli-api
-- [judo-generator-commons](../../runtime/judo-generator-commons): runtime/judo-generator-commons
-- [osgi-utils](../../runtime/osgi-utils): runtime/osgi-utils
-- [epsilon-runtime](../../tools/epsilon-runtime): tools/epsilon-runtime
+- [judo-cli-api](../judo-cli-api): CLI API contracts and caching layer decoupling CLI from metamodels
+- [judo-generator-commons](../../runtime/judo-generator-commons): Handlebars template-based code generation framework
+- [osgi-utils](../../runtime/osgi-utils): OSGi utility library — lifecycle tracking, config monitoring, ranked services
+- [epsilon-runtime](../../tools/epsilon-runtime): Eclipse Epsilon runtime for Maven and OSGi environments
 
 ## Used by
 
-- [judo-model-cli](../../runtime/judo-model-cli): runtime/judo-model-cli
-- [judo-tatami-client](../../runtime/judo-tatami-client): runtime/judo-tatami-client
-- [judo-tatami-jsl](../../runtime/judo-tatami-jsl): runtime/judo-tatami-jsl
-- [judo-ui-e2e-template](../../template/judo-ui-e2e-template): template/judo-ui-e2e-template
-- [judo-ui-react-template](../../template/judo-ui-react-template): template/judo-ui-react-template
-- [judo-ui-typescript-rest-template](../../template/judo-ui-typescript-rest-template): template/judo-ui-typescript-rest-template
+- [judo-model-cli](../../runtime/judo-model-cli): CLI for querying and transforming JUDO models via GraphQL
+- [judo-tatami-client](../../runtime/judo-tatami-client): ESM-to-UI model transformation using Eclipse Epsilon ETL
+- [judo-tatami-jsl](../../runtime/judo-tatami-jsl): JSL-to-runtime model transformation engine (PSM, ASM, UI, RDBMS, etc.)
+- [judo-ui-e2e-template](../../template/judo-ui-e2e-template): Generates Playwright E2E test projects from UI models
+- [judo-ui-react-template](../../template/judo-ui-react-template): Generates React/TypeScript frontend applications from UI models
+- [judo-ui-typescript-rest-template](../../template/judo-ui-typescript-rest-template): Generates TypeScript REST API client code from UI metamodels
 
 ## Optional
 
