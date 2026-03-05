@@ -1,83 +1,99 @@
-# Judo Meta UI
+# JUDO UI Metamodel
 
-UI metamodel for JUDO platform.
+This project defines the **UI metamodel** for the JUDO platform using the Eclipse Modeling Framework (EMF). It provides the Ecore-based metamodel, EMF-generated Java classes, an OSGi bundle for standalone use, and a Handlebars-based code generator engine with Maven plugin integration.
 
-It acts as an Eclipse plugin with features and sites, can be used standalone and in standard OSGi (without Eclipse).
+The metamodel describes UI concepts — applications, pages, containers, flex layouts, tables, buttons, inputs, links, tabs, and their data bindings — enabling model-driven UI code generation across the JUDO ecosystem.
 
-## Modules
+## Module Overview
 
-- **model** - Eclipse plugin. Contains the metamodel (`ui.ecore`) and Ecore-generated Java classes. Builders and Helpers are added with MWE2 workflow.
+```mermaid
+graph TD
+    subgraph "Eclipse Layer"
+        model["model<br/><i>Eclipse plugin</i>"]
+        feature["feature<br/><i>P2 feature</i>"]
+        site["site<br/><i>P2 update site</i>"]
+    end
 
-- **model-test** - Unit tests for metamodel validation and loading.
+    subgraph "Standalone Layer"
+        osgi["osgi<br/><i>OSGi bundle</i>"]
+    end
 
-- **generator-engine** - Handlebars-based code generator engine with parallel template processing, Spring EL expressions, and checksum-based regeneration.
+    subgraph "Generator Layer"
+        engine["generator-engine<br/><i>Handlebars + SpEL</i>"]
+        plugin["generator-maven-plugin<br/><i>Maven Mojo</i>"]
+    end
 
-- **generator-maven-plugin** - Maven plugin wrapping the generator engine with goals: generate, checksum, clean, reset-checksum, synchronize-gitignore.
+    subgraph "Test Layer"
+        model_test["model-test"]
+        osgi_itest["osgi-itest<br/><i>PAX Exam</i>"]
+        plugin_test["generator-maven-plugin-test"]
+    end
 
-- **generator-maven-plugin-test** - Integration tests for the Maven plugin.
+    model --> feature --> site
+    model --> osgi
+    osgi --> engine
+    engine --> plugin
 
-- **osgi** - OSGi bundle. Repackages model and adds extra information/services for use in transformation pipelines on other platforms.
-
-- **feature** - Eclipse feature repository - for Eclipse installation.
-
-- **site** - Eclipse Update Site - all built versions compiled as an update site. The site definitions contain the required referenced repositories with required plugins.
-
-## Version Policy
-
-Two worlds collide in this project. Maven and Eclipse have different views about versions. While Maven uses SNAPSHOT versions, Eclipse uses `.qualifier` in the qualifier part of the semantic version.
-
-This means: `1.0.0.qualifier` is equivalent to Maven `1.0.0-SNAPSHOT`.
-
-To address this, the Tycho versions plugin is used to replace qualifier and Maven versions with a technical version in every build.
-
-## CI Build
-
-All built artifacts are tagged in git:
-
-https://github.com/BlackBeltTechnology/judo-meta-ui/releases
-
-You can download the ZIP release of the site and add it to Eclipse, or add the P2 Update site URL directly via "Install New Software".
-
-When a commit arrives, the base part of the version is used along with the current branch name and commit number. This helps determine which branch was used to build.
-
-For example: When the version in pom.xml is `1.0.1-SNAPSHOT` and the branch name is `develop` and it is the 40th commit on the branch, the version number will be `1.0.1.develop_40`.
-
-The CI sets the pom versions and Eclipse versions before the build.
-
-## Installation
-
-On Eclipse, the P2 site can be installed. Use "Install New Software" and add the URL of the site listed on GitHub or the uncompressed ZIP folder. It contains the metamodel and UI provided for the default editor.
-
-## Compilation
-
-### Import Project in Eclipse
-
-The following plugins must be installed:
-- m2e
-- Epsilon
-- Modeling tools
-
-Or you can use the prebuilt Judo Eclipse.
-
-### Compilation in Maven
-
-Minimum required Maven version is 3.9.4.
-
-```bash
-mvn clean install
+    model_test -.->|tests| model
+    osgi_itest -.->|tests| osgi
+    plugin_test -.->|tests| plugin
 ```
 
-If no Maven is installed, the Maven wrapper can be used:
+| Module | Packaging | Description |
+|--------|-----------|-------------|
+| `model` | eclipse-plugin | Ecore metamodel (`ui.ecore`, `ui.genmodel`) and EMF-generated Java code in `src-gen/`. Code generation driven by MWE2 workflow. |
+| `model-test` | jar | JUnit 5 tests for model loading, validation (Epsilon EVL), execution context, and layout utilities. |
+| `osgi` | bundle | Repackages model for non-Eclipse environments. Registers `UiModel` as OSGi service via `UiModelBundleTracker`. Exports `hu.blackbelt.judo.meta.ui.*` packages. |
+| `osgi-itest` | jar | OSGi integration tests using PAX Exam with Apache Karaf 4.4.7. |
+| `generator-engine` | bundle | Core generation engine. Processes Handlebars templates with SpringEL expressions, parallel execution, and checksum-based incremental generation. |
+| `generator-maven-plugin` | maven-plugin | Maven plugin (`generate` goal) wrapping the generator engine for build-time code generation from UI models. |
+| `generator-maven-plugin-test` | jar | Integration tests for the Maven plugin. |
+| `feature` | eclipse-feature | Eclipse P2 feature definition for IDE installation. |
+| `site` | eclipse-repository | Eclipse P2 update site — all built versions published as an update site. |
+
+## Build
+
+> **Note:** Requires JDK 21 and Maven 3.9.4+. A Maven wrapper (`./mvnw`) is included.
 
 ```bash
-./mvnw clean install
+./mvnw clean install                    # Full build (all modules)
+./mvnw clean install -DskipTests        # Skip tests
+./mvnw clean test                       # Unit tests only
+./mvnw clean verify                     # Including integration tests
+./mvnw clean test -pl model-test        # Tests for a specific module
 ```
 
-Maven uses Tycho to perform the Eclipse build.
+### Build Lifecycle
+
+```mermaid
+flowchart LR
+    clean --> generate-sources
+    generate-sources -->|"MWE2 workflow<br/>EMF code gen"| compile
+    compile --> test
+    test --> package
+    package --> verify
+    verify --> install
+
+    package -->|"profile: sign-artifacts"| sign["GPG sign"]
+    install -->|"profile: release-judong"| nexus["Deploy to JUDO Nexus"]
+    install -->|"profile: release-central"| central["Deploy to Maven Central"]
+```
+
+### Maven Profiles
+
+| Profile | Purpose |
+|---------|---------|
+| `modules` | Default — includes all submodules. Disable with `-DskipModules=true` to run Maven only on the parent POM. |
+| `sign-artifacts` | GPG-sign all artifacts (requires GPG key configured in `settings.xml`). |
+| `release-dummy` | Deploy to `/tmp` for local testing. |
+| `release-judong` | Deploy to JUDO Nexus (`nexus.judo.technology`). |
+| `release-central` | Deploy to Maven Central via Sonatype OSSRH. |
+| `generate-github-asciidoc-diagrams` | Generate HTML documentation from AsciiDoc with PlantUML diagrams. |
+| `update-source-code-license` | Update EPL-2.0 license headers across source files. |
 
 ### Maven Settings
 
-There are references to non-public artifacts, so the BlackBelt Nexus repository must be defined. The recommended way is:
+The build references non-public artifacts, so the BlackBelt Nexus repository must be configured in your `~/.m2/settings.xml`:
 
 ```xml
 <servers>
@@ -98,137 +114,157 @@ There are references to non-public artifacts, so the BlackBelt Nexus repository 
 </mirrors>
 ```
 
-### Maven Profiles
+## Metamodel Architecture
 
-For CI and release functions there are predefined profiles:
+The Ecore metamodel (`model/model/ui.ecore`) defines the complete UI domain model:
 
-- **modules** - Activated by default. Contains all submodules. When disabled, Maven runs only in the parent (e.g. for `release-p2-blackbelt` and `release-github` profiles).
+```mermaid
+classDiagram
+    class NamedElement {
+        <<abstract>>
+        +name: String
+        +sourceId: String
+        +getSeparator() String
+        +getFQName() String
+        +getOwner() NamedElement
+    }
 
-- **sign-artifacts** - When activated, GPG signs all artifacts. Requires the following in Maven's `settings.xml`:
+    class Application {
+        +pageDefinitions: PageDefinition[]
+        +navigationItems: NavigationItem[]
+    }
 
-  ```xml
-  <server>
-      <id>[GPG_KEYNAME]</id>
-      <passphrase>[GPG_PASSPHRASE]</passphrase>
-  </server>
-  ```
+    class PageDefinition {
+        +container: PageContainer
+        +dataElement: ClassType
+        +actions: Action[]
+    }
 
-- **release-dummy** - For test deployments, deploys artifacts to the `/tmp` directory.
+    class VisualElement {
+        <<abstract>>
+        +col: int
+        +row: int
+        +label: String
+    }
 
-- **release-judong** - Releases Maven artifacts to judong-nexus-distribution. Credentials must be defined in `settings.xml`:
+    class Container {
+        +children: VisualElement[]
+        +actionButtonGroups: ButtonGroup[]
+    }
 
-  ```xml
-  <server>
-      <id>judong-nexus-distribution</id>
-      <username>${BLACKBELT_NEXUS_USERNAME}</username>
-      <password>${BLACKBELT_NEXUS_PASSWORD}</password>
-  </server>
-  ```
+    class Flex {
+        +direction: Axis
+        +mainAxisAlignment: MainAxisAlignment
+        +crossAxisAlignment: CrossAxisAlignment
+    }
 
-- **release-central** - Release to central repository. Requires `sign-artifacts` and keys for central release:
+    class Table {
+        +columns: Column[]
+        +rows: Row[]
+    }
 
-  ```xml
-  <server>
-      <id>ossrh</id>
-      <username>${SONATYPE_USERNAME}</username>
-      <password>${SONATYPE_PASSWORD}</password>
-  </server>
-  ```
-
-  ```xml
-  <profile>
-      <id>ossrh</id>
-      <activation>
-          <activeByDefault>true</activeByDefault>
-      </activation>
-      <properties>
-          <gpg.keyname>${GPG_KEYNAME}</gpg.keyname>
-          <gpg.executable>${GPG_EXECUTABLE}</gpg.executable>
-          <gpg.passphrase>${GPG_PASSPHRASE}</gpg.passphrase>
-      </properties>
-  </profile>
-  ```
-
-### Code Generation in Eclipse
-
-To run code generation inside Eclipse, run as MWE2 Workflow:
-
-`hu.blackbelt.judo.meta.ui.model` project `src/workflow/generateModel.mwe2`
-
-The XTend, XText, MWE and MWE2 features must be installed.
-
-## Generate PGP Keys
-
-In this example we use Docker to keep the system clean. Official Sonatype documentation: https://central.sonatype.org/pages/working-with-pgp-signatures.html
-
-```bash
-docker run -it maven:3.5.4-jdk-8 /bin/bash
+    NamedElement <|-- Application
+    NamedElement <|-- PageDefinition
+    NamedElement <|-- VisualElement
+    VisualElement <|-- Container
+    Container <|-- Flex
+    VisualElement <|-- Table
+    VisualElement <|-- Button
+    VisualElement <|-- Input
+    VisualElement <|-- Link
+    VisualElement <|-- TabController
+    Application *-- PageDefinition
+    PageDefinition *-- Container
+    Container *-- VisualElement
 ```
 
-Generate keys (interactive command):
+### EMF Code Generation Pipeline
 
-```bash
-gpg --gen-key
+```mermaid
+sequenceDiagram
+    participant MWE2 as MWE2 Workflow
+    participant Ecore as ui.ecore
+    participant GenModel as ui.genmodel
+    participant SrcGen as src-gen/
+
+    MWE2->>SrcGen: 1. Clean src-gen/ directory
+    MWE2->>Ecore: 2. Read metamodel
+    MWE2->>GenModel: 3. Read generation configuration
+    MWE2->>SrcGen: 4. EcoreGenerator → EMF interfaces & implementations
+    MWE2->>SrcGen: 5. HelperGeneratorWorkflow → helper/utility classes
+    MWE2->>SrcGen: 6. BuilderGeneratorWorkflow → fluent builder classes
+    MWE2->>SrcGen: 7. RuntimeModelGeneratorWorkflow → runtime model support
 ```
 
-Check keys:
+> **Warning:** Never hand-edit files in `src-gen/`. They are regenerated by the MWE2 workflow. To run code generation inside Eclipse, execute the MWE2 workflow at `model/src/workflow/generateModel.mwe2`. XText, XTend, MWE, and MWE2 features must be installed.
 
-```bash
-gpg --list-keys
+## Key Dependencies
+
+```mermaid
+graph LR
+    subgraph "Eclipse / EMF"
+        EMF["Eclipse EMF 2.38"]
+        Tycho["Tycho 4.0.13"]
+        Xtext["Xtext 2.39"]
+        MWE2["MWE2 2.13"]
+    end
+
+    subgraph "JUDO Ecosystem"
+        GenCommons["judo-generator-commons"]
+        EpsilonRT["epsilon-runtime 2.8"]
+        GenModelGen["emf-genmodel-generator"]
+        OSGiUtils["osgi-utils"]
+        CliApi["judo-cli-api"]
+    end
+
+    subgraph "Runtime"
+        OSGi["OSGi 7.0"]
+        Spring["Spring 6.2.7"]
+        Jackson["Jackson 2.17.2"]
+        Lombok["Lombok 1.18.34"]
+    end
+
+    model --> EMF
+    model --> Tycho
+    model --> Xtext
+    model --> MWE2
+    osgi --> OSGi
+    osgi --> OSGiUtils
+    osgi --> EpsilonRT
+    engine --> GenCommons
+    engine --> Spring
+    engine --> Jackson
+    plugin --> CliApi
 ```
 
-Add keys to a PGP keyserver:
+## Version Policy
 
-```bash
-gpg --keyserver hkp://keyserver.ubuntu.com --send-keys <FINGERPRINT>
-```
+Two versioning schemes coexist:
 
-Export Secret Key (used as `$GPG_KEYS_SECRETKEYS`):
+| Context | Format | Example |
+|---------|--------|---------|
+| Maven (development) | `major.minor.qualifier-SNAPSHOT` | `1.1.0-SNAPSHOT` |
+| Eclipse/Tycho | `major.minor.qualifier.qualifier` | `1.1.0.qualifier` |
+| CI build (develop) | `major.minor.qualifier.date_commitId_branch` | `1.1.0.20260125_abc123_develop` |
+| Release | `major.minor.qualifier` | `1.1.0` |
 
-```bash
-gpg -a --export-secret-keys <EMAIL> | base64 -w 0
-```
+The CI translates between Maven and Eclipse version formats using the Tycho versions plugin before each build.
 
-Export Owner Trust Key (used as `$KEYS_OWNERTRUST`):
+## Eclipse Installation
 
-```bash
-gpg --export-ownertrust | base64 -w 0
-```
+The built P2 update site can be installed into Eclipse:
 
-## Import PGP Keys
+1. Download the ZIP release from [GitHub Releases](https://github.com/BlackBeltTechnology/judo-meta-ui/releases)
+2. In Eclipse: **Help → Install New Software → Add → Archive** and select the ZIP, or use the P2 update site URL directly
 
-GnuPG version >= 2.1 utils must be installed. Make sure `GPG_TTY` is set correctly:
-
-```bash
-export GPG_TTY=$(tty)
-echo "$GPG_KEYS_SECRETKEYS" | base64 --decode | gpg --import --batch
-echo "$KEYS_OWNERTRUST" | base64 --decode | gpg --import-ownertrust
-```
-
-## Release
-
-The release is made by CI. Every commit produces a version based on the branch name. If a version is OK to release, there is a CI step to RELEASE. It builds the version without SNAPSHOT and then increases the minor number. While a release is running, all commits must be paused.
+Required Eclipse plugins for development: m2e, Epsilon, Modeling Tools (or use the prebuilt JUDO Eclipse distribution).
 
 ## Troubleshooting
 
-### Run JUnit Tests in Eclipse
+**JUnit tests in Eclipse:** Tycho does not automatically add JUnit to the classpath. The workaround is a `Required-Bundle` entry in `MANIFEST.MF` (see [Eclipse bug 534587](https://bugs.eclipse.org/bugs/show_bug.cgi?id=534587)).
 
-There is a problem with Eclipse and Tycho. The classpath does not contain JUnit.
+**Lombok:** Tycho does not support Lombok generation directly ([lombok#285](https://github.com/rzwitserloot/lombok/issues/285)). Lombok is not used in Eclipse plugin modules — all model code is generated via EMF.
 
-```xml
-<classpathentry kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/5"/>
-```
+## License
 
-As a workaround, `Required-Bundle` is added to the Manifest (not the Tycho recommended way).
-
-See: https://bugs.eclipse.org/bugs/show_bug.cgi?id=534587
-
-### Problem with Lombok
-
-Tycho does not support Lombok generation directly as mentioned in https://github.com/rzwitserloot/lombok/issues/285. Lombok is not used in Eclipse projects; all codes are generated.
-
-### Problems with Tycho
-
-Tycho 1.4.0 or below does not handle repository references inside site definitions, so all referenced plugin sites must be added manually.
-
-See: https://bugs.eclipse.org/bugs/show_bug.cgi?id=453708
+[Eclipse Public License 2.0](https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.txt)
