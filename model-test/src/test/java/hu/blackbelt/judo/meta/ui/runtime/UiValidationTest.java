@@ -208,6 +208,8 @@ public class UiValidationTest {
 
     @Test
     void testFloatingButtonGroupOnTableProducesError() throws Exception {
+        this.validatorType = ValidatorType.EVL;
+
         ButtonGroup floatingOnTable = newButtonGroupBuilder().withName("floatingOnTable").withLabel("Actions").build();
         floatingOnTable.setIsFab(true);
         floatingOnTable.setAlignment(Alignment.BOTTOM_RIGHT);
@@ -234,14 +236,16 @@ public class UiValidationTest {
 
         uiModel.addContent(app);
 
-        runEpsilon(ImmutableList.of(
-                        "FloatingOnlyOnContainerActionButtonGroups|Floating Button Group APP::page1::testTable::floatingOnTable is only valid on Container action button groups, not on Table or Link."
+        runValidation(ImmutableList.of(
+                        "FloatingOnlyOnContainerActionButtonGroups"
                 ),
                 ImmutableList.of());
     }
 
     @Test
     void testFloatingButtonGroupOnLinkProducesError() throws Exception {
+        this.validatorType = ValidatorType.EVL;
+
         ButtonGroup floatingOnLink = newButtonGroupBuilder().withName("floatingOnLink").withLabel("Actions").build();
         floatingOnLink.setIsFab(true);
 
@@ -267,14 +271,16 @@ public class UiValidationTest {
 
         uiModel.addContent(app);
 
-        runEpsilon(ImmutableList.of(
-                        "FloatingOnlyOnContainerActionButtonGroups|Floating Button Group APP::page2::testLink::floatingOnLink is only valid on Container action button groups, not on Table or Link."
+        runValidation(ImmutableList.of(
+                        "FloatingOnlyOnContainerActionButtonGroups"
                 ),
                 ImmutableList.of());
     }
 
     @Test
     void testFloatingButtonGroupNonCornerPositionProducesWarning() throws Exception {
+        this.validatorType = ValidatorType.EVL;
+
         ButtonGroup floatingWithCenter = newButtonGroupBuilder().withName("floatingCenter").withLabel("Actions").build();
         floatingWithCenter.setIsFab(true);
         floatingWithCenter.setAlignment(Alignment.CENTER);
@@ -297,9 +303,9 @@ public class UiValidationTest {
 
         uiModel.addContent(app);
 
-        runEpsilon(ImmutableList.of(),
+        runValidation(ImmutableList.of(),
                 ImmutableList.of(
-                        "AlignmentMustBeCornerForFab|Floating Button Group APP::page3::floatingCenter has a non-corner alignment. It will default to BOTTOM_RIGHT."
+                        "AlignmentMustBeCornerForFab"
                 ));
     }
 

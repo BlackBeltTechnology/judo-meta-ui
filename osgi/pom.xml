@@ -22,6 +22,22 @@
 				<extensions>true</extensions>
 				<configuration>
 					<instructions>
+						<Import-Package>
+                            hu.blackbelt.judo.cli.api;resolution:=optional,
+                            org.eclipse.emf.common.notify;version="[2.30,3)",
+                            org.eclipse.emf.common.notify.impl;version="[2.30,3)",
+                            org.eclipse.emf.common.util;version="[2.30,3)",
+                            org.eclipse.emf.ecore;version="[2.21,3)",
+                            org.eclipse.emf.ecore.impl;version="[2.21,3)",
+                            org.eclipse.emf.ecore.plugin;version="[2.21,3)",
+                            org.eclipse.emf.ecore.resource;version="[2.21,3)",
+                            org.eclipse.emf.ecore.resource.impl;version="[2.21,3)",
+                            org.eclipse.emf.ecore.util;version="[2.21,3)",
+                            org.eclipse.emf.ecore.xmi;version="[2.21,3)",
+                            org.eclipse.emf.ecore.xmi.impl;version="[2.21,3)",
+                            org.eclipse.emf.ecore.xml.type;version="[2.21,3)",
+                            *
+                        </Import-Package>
 						<Export-Package>
                             hu.blackbelt.judo.meta.ui*;version=${project.version},
                             hu.blackbelt.epsilon.runtime.execution;resolution:=optional,
@@ -67,19 +83,16 @@
         <dependency>
             <groupId>org.eclipse.emf</groupId>
             <artifactId>org.eclipse.emf.common</artifactId>
-			<version>2.12.0</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.eclipse.emf</groupId>
             <artifactId>org.eclipse.emf.ecore</artifactId>
-			<version>2.12.0</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.eclipse.emf</groupId>
             <artifactId>org.eclipse.emf.ecore.xmi</artifactId>
-			<version>2.12.0</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
