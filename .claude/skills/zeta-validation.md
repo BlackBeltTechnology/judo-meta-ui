@@ -2,6 +2,30 @@
 
 This skill helps create and describe proper validation rules and tests for the Judo Zeta Validation Framework.
 
+**IMPORTANT: Always use constants for constraint names, critique names, guard method names, and satisfies constraint references. Never use string literals directly in annotations or ValidationResult calls.**
+
+## When to Use
+
+Use this skill when the user asks to:
+- Create a new validation rule/constraint
+- Add validation for a UI element type
+- Write validation tests
+- Migrate EVL validation to Java
+- Document validation rules
+
+## Constants Naming Convention
+
+Always define constants for all names used in annotations and validation results:
+
+| Type | Constant Prefix | Example EVL Name | Constant Name |
+|------|-----------------|------------------|---------------|
+| Constraint | `CONSTRAINT_` | `ButtonHasLabelOrIcon` | `CONSTRAINT_BUTTON_HAS_LABEL_OR_ICON` |
+| Critique | `CRITIQUE_` | `ElementShouldHaveDescription` | `CRITIQUE_ELEMENT_SHOULD_HAVE_DESCRIPTION` |
+| Guard | `GUARD_` | `isInTable` | `GUARD_IS_IN_TABLE` |
+| Satisfies | Use referenced `CONSTRAINT_` | `HasName` | `CONSTRAINT_HAS_NAME` |
+
+**Conversion rule:** PascalCase → UPPER_SNAKE_CASE
+
 ## Overview
 
 The Judo Zeta Validation Framework is an annotation-based validation system for Eclipse Modeling Framework (EMF) metamodels. It replaces Epsilon Validation Language (EVL) with type-safe Java implementations.

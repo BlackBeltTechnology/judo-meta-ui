@@ -153,6 +153,8 @@ public class KarafFeatureProvider {
                 vmOption("java.naming/javax.naming.spi=ALL-UNNAMED"),
                 vmOption("--add-opens"),
                 vmOption("java.rmi/sun.rmi.transport.tcp=ALL-UNNAMED"),
+                vmOption("--add-opens"),
+                vmOption("java.rmi/sun.rmi.registry=ALL-UNNAMED"),
                 vmOption("--add-exports=java.base/sun.net.www.protocol.http=ALL-UNNAMED"),
                 vmOption("--add-exports=java.base/sun.net.www.protocol.https=ALL-UNNAMED"),
                 vmOption("--add-exports=java.base/sun.net.www.protocol.jar=ALL-UNNAMED"),
