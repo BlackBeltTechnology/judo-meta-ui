@@ -154,6 +154,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/mainAxisSize"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Flex/dataElement"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Flex/frame"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Flex/collapsible"/>
       <genOperations ecoreOperation="ui.ecore#//Flex/getIsDirectionHorizontal" body="return hu.blackbelt.judo.meta.ui.Axis.HORIZONTAL.equals(this.getDirection());"/>
       <genOperations ecoreOperation="ui.ecore#//Flex/getIsDirectionVertical" body="return hu.blackbelt.judo.meta.ui.Axis.VERTICAL.equals(this.getDirection());"/>
       <genOperations ecoreOperation="ui.ecore#//Flex/getIsMainAxisSizeMin" body="return hu.blackbelt.judo.meta.ui.MainAxisSize.MIN.equals(this.getMainAxisSize());"/>
