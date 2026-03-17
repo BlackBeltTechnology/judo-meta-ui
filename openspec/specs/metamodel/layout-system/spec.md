@@ -7,7 +7,7 @@ Defines layout containers and spacing elements: Flex (CSS Flexbox-style directio
 
 ### Requirement: Flex Directional Layout
 
-Flex SHALL provide directional layout (HORIZONTAL or VERTICAL) with configurable main/cross axis alignment and main axis sizing mode (MIN or MAX).
+Flex SHALL provide directional layout (HORIZONTAL or VERTICAL) with configurable main/cross axis alignment, main axis sizing mode (MIN or MAX), and an optional `collapsible` boolean (default `false`) indicating whether the container's content can be collapsed at runtime.
 
 #### Scenario: Create vertical flex
 
@@ -21,6 +21,13 @@ Flex SHALL provide directional layout (HORIZONTAL or VERTICAL) with configurable
 **Given** a Flex built with `mainAxisSize = MIN`
 **When** the container is processed
 **Then** the container minimizes its size along the main axis to fit content
+
+#### Scenario: Create collapsible flex
+
+**Given** a Flex built with `collapsible = true`
+**When** the Flex is queried
+**Then** the Flex's `isCollapsible()` returns `true`
+**And** downstream generators can render collapse/expand behavior
 
 ---
 
