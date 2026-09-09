@@ -1,123 +1,80 @@
-# JUDO Meta UI - Project Documentation
+# judo-meta-ui — module agent doctrine
 
-## Project Overview
+## Module purpose
 
+`judo-meta-ui` is the estate's authority on *what a generated JUDO application's
+user interface is*, before a single line of frontend code exists: it owns the
+`ui` Ecore metamodel (`model/model/ui.ecore`, nsURIs
+`http://blackbelt.hu/judo/meta/ui` and `http://blackbelt.hu/judo/meta/ui/data`,
+116 classifiers), so a screen is a typed EMF instance rather than hand-written
+React. An `Application` owns `PageDefinition`s; a page owns `PageContainer` /
+`Flex` / `Tab` / `TabController` layout with `Size`, `SizeConstraint`, `Align`
+and `Spacer`; a container owns `Table` + `Column`, `Label`, `Link`, `Frame`,
+`Divider`, `IconImage` and the whole input family (`TextInput`, `TextArea`,
+`NumericInput`, `PasswordInput`, `DateInput`, `DateTimeInput`, `TimeInput`,
+`Checkbox`, `Switch`, `EnumerationCombo`, `EnumerationRadio`,
+`EnumerationToggleButtonbar`, `TrinaryLogicCombo`, `BinaryTypeInput`) under
+`InputValueConstraint`. Every user gesture is a `Button` bound to an `Action`
+whose behaviour is one of ~50 `ActionDefinition` subtypes — `OpenPageActionDefinition`,
+`OpenCreateFormActionDefinition`, `OpenAddSelectorActionDefinition`,
+`CallOperationActionDefinition`, `Bulk*`, `Autocomplete*`, `Filter*`,
+`Refresh*`, `Export*`, `Back`, `Cancel`, `Custom` — optionally gated by a
+`Confirmation`. `NavigationController` / `NavigationItem` /
+`AccessBasedNavigation` describe the shell menu, `Authentication` + `Claim` the
+identity surface, `Theme` the look. The `ui/data` sub-package (`ClassType`,
+`RelationType`, `AttributeType`, `EnumerationType`, `OperationType`,
+`OperationParameterType`, plus the primitive `*Type`s) is the anchor that binds
+each visual element back to the ASM/ESM type it actually renders — that binding
+is why the model is generatable rather than decorative.
 
-**Repository:** BlackBeltTechnology/judo-meta-ui
-**License:** Eclipse Public License 2.0 (EPL-2.0)
-**Java Version:** 21
-**Build System:** Maven 3.9.4+ with Eclipse Tycho 4.0.13
+Instances are **not** authored by hand: `judo-tatami-client`'s
+`judo-tatami-esm2ui` transformation derives the `Application` graph from an ESM
+model, and `runtime/judo-tatami-pipeline` drives that step. Downstream, the
+Handlebars template repositories under `template/` — `judo-ui-react-template`
+(the primary React frontend), `judo-ui-flutter-template`,
+`judo-ui-typescript-rest-template`, `judo-ui-e2e-template` — consume a UI model
+instance. The engine that runs them ships **here**: `generator-engine`
+(`UiGenerator`) plus `judo-ui-generator-maven-plugin`, so this repository owns
+both the schema and the machine that turns it into frontend source.
 
-1. Defines the **UI metamodel** for the JUDO platform using EMF (Eclipse Modeling Framework) — applications, pages, containers, tables, buttons, inputs, links, tabs, flex layouts, and their data bindings
-2. Provides EMF-generated Java model code (`src-gen/`) via MWE2 workflows with builder pattern, helpers, and runtime model support
-3. Ships as both an **Eclipse plugin** (with P2 feature/site) and a standalone **OSGi bundle** for non-Eclipse environments
-4. Includes a **Handlebars-based code generator engine** with SpringEL expressions, parallel template execution, and checksum-based incremental generation
-5. Wraps the generator engine in a **Maven plugin** (`generate` goal) for build-time UI code generation
+**Repository:** BlackBeltTechnology/judo-meta-ui ·
+**Artifact:** `hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.ui`
+(packaging `pom`, version `${revision}` = `1.1.0-SNAPSHOT`) ·
+**License:** EPL-2.0 · **Java:** 21 · **Build:** Maven 3.9.4+ / Eclipse Tycho 4.0.13.
 
-## Code Instructions
+## Reactor map
 
-1. First think through the problem, read the codebase for relevant files.
-2. Before you make any major changes, check in with me and I will verify the plan.
-3. Please every step of the way just give me a high level explanation of what changes you made.
-4. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
-5. Maintain a documentation file that describes how the architecture of the app works inside and out.
-6. Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer - give grounded and hallucination-free answers.
-7. For implementation use TDD (Test-Driven Development): write or update tests first to define the expected behaviour, verify they fail, then write the minimal implementation to make them pass.
-8. Use DRY (Don't Repeat Yourself): extract reusable logic into separate classes, utilities, or components. If the same pattern appears in multiple places, refactor it into a shared helper.
+The root `pom.xml` declares its `<modules>` inside the `modules` profile, which
+is active unless `-DskipModules=true` is passed. Build order is the declared
+order — `model` produces the artifact every other module consumes.
 
-## Code Instructions
+<modules>
+  <module>model</module>
+  <module>model-test</module>
+  <module>osgi</module>
+  <module>osgi-itest</module>
+  <module>generator-engine</module>
+  <module>generator-maven-plugin</module>
+  <module>generator-maven-plugin-test</module>
+  <module>feature</module>
+  <module>site</module>
+</modules>
 
-1. First think through the problem, read the codebase for relevant files.
-2. Before you make any major changes, check in with me and I will verify the plan.
-3. Please every step of the way just give me a high level explanation of what changes you made.
-4. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
-5. Maintain a documentation file that describes how the architecture of the app works inside and out.
-6. Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer - give grounded and hallucination-free answers.
-7. For implementation use TDD (Test-Driven Development): write or update tests first to define the expected behaviour, verify they fail, then write the minimal implementation to make them pass.
-8. Use DRY (Don't Repeat Yourself): extract reusable logic into separate classes, utilities, or components. If the same pattern appears in multiple places, refactor it into a shared helper.
+| Module | Artifact / packaging | What it contributes |
+|---|---|---|
+| `model` | `…meta.ui.model`, `eclipse-plugin` | The metamodel and everything derived from it: `ui.ecore` + `ui.genmodel`, the MWE2 workflow that regenerates `src-gen/` (EMF interfaces, `*Impl`, factory, package, builders, helpers, runtime model support), both validation paths — the fifteen Epsilon EVL scripts and the annotation-based Zeta rules (`UiJavaValidator`, `UiModelProvider`, `UiJavaValidationException`, rule classes `ActionValidations`, `ButtonValidations`, `ButtonGroupValidations`, `ColumnValidations`, `IconImageValidations`, `LabelValidations`, `NamedElementValidations`, `NavigationItemValidations`, `TabValidations`, extension `NamedElementExtensions`) — and the hand-written runtime (`UiModel` loading, `UiValidator`, `UiExecutionContext`, `UiUtils` layout helpers). Every other reactor module consumes or repackages this one. |
+| `model-test` | `…meta.ui.model.test`, `jar` | JUnit 5 proof that the runtime behaves: `UiModel` load/save round-trips, `UiValidator` EVL outcomes, the `UiExecutionContext` builder API, and `UiUtils` layout computation. Depends on `model` at test scope, so it exercises the published API rather than internals. |
+| `osgi` | `…meta.ui.osgi`, `bundle` (Felix) | Repackages `model` for non-Eclipse OSGi containers: exports every `hu.blackbelt.judo.meta.ui.*` package and ships `UiModelBundleTracker`, which discovers bundles carrying the `Ui-Models` manifest header and registers their `UiModel` as OSGi services. |
+| `osgi-itest` | `…meta.ui.osgi.itest`, `jar` | Pax Exam tests that boot an Apache Karaf 4.4.7 container and assert the bundle really resolves there — activation and service registration, the check unit tests structurally cannot make. |
+| `generator-engine` | `…meta.ui.generator-engine`, `bundle` | `UiGenerator`: loads a UI model, filters it down to the `Application`s in scope, and executes Handlebars templates with SpringEL expressions in parallel over `CompletableFuture`. Owns layered template overrides, `.generator-ignore` handling, and checksum-based incremental generation with user-modification detection and obsolete-file cleanup. |
+| `generator-maven-plugin` | `judo-ui-generator-maven-plugin`, `maven-plugin` | The build-time face of the engine: a `generate` goal bound to `generate-resources` that resolves the UI model artifact, scans the plugin classpath for `@TemplateHelper` and `@ContextAccessor` classes, loads property files, and delegates to `UiGenerator.generateToDirectory()`. This is what a frontend template project actually invokes. |
+| `generator-maven-plugin-test` | `…generator-maven-plugin-test`, `jar` | Integration tests that run the plugin end-to-end against fixture templates, covering the override layering and checksum behaviour the engine unit tests cannot reach from inside. |
+| `feature` | `…meta.ui.feature`, `eclipse-feature` | The installable Eclipse feature grouping the plugin so the metamodel is consumable from an IDE workspace. Pure descriptor module — no sources. |
+| `site` | `…meta.ui.site`, `eclipse-repository` | Builds the P2 update site published for "Install New Software" and consumed as a P2 repository by downstream Tycho builds. |
 
-## Directory Structure
+## Build commands
 
-```
-judo-meta-ui/
-├── model/                    # Eclipse plugin: Ecore metamodel + EMF-generated code
-│   ├── model/                #   ui.ecore, ui.genmodel
-│   ├── src/main/epsilon/     #   Epsilon EVL validation scripts
-│   ├── src/workflow/         #   MWE2 code generation workflow
-│   └── src-gen/              #   Generated EMF Java sources (DO NOT EDIT)
-├── model-test/               # JUnit 5 tests for model loading, validation, utilities
-├── osgi/                     # OSGi bundle repackaging model for standalone use
-├── osgi-itest/               # OSGi integration tests (PAX Exam + Karaf)
-├── generator-engine/         # Core Handlebars/SpEL generation engine
-├── generator-maven-plugin/   # Maven plugin wrapping the generator engine
-├── generator-maven-plugin-test/ # Integration tests for the Maven plugin
-├── feature/                  # Eclipse P2 feature definition
-├── site/                     # Eclipse P2 update site
-├── .github/workflows/        # GitHub Actions CI/CD workflows
-└── .mvn/                     # Maven wrapper and extensions
-```
-
-## Core Modules
-
-### Metamodel Layer
-
-| Module | Type | Purpose |
-|--------|------|---------|
-| `model/` | eclipse-plugin | Ecore metamodel (`ui.ecore`) and EMF-generated Java code. MWE2 workflow generates EMF interfaces, implementations, builders, helpers, and runtime model support into `src-gen/`. |
-| `model-test/` | jar | Unit tests for `UiModel` loading, `UiValidator` (Epsilon EVL), `UiExecutionContext` builder API, and `UiUtils` layout utilities. |
-
-### Integration Layer
-
-| Module | Type | Purpose |
-|--------|------|---------|
-| `osgi/` | bundle | Repackages model for non-Eclipse OSGi environments. `UiModelBundleTracker` discovers bundles with `Ui-Models` manifest header and registers `UiModel` as OSGi services. Exports all `hu.blackbelt.judo.meta.ui.*` packages. |
-| `osgi-itest/` | jar | OSGi integration tests using PAX Exam with Apache Karaf 4.4.7. Verifies bundle activation and service registration. |
-
-### Generator Layer
-
-| Module | Type | Purpose |
-|--------|------|---------|
-| `generator-engine/` | bundle | Core generation engine (`UiGenerator`). Loads UI model, filters applications, processes Handlebars templates with SpringEL expressions in parallel via `CompletableFuture`. Supports checksum-based incremental generation, layered template overrides, and `.generator-ignore` files. |
-| `generator-maven-plugin/` | maven-plugin | Maven Mojo (`generate` goal, `generate-resources` phase). Resolves UI model artifacts, scans classpath for `@TemplateHelper` and `@ContextAccessor` classes, loads property files, and delegates to `UiGenerator.generateToDirectory()`. |
-| `generator-maven-plugin-test/` | jar | Integration tests for the Maven plugin. |
-
-### Eclipse Distribution
-
-| Module | Type | Purpose |
-|--------|------|---------|
-| `feature/` | eclipse-feature | P2 feature definition for Eclipse IDE installation. |
-| `site/` | eclipse-repository | P2 update site — all built versions compiled as installable update sites. |
-
-## Technology Stack
-
-### Core Technologies
-- **Eclipse EMF** 2.38.0 (Ecore metamodel framework) / 2.41.0 (Common)
-- **Eclipse Tycho** 4.0.13 (Eclipse build orchestration for Maven)
-- **Xtext** 2.39.0 (language infrastructure)
-- **MWE2** 2.13.0 (Modeling Workflow Engine for code generation)
-- **Epsilon** 2.8.0 (model validation via EVL scripts)
-- **OSGi** 7.0.0 (modular runtime)
-- **Spring Framework** 6.2.7 (SpEL expression evaluation in generator)
-- **Jackson** 2.17.2 (JSON processing)
-- **Lombok** 1.18.34 (boilerplate reduction, delombok for Javadoc)
-
-### Build & Quality
-- **Maven** 3.9.4+ (with wrapper `./mvnw`)
-- **JUnit Jupiter** 5.9.1 (unit testing)
-- **PAX Exam** 4.13.5 + Karaf 4.4.7 (OSGi integration testing)
-- **JaCoCo** 0.8.12 (code coverage)
-- **SonarQube** 3.9.1 (code quality metrics)
-- **Maven Surefire** 3.5.1 (test execution)
-
-### JUDO Ecosystem Dependencies
-- `hu.blackbelt.judo.generator:judo-generator-commons` — shared generator utilities, `@TemplateHelper` / `@ContextAccessor` annotations
-- `hu.blackbelt.epsilon:epsilon-runtime-*` — Epsilon model transformation and validation runtime
-- `hu.blackbelt.eclipse:emf-genmodel-generator` — EMF code generation support
-- `hu.blackbelt.judo.eclipse:emf-genmodel-generator` — JUDO-specific EMF code generation extensions
-- `hu.blackbelt.osgi.utils:osgi-api` — OSGi utility APIs
-- `hu.blackbelt.judo.cli:judo-cli-api` — CLI API integration
-
-## Build Commands
+Use the bundled Maven wrapper (`./mvnw`), never a repo-root `mvn`.
 
 ```bash
 ./mvnw clean install                          # Full build (all modules)
@@ -128,11 +85,14 @@ judo-meta-ui/
 ./mvnw clean test -pl model-test -Dtest=UiModelLoaderTest  # Single test class
 ```
 
-### Maven Profiles
+**Code generation in Eclipse:** right-click `model/src/workflow/generateModel.mwe2`
+→ Run As → MWE2 Workflow.
+
+### Maven profiles
 
 | Profile | Purpose |
 |---------|---------|
-| `modules` | Default — includes all submodules. Disable with `-DskipModules=true`. |
+| `modules` | Active by default (`skipModules != true`). Includes all nine submodules. Disable with `-DskipModules=true`. |
 | `sign-artifacts` | GPG-sign all artifacts. |
 | `release-dummy` | Deploy to `/tmp` for local testing. |
 | `release-judong` | Deploy to JUDO Nexus (`nexus.judo.technology`). |
@@ -140,50 +100,142 @@ judo-meta-ui/
 | `generate-github-asciidoc-diagrams` | Generate documentation diagrams. |
 | `update-source-code-license` | Update EPL-2.0 license headers. |
 
-## Key Configuration Files
+## Technology stack
 
-| File | Purpose |
-|------|---------|
-| `pom.xml` | Parent POM with version management, dependency management, plugin configuration, and profile definitions |
-| `model/model/ui.ecore` | Ecore metamodel — the single source of truth for all UI model types |
-| `model/model/ui.genmodel` | EMF generation model — controls how Java code is generated from the Ecore |
-| `model/src/workflow/generateModel.mwe2` | MWE2 workflow — runs EMF code generation, builder generation, helper generation, and runtime model generation |
-| `model/src/main/epsilon/validations/*.evl` | Epsilon Validation Language scripts — model constraint checking for actions, buttons, columns, labels, links, navigation items, pages, tables, tabs |
-| `logback-test.xml` | Test logging configuration (root level) |
-| `.mvn/extensions.xml` | Maven extensions (wagon-file, wagon-webdav-jackrabbit) |
-| `.mvn/jvm.config` | JVM options for Maven execution |
+- **Eclipse EMF** 2.38.0 (Common 2.41.0) — Ecore metamodel framework
+- **Eclipse Tycho** 4.0.13 — Eclipse plugin / feature / P2 site builds
+- **Xtext** 2.39.0 and **MWE2** 2.13.0 — code-generation workflow infrastructure
+- **Epsilon** 2.8.0 — EVL constraint checking
+- **OSGi** 7.0.0 — modular runtime
+- **Spring Framework** 6.2.7 — SpEL expression evaluation inside the generator
+- **Jackson** 2.17.2 — JSON processing
+- **Lombok** 1.18.34 — boilerplate reduction, delombok for Javadoc (non-Tycho modules only)
+- **Maven** 3.9.4+ (wrapper `./mvnw`), **JUnit Jupiter** 5.9.1, **Surefire** 3.5.1
+- **Pax Exam** 4.13.5 + **Karaf** 4.4.7 — OSGi integration testing
+- **JaCoCo** 0.8.12, **SonarQube** 3.9.1 — coverage and quality metrics
 
-## Development Environment
+**JUDO ecosystem dependencies:** `hu.blackbelt.judo.generator:judo-generator-commons`
+(shared generator utilities, the `@TemplateHelper` / `@ContextAccessor`
+annotations), `hu.blackbelt.epsilon:epsilon-runtime-*`,
+`hu.blackbelt.eclipse:emf-genmodel-generator` and its
+`hu.blackbelt.judo.eclipse` variant, `hu.blackbelt.osgi.utils:osgi-api`,
+`hu.blackbelt.judo.cli:judo-cli-api`.
 
-**Required:**
-- Java 21 JDK
-- Maven 3.9.4+ (or use included `./mvnw` wrapper)
-- BlackBelt Nexus credentials in `~/.m2/settings.xml` (for non-public dependencies)
+## Architecture pointers
 
-**For Eclipse development:**
-- m2e, Epsilon, Modeling Tools plugins (or use prebuilt JUDO Eclipse)
-- XText, XTend, MWE, MWE2 features (for running code generation workflows)
+- `model/model/ui.ecore` — the metamodel and single source of truth for every UI type; `model/model/ui.genmodel` controls how EMF generates Java from it.
+- `model/src/workflow/generateModel.mwe2` — MWE2 workflow orchestrating EMF code generation plus builder, helper and runtime-model generation into `model/src-gen/`.
+- `model/src/main/epsilon/validations/` — the EVL constraint scripts, one per concern: `action.evl`, `actionDefinition.evl`, `actionGroup.evl`, `button.evl`, `column.evl`, `iconImage.evl`, `label.evl`, `link.evl`, `namedElement.evl`, `navigationItem.evl`, `pageDefinition.evl`, `tab.evl`, `table.evl`, `ui.evl`, `ui-plugin-validation.evl`. `UiValidator` executes them. `model/src/main/java/hu/blackbelt/judo/meta/ui/validation/` holds the Zeta (annotation-based Java) counterpart driven by `UiJavaValidator`.
+- The root `pom.xml` is the parent POM: version and dependency management, plugin management, and every profile listed above.
+- Test logging is driven by the repo-root `logback-test.xml`.
+- `.mvn/extensions.xml` wires the `wagon-file` and `wagon-webdav-jackrabbit` extensions; `.mvn/jvm.config` sets the JVM options Maven runs under.
+- [README.md](./README.md) — project overview, build instructions, architecture diagrams.
+- [.github/CIFLOW.md](./.github/CIFLOW.md) — branching strategy, version numbering, GitHub Actions pipeline.
+- [generator-maven-plugin/README.md](./generator-maven-plugin/README.md) — plugin configuration, template system, override mechanism.
 
-## Git Workflow
+## Development environment
 
-- **Main Branch:** `develop`
-- **Versioning:** `1.1.0-SNAPSHOT` (CI computes `1.1.0.YYYYMMDD_HHmmss_commitId_branchName` for development builds)
-- **Branching Model:** GitFlow — `develop`, `feature/JNG-xxx_*`, `bugfix/JNG-xxx_*`, `support/JNG-xxx_*`, `hotfix/JNG-xxx_*`, `release/*`, `master`
-- **Commit Rule:** Every commit must reference a JIRA ticket (`JNG-xxx`)
-- **CI:** GitHub Actions with JDK 21 Zulu — builds on push to `develop` and PRs to `develop`/`master`/`release/*`/`increment/*`
+**Required:** Java 21 JDK · Maven 3.9.4+ (or `./mvnw`) · BlackBelt Nexus
+credentials in `~/.m2/settings.xml` — non-public dependencies do not resolve
+without them.
 
-## Important Notes
+**For Eclipse IDE development:** m2e, Epsilon and Modeling Tools plugins (or the
+prebuilt JUDO Eclipse); XText, XTend, MWE and MWE2 features for running the
+code-generation workflows.
 
-1. **Never hand-edit files in `model/src-gen/`** — these are regenerated by the MWE2 workflow from `ui.ecore` and `ui.genmodel`
-2. **Tycho + Maven coexistence** — Maven `-SNAPSHOT` versions map to Eclipse `.qualifier` versions; the CI handles translation via Tycho versions plugin
-3. **Lombok is not used in Eclipse plugin modules** — Tycho does not support Lombok directly; all model code is EMF-generated
-4. **Template overrides are layered** — URIs in `generator-maven-plugin` configuration are loaded in reverse order (last wins); templates can be replaced, decorated (`.override.hbs`), or excluded
-5. **Checksum tracking** — the generator engine tracks file checksums for incremental generation, user modification detection, and cleanup of obsolete files
-6. **Validation rules** — model constraints are defined as Epsilon EVL scripts in `model/src/main/epsilon/validations/` and executed via `UiValidator`
-7. **OSGi service registration** — `UiModelBundleTracker` in the `osgi` module automatically discovers and registers `UiModel` instances from bundles with the `Ui-Models` manifest header
+## Git workflow
 
-## Related Documentation
+- **Main branch:** `develop`
+- **Versioning:** `1.1.0-SNAPSHOT`; CI computes `1.1.0.YYYYMMDD_HHmmss_commitId_branchName` for development builds
+- **Branching model:** GitFlow — `develop`, `feature/JNG-xxx_*`, `bugfix/JNG-xxx_*`, `support/JNG-xxx_*`, `hotfix/JNG-xxx_*`, `release/*`, `master`
+- **Commit rule:** every commit must reference a JIRA ticket (`JNG-xxx`)
+- **CI:** GitHub Actions on JDK 21 Zulu — builds on push to `develop` and on PRs to `develop` / `master` / `release/*` / `increment/*`
 
-- [README.md](./README.md) — project overview, build instructions, and architecture diagrams
-- [CI/CD Flow](./.github/CIFLOW.md) — branching strategy, version numbering, and GitHub Actions pipeline
-- [Generator Maven Plugin](./generator-maven-plugin/README.md) — plugin configuration, template system, and override mechanism
+## Scope guard — invariants an edit must not break
+
+1. **Never hand-edit `model/src-gen/`** — it is regenerated from `ui.ecore` + `ui.genmodel` by the MWE2 workflow on every build. Hand-written code belongs in `src/main/java/`.
+2. **Tycho + Maven version duality is tooling-owned** — Maven `-SNAPSHOT` maps to Eclipse `.qualifier`; the Tycho versions plugin performs the translation. Never hand-sync them.
+3. **Lombok cannot be used in Eclipse plugin modules** — Tycho does not support Lombok annotation processing; all model code there is EMF-generated.
+4. **Template overrides are layered** — template URIs in the `generator-maven-plugin` configuration load in reverse order (last wins). A template can be replaced, decorated via `.override.hbs`, or excluded.
+5. **Checksum tracking is load-bearing** — the generator engine tracks file checksums to drive incremental generation, detect user modifications, and clean up obsolete output. Breaking it silently overwrites user edits.
+6. **Validation has exactly two homes** — Epsilon EVL scripts under `model/src/main/epsilon/validations/` (run by `UiValidator`) and Zeta annotation rules under `model/src/main/java/hu/blackbelt/judo/meta/ui/validation/rules/` (run by `UiJavaValidator`). A constraint added to one and not the other silently diverges the two paths; do not scatter equivalent checks anywhere else.
+7. **`Ui-Models` manifest header is a contract** — `UiModelBundleTracker` discovers and registers `UiModel` instances from bundles carrying it. Downstream bundles depend on that header name.
+8. **Nexus credentials required** — see Development environment.
+
+## Code instructions
+
+1. First think through the problem, read the codebase for relevant files.
+2. Before you make any major changes, check in with me and I will verify the plan.
+3. Please every step of the way just give me a high level explanation of what changes you made.
+4. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
+5. Maintain a documentation file that describes how the architecture of the app works inside and out.
+6. Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer - give grounded and hallucination-free answers.
+7. For implementation use TDD (Test-Driven Development): write or update tests first to define the expected behaviour, verify they fail, then write the minimal implementation to make them pass.
+8. Use DRY (Don't Repeat Yourself): extract reusable logic into separate classes, utilities, or components. If the same pattern appears in multiple places, refactor it into a shared helper.
+
+<!-- dox-doctrine -->
+## Documentation Update Protocol (WRITE discipline)
+
+Per-directory `AGENTS.md` files form a tree. Each directory `AGENTS.md` is the
+per-file record for the files in that directory. This module-root `AGENTS.md`
+holds doctrine + architecture pointers only — never a per-file index.
+
+**Keep the root lean.** This file loads into every agent turn — every byte costs
+tokens on every turn. A verbose root file buries the rules the model must follow
+(signal dilution) and measurably degrades adherence; a lean file keeps doctrine
+salient. Default assumption: your update does NOT belong in the root — route it
+by the table below.
+
+**Route every doc update by kind:**
+
+| Kind of update | Goes in |
+|---|---|
+| New file in a directory, or its per-file detail / change history | Nearest directory `AGENTS.md`. Add a `` | `<basename>` | <purpose> | `` row, path-alphabetical. |
+| Data flow, protocol, architecture rationale | `docs/architecture.md` or a `docs/<topic>.md` |
+| End-user / developer setup | `README.md` |
+| Cross-cutting rule every agent needs every turn (rare) | this module-root `AGENTS.md` |
+
+**Read before editing (chain walk).** Before editing a file, read the nearest
+`AGENTS.md` chain root→leaf so you know the file's recorded purpose, contracts,
+and change history. Do not edit blind.
+
+**Update after editing (closeout pass).** After changing a file, update its row
+in the nearest directory `AGENTS.md`: find the file's row, update its purpose in
+place; if absent, add it in path-alphabetical order. New directory → scaffold
+its `AGENTS.md`. One row per file. The purpose carries a one-line summary, key
+exported symbols, contracts/invariants, and `See change: <id>` history.
+
+**Row style (caveman).** Short declarative fragments. Drop articles. Subject →
+verb → object, present tense. One fact per row. Prefer concrete tokens (paths,
+symbols, env vars) over prose. Keep identifiers verbatim.
+
+**Size rule — split an over-large directory `AGENTS.md` file-based.** pi
+auto-injects a directory `AGENTS.md` on every turn when cwd sits at/below it, so
+an over-large directory `AGENTS.md` is not supported. Split it file-based: a row
+exceeding the length threshold promotes to a per-file `<File>.AGENTS.md`
+sidecar carrying that file's full detail (including every `See change:`). The
+sidecar is pull-only — its name is not `AGENTS.md`, so pi never auto-injects it
+— yet it stays search-indexed (`agents` doc_type). The directory `AGENTS.md`
+keeps a one-line summary plus a `→ see `<File>.AGENTS.md`` pointer. Rows within
+the threshold stay verbatim (lossless).
+
+## Finding docs (READ discipline)
+
+`kb_*` tools are faster and cheaper than raw search — they return a one-line
+purpose + key exports per file, not raw bytes. **This fires on the ACTION, not
+the intent** — before you `grep`/`rg` for a symbol, `cat`/read a file to learn
+what it does, or chase an import, the kb call goes first. It fires **even
+mid-task when you already know the file**; knowing the file does not exempt you.
+When your reflex is the left column, run the right column instead:
+
+| You're about to… | Do this FIRST instead |
+|---|---|
+| `grep -rn "SymbolName" src/` — find where a fn / type / const lives | `kb_search --doc-type agents "SymbolName"` — tree indexes key exports per file |
+| `grep -rn "feature\|topic" src/` — how does X work / where's X handled | `kb_search "feature topic"` |
+| `cat` / read a file just to learn its purpose before editing | `kb agents <path>` — one-line purpose + exports + change history |
+| chase imports / callers across files | `kb_neighbors <path\|heading>` |
+| read one doc section in full | `kb_get <path> <section>` |
+
+**Fall-through (explicit):** if the kb call returns nothing relevant, `rg` /
+source read is allowed — then add the missing directory `AGENTS.md` row per the
+WRITE discipline. kb does NOT replace grep; it goes first.
