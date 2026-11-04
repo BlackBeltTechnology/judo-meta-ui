@@ -41,6 +41,9 @@ public class NamedElementValidations {
     public static final String CONSTRAINT_NAMED_ELEMENT_IS_UNIQUE_IN_ITS_CONTAINER = "NamedElementIsUniqueInItsContainer";
     public static final String CONSTRAINT_NAMED_ELEMENT_HAVE_TO_BE_IN_APPLICATION = "NamedElementHaveToBeInApplication";
 
+    /** Validation context attribute mirroring the EVL {@code ignoreRootElementValidation} variable. */
+    public static final String IGNORE_ROOT_ELEMENT_VALIDATION = "ignoreRootElementValidation";
+
     /**
      * Constraint: NamedElementIsUniqueInItsContainer
      * 
@@ -94,7 +97,8 @@ public class NamedElementValidations {
     /**
      * Constraint: NamedElementHaveToBeInApplication
      * 
-     * <p>Check: has container OR is Application</p>
+     * <p>Check: has container OR is Application OR context attribute
+     * {@value #IGNORE_ROOT_ELEMENT_VALIDATION} is true (EVL: {@code ignoreRootElementValidation ?: false})</p>
      */
     @Constraint(
         name = CONSTRAINT_NAMED_ELEMENT_HAVE_TO_BE_IN_APPLICATION,
@@ -104,8 +108,9 @@ public class NamedElementValidations {
         return (element, ctx) -> {
             NamedElement self = (NamedElement) element;
             
-            // Pass if has container or is Application
-            if (self.eContainer() != null || self instanceof Application) {
+            // Pass if has container or is Application, or root-element validation is switched off
+            if (self.eContainer() != null || self instanceof Application
+                    || Boolean.TRUE.equals(ctx.getAttribute(IGNORE_ROOT_ELEMENT_VALIDATION))) {
                 return ValidationResult.pass();
             }
             

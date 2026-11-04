@@ -20,8 +20,11 @@ package hu.blackbelt.judo.meta.ui.validation.rules;
  * #L%
  */
 
+import hu.blackbelt.judo.meta.ui.Alignment;
 import hu.blackbelt.judo.meta.ui.ButtonGroup;
+import hu.blackbelt.judo.meta.ui.Container;
 import hu.blackbelt.judo.zeta.annotation.Constraint;
+import hu.blackbelt.judo.zeta.annotation.Critique;
 import hu.blackbelt.judo.zeta.annotation.ValidationContext;
 import hu.blackbelt.judo.zeta.validation.core.Severity;
 import hu.blackbelt.judo.zeta.validation.core.ValidationResult;
@@ -37,6 +40,63 @@ public class ButtonGroupValidations {
 
     // Constraint names
     public static final String CONSTRAINT_BUTTON_GROUP_HAS_LABEL_OR_ICON = "ButtonGroupHasLabelOrIcon";
+    public static final String CONSTRAINT_FLOATING_ONLY_ON_CONTAINER_ACTION_BUTTON_GROUPS = "FloatingOnlyOnContainerActionButtonGroups";
+    public static final String CRITIQUE_ALIGNMENT_MUST_BE_CORNER_FOR_FAB = "AlignmentMustBeCornerForFab";
+
+    /**
+     * Constraint: FloatingOnlyOnContainerActionButtonGroups
+     *
+     * <p>Guard: isFab</p>
+     * <p>Check: contained by a Container (not a Table or Link)</p>
+     */
+    @Constraint(
+        name = CONSTRAINT_FLOATING_ONLY_ON_CONTAINER_ACTION_BUTTON_GROUPS,
+        message = "Floating Button Group is only valid on Container action button groups, not on Table or Link"
+    )
+    public ValidationRule floatingOnlyOnContainerActionButtonGroups() {
+        return (element, ctx) -> {
+            ButtonGroup self = (ButtonGroup) element;
+            if (!self.isIsFab() || self.eContainer() instanceof Container) {
+                return ValidationResult.pass();
+            }
+            String fqName = ctx.call(self, "getFQName");
+            return ValidationResult.fail(
+                CONSTRAINT_FLOATING_ONLY_ON_CONTAINER_ACTION_BUTTON_GROUPS,
+                "Floating Button Group " + fqName + " is only valid on Container action button groups, not on Table or Link.",
+                Severity.ERROR,
+                self
+            );
+        };
+    }
+
+    /**
+     * Critique: AlignmentMustBeCornerForFab
+     *
+     * <p>Guard: isFab (alignment is a non-null enum, so always defined)</p>
+     * <p>Check: alignment is one of the four corners</p>
+     */
+    @Critique(
+        name = CRITIQUE_ALIGNMENT_MUST_BE_CORNER_FOR_FAB,
+        message = "Floating Button Group has a non-corner alignment. It will default to BOTTOM_RIGHT"
+    )
+    public ValidationRule alignmentMustBeCornerForFab() {
+        return (element, ctx) -> {
+            ButtonGroup self = (ButtonGroup) element;
+            Alignment alignment = self.getAlignment();
+            if (!self.isIsFab() || alignment == null
+                    || alignment == Alignment.TOP_LEFT || alignment == Alignment.TOP_RIGHT
+                    || alignment == Alignment.BOTTOM_LEFT || alignment == Alignment.BOTTOM_RIGHT) {
+                return ValidationResult.pass();
+            }
+            String fqName = ctx.call(self, "getFQName");
+            return ValidationResult.fail(
+                CRITIQUE_ALIGNMENT_MUST_BE_CORNER_FOR_FAB,
+                "Floating Button Group " + fqName + " has a non-corner alignment. It will default to BOTTOM_RIGHT.",
+                Severity.WARNING,
+                self
+            );
+        };
+    }
 
     /**
      * Constraint: ButtonGroupHasLabelOrIcon

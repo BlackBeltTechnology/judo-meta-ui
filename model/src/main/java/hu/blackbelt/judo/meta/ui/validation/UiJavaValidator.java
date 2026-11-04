@@ -69,6 +69,19 @@ public class UiJavaValidator {
      * @return list of validation failures (empty if all valid)
      */
     public static List<ValidationResult> validate(Logger log, UiModel uiModel) {
+        return validate(log, uiModel, false);
+    }
+
+    /**
+     * Validate a UI model and return validation results.
+     *
+     * @param log the logger
+     * @param uiModel the UI model to validate
+     * @param ignoreRootElementValidation when true, elements outside an Application are not reported
+     *                                    (EVL variable {@code ignoreRootElementValidation})
+     * @return list of validation failures (empty if all valid)
+     */
+    public static List<ValidationResult> validate(Logger log, UiModel uiModel, boolean ignoreRootElementValidation) {
         // Create registries
         ValidationRegistry validationRegistry = new ValidationRegistry();
         ExtensionMethodRegistry extensionRegistry = new ExtensionMethodRegistry();
@@ -91,6 +104,7 @@ public class UiJavaValidator {
             extensionRegistry
         );
         context.setValidationRegistry(validationRegistry);
+        context.setAttribute(NamedElementValidations.IGNORE_ROOT_ELEMENT_VALIDATION, ignoreRootElementValidation);
 
         // Create executor (false = sequential execution, no parallel processing)
         ValidationExecutor executor = new ValidationExecutor(validationRegistry, context, false);
@@ -132,8 +146,23 @@ public class UiJavaValidator {
             UiModel uiModel, 
             Collection<String> expectedErrors, 
             Collection<String> expectedWarnings) throws UiJavaValidationException {
+        validateUi(log, uiModel, expectedErrors, expectedWarnings, false);
+    }
 
-        List<ValidationResult> results = validate(log, uiModel);
+    /**
+     * Validate a UI model and check against expected errors and warnings.
+     *
+     * @param ignoreRootElementValidation when true, elements outside an Application are not reported
+     * @throws UiJavaValidationException if validation results don't match expectations
+     */
+    public static void validateUi(
+            Logger log,
+            UiModel uiModel,
+            Collection<String> expectedErrors,
+            Collection<String> expectedWarnings,
+            boolean ignoreRootElementValidation) throws UiJavaValidationException {
+
+        List<ValidationResult> results = validate(log, uiModel, ignoreRootElementValidation);
 
         // Separate errors and warnings
         Set<String> actualErrors = results.stream()

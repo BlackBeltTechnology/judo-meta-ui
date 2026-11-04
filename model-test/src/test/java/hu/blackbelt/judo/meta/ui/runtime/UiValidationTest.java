@@ -206,9 +206,10 @@ public class UiValidationTest {
         }
     }
 
-    @Test
-    void testFloatingButtonGroupOnTableProducesError() throws Exception {
-        this.validatorType = ValidatorType.EVL;
+    @ParameterizedTest(name = "testFloatingButtonGroupOnTableProducesError [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testFloatingButtonGroupOnTableProducesError(ValidatorType type) throws Exception {
+        this.validatorType = type;
 
         ButtonGroup floatingOnTable = newButtonGroupBuilder().withName("floatingOnTable").withLabel("Actions").build();
         floatingOnTable.setIsFab(true);
@@ -242,9 +243,10 @@ public class UiValidationTest {
                 ImmutableList.of());
     }
 
-    @Test
-    void testFloatingButtonGroupOnLinkProducesError() throws Exception {
-        this.validatorType = ValidatorType.EVL;
+    @ParameterizedTest(name = "testFloatingButtonGroupOnLinkProducesError [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testFloatingButtonGroupOnLinkProducesError(ValidatorType type) throws Exception {
+        this.validatorType = type;
 
         ButtonGroup floatingOnLink = newButtonGroupBuilder().withName("floatingOnLink").withLabel("Actions").build();
         floatingOnLink.setIsFab(true);
@@ -277,9 +279,10 @@ public class UiValidationTest {
                 ImmutableList.of());
     }
 
-    @Test
-    void testFloatingButtonGroupNonCornerPositionProducesWarning() throws Exception {
-        this.validatorType = ValidatorType.EVL;
+    @ParameterizedTest(name = "testFloatingButtonGroupNonCornerPositionProducesWarning [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testFloatingButtonGroupNonCornerPositionProducesWarning(ValidatorType type) throws Exception {
+        this.validatorType = type;
 
         ButtonGroup floatingWithCenter = newButtonGroupBuilder().withName("floatingCenter").withLabel("Actions").build();
         floatingWithCenter.setIsFab(true);
