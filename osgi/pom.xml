@@ -22,8 +22,21 @@
 				<extensions>true</extensions>
 				<configuration>
 					<instructions>
-						<Export-Package>
-                            hu.blackbelt.judo.meta.ui*;version=${project.version},
+						<Import-Package>
+                            hu.blackbelt.judo.cli.api;resolution:=optional,
+                            org.eclipse.emf.common.notify;version="[2.30,3)",
+                            org.eclipse.emf.common.notify.impl;version="[2.30,3)",
+                            org.eclipse.emf.common.util;version="[2.30,3)",
+                            org.eclipse.emf.ecore;version="[2.21,3)",
+                            org.eclipse.emf.ecore.impl;version="[2.21,3)",
+                            org.eclipse.emf.ecore.plugin;version="[2.21,3)",
+                            org.eclipse.emf.ecore.resource;version="[2.21,3)",
+                            org.eclipse.emf.ecore.resource.impl;version="[2.21,3)",
+                            org.eclipse.emf.ecore.util;version="[2.21,3)",
+                            org.eclipse.emf.ecore.xmi;version="[2.21,3)",
+                            org.eclipse.emf.ecore.xmi.impl;version="[2.21,3)",
+                            org.eclipse.emf.ecore.xml.type;version="[2.21,3)",
+                            <!-- Epsilon is optional (EVL validator only); was wrongly in Export-Package, which embedded and re-exported epsilon-runtime-execution. split-etl-artifacts -->
                             hu.blackbelt.epsilon.runtime.execution;resolution:=optional,
                             hu.blackbelt.epsilon.runtime.execution.api;resolution:=optional,
                             hu.blackbelt.epsilon.runtime.execution.contexts;resolution:=optional,
@@ -31,6 +44,12 @@
                             hu.blackbelt.epsilon.runtime.execution.impl;resolution:=optional,
                             hu.blackbelt.epsilon.runtime.execution.model.emf;resolution:=optional,
                             org.eclipse.epsilon.common.util;resolution:=optional,
+                            hu.blackbelt.epsilon.*;resolution:=optional,
+                            org.eclipse.epsilon.*;resolution:=optional,
+                            *
+                        </Import-Package>
+						<Export-Package>
+                            hu.blackbelt.judo.meta.ui*;version=${project.version}
                         </Export-Package>
 						<Include-Resource>{maven-resources},meta/ui=../model/model,validations=../model/src/main/epsilon/validations</Include-Resource>
 					</instructions>
@@ -67,19 +86,16 @@
         <dependency>
             <groupId>org.eclipse.emf</groupId>
             <artifactId>org.eclipse.emf.common</artifactId>
-			<version>2.12.0</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.eclipse.emf</groupId>
             <artifactId>org.eclipse.emf.ecore</artifactId>
-			<version>2.12.0</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.eclipse.emf</groupId>
             <artifactId>org.eclipse.emf.ecore.xmi</artifactId>
-			<version>2.12.0</version>
             <scope>compile</scope>
         </dependency>
         <dependency>

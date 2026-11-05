@@ -89,11 +89,21 @@ public class UiValidator {
     }
 
     public static void validateUiInJava(Logger log, UiModel uiModel, Collection<String> expectedErrors, Collection<String> expectedWarnings) throws UiValidationException {
+        validateUiInJava(log, uiModel, expectedErrors, expectedWarnings, false);
+    }
 
-        Collection<String> errors = new ArrayList<>();
-        Collection<String> warnings = new ArrayList<>();
-
-        validate(log, expectedErrors, expectedWarnings, errors, warnings);
+    /**
+     * Java (Zeta) UI validation — the fallback when the Epsilon executor is not on the classpath.
+     * Runs {@link hu.blackbelt.judo.meta.ui.validation.UiJavaValidator}; same expectation semantics as the EVL path.
+     */
+    public static void validateUiInJava(Logger log, UiModel uiModel, Collection<String> expectedErrors, Collection<String> expectedWarnings,
+                                        boolean ignoreRootElementValidation) throws UiValidationException {
+        try {
+            hu.blackbelt.judo.meta.ui.validation.UiJavaValidator.validateUi(
+                    log, uiModel, expectedErrors, expectedWarnings, ignoreRootElementValidation);
+        } catch (hu.blackbelt.judo.meta.ui.validation.UiJavaValidationException e) {
+            throw new UiValidationException(e.getMessage(), e);
+        }
     }
 
     public static void validateUi(Logger log, UiModel uiModel) throws UiValidationException, UiModel.UiValidationException {
@@ -106,7 +116,7 @@ public class UiValidator {
 
     public static void validateUi(Logger log, UiModel uiModel, Collection<String> expectedErrors, Collection<String> expectedWarnings, boolean ignoreRootElementValidation) throws UiValidationException, UiModel.UiValidationException {
         UiValidatorExecutor uiValidatorExecutor = ReflectiveUiValidatorFactory.createExecutor("hu.blackbelt.judo.meta.ui.runtime.UiEpsilonValidatorExecutor", () -> {
-            validateUiInJava(log, uiModel, expectedErrors, expectedWarnings);
+            validateUiInJava(log, uiModel, expectedErrors, expectedWarnings, ignoreRootElementValidation);
         });
         uiValidatorExecutor.setSource(log, uiModel, ignoreRootElementValidation);
         uiValidatorExecutor.execute(expectedErrors, expectedWarnings);
