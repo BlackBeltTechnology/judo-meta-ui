@@ -199,5 +199,20 @@
            	<groupId>hu.blackbelt.judo.cli</groupId>
            	<artifactId>judo-cli-api</artifactId>
         </dependency>
+
+        <!-- Judo Zeta validation framework. Compile scope: UiValidator falls back to UiJavaValidator when the
+             Epsilon executor is absent (Zeta-only runtimes), so consumers need it at runtime (as judo-meta-psm). -->
+        <dependency>
+            <groupId>hu.blackbelt.judo.zeta</groupId>
+            <artifactId>hu.blackbelt.judo.zeta.common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.zeta</groupId>
+            <artifactId>hu.blackbelt.judo.zeta.annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.zeta</groupId>
+            <artifactId>hu.blackbelt.judo.zeta.validation-core</artifactId>
+        </dependency>
     </dependencies>
 </project>
