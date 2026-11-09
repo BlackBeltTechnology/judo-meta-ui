@@ -108,6 +108,13 @@ public class UiGenerator {
     }
 
     private static GeneratorResult<Application> execute(UiModel uiModel, GeneratorParameter<Application> parameter, Logger log) throws InterruptedException, ExecutionException {
+        // Template helpers memoize model-wide indexes per generation run (see ModelCache); the scope ends with the run.
+        try (ModelCache.Handle ignored = ModelCache.open(uiModel.getResourceSet())) {
+            return executeInCacheScope(uiModel, parameter, log);
+        }
+    }
+
+    private static GeneratorResult<Application> executeInCacheScope(UiModel uiModel, GeneratorParameter<Application> parameter, Logger log) throws InterruptedException, ExecutionException {
         GeneratorResult<Application> result = GeneratorResult.<Application>generatorResult().build();
 
         UiModelResourceSupport modelResourceSupport = UiModelResourceSupport.uiModelResourceSupportBuilder()
