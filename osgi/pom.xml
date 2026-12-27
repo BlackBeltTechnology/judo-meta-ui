@@ -46,6 +46,7 @@
                             org.eclipse.epsilon.common.util;resolution:=optional,
                             hu.blackbelt.epsilon.*;resolution:=optional,
                             org.eclipse.epsilon.*;resolution:=optional,
+                            com.google.common.*;version="[30.0,34)",
                             *
                         </Import-Package>
 						<Export-Package>
