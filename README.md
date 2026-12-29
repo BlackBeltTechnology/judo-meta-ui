@@ -221,7 +221,7 @@ graph LR
         OSGi["OSGi 7.0"]
         Spring["Spring 6.2.7"]
         Jackson["Jackson 2.17.2"]
-        Lombok["Lombok 1.18.34"]
+        Lombok["Lombok 1.18.48"]
     end
 
     model --> EMF
