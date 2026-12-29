@@ -109,10 +109,10 @@ Use the bundled Maven wrapper (`./mvnw`), never a repo-root `mvn`.
 - **OSGi** 7.0.0 — modular runtime
 - **Spring Framework** 6.2.7 — SpEL expression evaluation inside the generator
 - **Jackson** 2.17.2 — JSON processing
-- **Lombok** 1.18.34 — boilerplate reduction, delombok for Javadoc (non-Tycho modules only)
+- **Lombok** 1.18.48 — boilerplate reduction, delombok for Javadoc (non-Tycho modules only)
 - **Maven** 3.9.4+ (wrapper `./mvnw`), **JUnit Jupiter** 5.9.1, **Surefire** 3.5.1
 - **Pax Exam** 4.13.5 + **Karaf** 4.4.7 — OSGi integration testing
-- **JaCoCo** 0.8.12, **SonarQube** 3.9.1 — coverage and quality metrics
+- **JaCoCo** 0.8.16, **SonarQube** 3.9.1 — coverage and quality metrics
 
 **JUDO ecosystem dependencies:** `hu.blackbelt.judo.generator:judo-generator-commons`
 (shared generator utilities, the `@TemplateHelper` / `@ContextAccessor`
