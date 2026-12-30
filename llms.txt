@@ -32,7 +32,7 @@ Key facts:
 ## Modules — OSGi & Eclipse Distribution
 
 - [osgi/](osgi/): OSGi bundle repackaging for non-Eclipse environments — UiModelBundleTracker discovers bundles with Ui-Models manifest header and registers UiModel as OSGi services
-- [osgi-itest/](osgi-itest/): OSGi integration tests using PAX Exam with Apache Karaf 4.4.7 — verifies bundle activation and service registration
+- [osgi-itest/](osgi-itest/): OSGi integration tests using PAX Exam with Apache Karaf 4.5.1 — verifies bundle activation and service registration
 - [feature/feature.xml](feature/feature.xml): Eclipse P2 feature definition for IDE installation
 - [site/](site/): Eclipse P2 update site — installable update site for all built versions
 
