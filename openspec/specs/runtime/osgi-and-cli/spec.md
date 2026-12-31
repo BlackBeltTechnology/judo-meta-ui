@@ -71,7 +71,7 @@ UiModelResourceSupport.setPrimaryUriHandler() SHALL install custom URI handlers 
 
 ### Requirement: OSGi Integration Testing
 
-Integration tests SHALL use Apache Karaf 4.3.3, Pax Exam, and JUnit 4. Tests SHALL provision bundles with TinyBundles containing model files and Ui-Models manifest headers.
+Integration tests SHALL use Apache Karaf 4.5.1, Pax Exam, and JUnit 4. Tests SHALL provision bundles with TinyBundles containing model files and Ui-Models manifest headers.
 
 #### Scenario: Integration test loads model in Karaf
 
@@ -79,8 +79,6 @@ Integration tests SHALL use Apache Karaf 4.3.3, Pax Exam, and JUnit 4. Tests SHA
 **When** the test runs in the Karaf container
 **Then** the `@Inject UiModel uiModel` field is populated with the loaded model
 **And** `uiModel.getResourceSet()` is not null
-
----
 
 ### Requirement: CLI Validator Implementation
 
