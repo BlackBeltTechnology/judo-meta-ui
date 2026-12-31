@@ -44,7 +44,7 @@ graph TD
 | `model` | eclipse-plugin | Ecore metamodel (`ui.ecore`, `ui.genmodel`) and EMF-generated Java code in `src-gen/`. Code generation driven by MWE2 workflow. |
 | `model-test` | jar | JUnit 5 tests for model loading, validation (Epsilon EVL), execution context, and layout utilities. |
 | `osgi` | bundle | Repackages model for non-Eclipse environments. Registers `UiModel` as OSGi service via `UiModelBundleTracker`. Exports `hu.blackbelt.judo.meta.ui.*` packages. |
-| `osgi-itest` | jar | OSGi integration tests using PAX Exam with Apache Karaf 4.4.7. |
+| `osgi-itest` | jar | OSGi integration tests using PAX Exam with Apache Karaf 4.5.1. |
 | `generator-engine` | bundle | Core generation engine. Processes Handlebars templates with SpringEL expressions, parallel execution, and checksum-based incremental generation. |
 | `generator-maven-plugin` | maven-plugin | Maven plugin (`generate` goal) wrapping the generator engine for build-time code generation from UI models. |
 | `generator-maven-plugin-test` | jar | Integration tests for the Maven plugin. |
