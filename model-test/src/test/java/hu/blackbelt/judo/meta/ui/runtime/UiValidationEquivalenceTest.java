@@ -44,10 +44,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Equivalence tests validating that EVL and Zeta produce identical results on
- * synthetic models matching real-world production characteristics.
+ * a synthetic model of the size of a real-world production model.
  *
- * <p>This test generates a synthetic UI model with the same characteristics as
- * a real-world production model (RackInspect: 22,249 elements) and validates it
+ * <p>This test generates a synthetic UI model of about the size of a real-world
+ * production model (RackInspect: 22,249 elements) and validates it
  * with both EVL and Zeta validators, asserting that both produce the same results.</p>
  *
  * <h2>Running the tests</h2>
@@ -57,17 +57,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * mvn test -Dtest=UiValidationEquivalenceTest -DrunPerformanceTests=true
  * </pre>
  *
- * <h2>Model Characteristics (RackInspect-like)</h2>
- * <ul>
- *   <li>~22,000 elements</li>
- *   <li>Actions: ~20.8%</li>
- *   <li>Icons: ~19.6%</li>
- *   <li>ActionDefinitions: ~14.2%</li>
- *   <li>Buttons: ~14.0%</li>
- *   <li>Columns: ~3.1%</li>
- *   <li>Pages: ~2.4%</li>
- *   <li>Flex containers: ~2.1%</li>
- * </ul>
+ * <p>The models have no Action and ActionDefinition elements, and the buttons have no action definition. So the rules
+ * for actions are neither timed nor compared with these models.</p>
  */
 @Slf4j
 @EnabledIfSystemProperty(named = "runPerformanceTests", matches = "true")
