@@ -35,10 +35,12 @@ import static hu.blackbelt.judo.meta.ui.util.builder.UiBuilders.*;
 /**
  * Generates synthetic UI models for performance testing.
  *
- * <p>The generated models match the element distribution patterns observed in
- * real-world production models (e.g., RackInspect with 22,249 elements).</p>
+ * <p>The sizes follow real-world production models (e.g., RackInspect with 22,249 elements).</p>
  *
- * <p>Element distribution (per 1000 elements):
+ * <p>The models have no Action and ActionDefinition elements, and the buttons have no action definition. So the rules
+ * for actions are neither timed nor compared with these models.</p>
+ *
+ * <p>Element distribution of RackInspect, for comparison:
  * <ul>
  *   <li>Action: ~20.8%</li>
  *   <li>Icon: ~19.6%</li>
@@ -61,10 +63,8 @@ public class UiModelGenerator {
         MEDIUM(5000),
         LARGE(20000),
         /**
-         * Matches RackInspect production model characteristics:
-         * - 22,249 elements
-         * - Distribution: Actions (20.8%), Icons (19.6%), ActionDefinitions (14.2%),
-         *   Buttons (14.0%), Columns (3.1%), Pages (2.4%), Flex (2.1%), etc.
+         * About the size of the RackInspect production model (22,249 elements), but without its actions
+         * and action definitions.
          */
         RACKINSPECT_LIKE(22000);
 
