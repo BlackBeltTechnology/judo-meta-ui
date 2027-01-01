@@ -4,4 +4,4 @@
 |---|---|
 | `UiGenerator.java` | Runs Handlebars/SpEL templates over a UI model. Uses commons `hu.blackbelt.judo.generator.commons.BufferedSlf4jLogger` (no Epsilon dep). See change: yaml-pipeline-generators |
 | `UiGeneratorParameter.java` | Parameter holder for `UiGenerator` entry points. |
-| `UiGeneratorTemplateMixin.java` | Template mixin for `UiGenerator`. |
+| `UiGeneratorTemplateMixin.java` | Abstract Jackson mixin: maps template property `applicationBased` to `actorTypeBased` (constructor parameter and `isActorTypeBased()`). Passed as `generatorTemplateMixin` by `UiProjectGenerateMojo`. |
