@@ -1,6 +1,6 @@
 # AGENTS.md — `model/src/main/java/hu/blackbelt/judo/meta/ui/validation/extensions`
 
-Epsilon extension methods for UI named elements, used by the EVL validations.
+Zeta `@ExtensionMethod` helpers for UI named elements, registered by the Java validator `UiJavaValidator`, not used as EVL extensions.
 
 | File | Purpose |
 | --- | --- |
