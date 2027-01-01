@@ -73,6 +73,11 @@
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ConfirmationType/CONDITIONAL"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//ConfirmationType/MANDATORY"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Pin">
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Pin/NONE"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Pin/LEFT"/>
+      <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Pin/RIGHT"/>
+    </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="ui.ecore#//Sort">
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Sort/ASC"/>
       <genEnumLiterals ecoreEnumLiteral="ui.ecore#//Sort/DESC"/>
@@ -537,6 +542,7 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Column/attributeType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/sort"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/width"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/pinned"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/formatValue"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute ui.ecore#//Column/sortPrecedence"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference ui.ecore#//Column/representsRelation"/>
