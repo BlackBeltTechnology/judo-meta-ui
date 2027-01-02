@@ -97,7 +97,7 @@ public class UiModelCache {
     private static final class CacheInvalidationAdapterForResourceSet extends EContentAdapter {
 
         final ResourceSet resourceSet;
-        UiModelCache cache;
+        volatile UiModelCache cache;
 
         CacheInvalidationAdapterForResourceSet(UiModelCache cache, ResourceSet resourceSet) {
             this.resourceSet = resourceSet;
@@ -107,23 +107,23 @@ public class UiModelCache {
         /**
          * Registers a cache invalidation adapter for the given ResourceSet.
          * <p>
-         * If an adapter of this type already exists, it is removed before adding
-         * the new one to ensure only one cache adapter is active per ResourceSet.
+         * There is one adapter per ResourceSet: if it already exists, it is bound to the
+         * new cache. It is never removed and added again (JNG-6463): that walks the whole
+         * model while other threads use it, and changes in between are not noticed.
          *
          * @param cache the cache to invalidate
          * @param resourceSet the ResourceSet to monitor for changes
          */
         static void registerCacheInvalidationAdapterForResource(UiModelCache cache, ResourceSet resourceSet) {
-            Adapter adapterToRemove = null;
-            for (Adapter adapter : resourceSet.eAdapters()) {
-                if (adapter instanceof CacheInvalidationAdapterForResourceSet) {
-                    adapterToRemove = adapter;
+            synchronized (resourceSet) {
+                for (Adapter adapter : resourceSet.eAdapters()) {
+                    if (adapter instanceof CacheInvalidationAdapterForResourceSet existing) {
+                        existing.cache = cache;
+                        return;
+                    }
                 }
+                resourceSet.eAdapters().add(new CacheInvalidationAdapterForResourceSet(cache, resourceSet));
             }
-            if (adapterToRemove != null) {
-                resourceSet.eAdapters().remove(adapterToRemove);
-            }
-            resourceSet.eAdapters().add(new CacheInvalidationAdapterForResourceSet(cache, resourceSet));
         }
 
         @Override
